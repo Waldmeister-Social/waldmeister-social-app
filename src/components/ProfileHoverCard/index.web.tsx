@@ -571,7 +571,7 @@ function Inner({
             moderation={moderation}
             disableTaps
           />
-          <VerifiedTitle profile={profileShadow} style={[a.pt_xs]} />
+          <VerifiedTitle profile={profileShadow} showTeam style={[a.pt_xs]} />
         </View>
       </Link>
 

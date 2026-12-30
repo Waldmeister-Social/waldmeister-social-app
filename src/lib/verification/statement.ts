@@ -1,4 +1,6 @@
+import {BRAND} from '#/config/brand'
 import {STATEMENT_COLLECTION, STATEMENT_TITLE_LENGTH} from './const'
+import {simplify} from './names'
 
 /**
  * What a verified account is. A person holding public office is marked like a
@@ -70,6 +72,20 @@ export function cleanTitle(title: string): string {
   return Array.from(line).slice(0, STATEMENT_TITLE_LENGTH).join('').trim()
 }
 
+const SIMPLE_BRAND_NAME = simplify(BRAND.name)
+
+/**
+ * Whether a title claims that someone is on our team. That is for the team list
+ * alone to say, so that nobody passes for a member. Other roles are fine.
+ */
+export function isReservedTitle(title: string): boolean {
+  const simple = simplify(title)
+  return (
+    simple.includes(`team${SIMPLE_BRAND_NAME}`) ||
+    simple.includes(`${SIMPLE_BRAND_NAME}team`)
+  )
+}
+
 /** The URI of the statement that goes with a verification record. */
 export function statementUri(issuer: string, rkey: string): string {
   return `at://${issuer}/${STATEMENT_COLLECTION}/${rkey}`
@@ -99,7 +115,7 @@ export function parseStatement(
   const statement: VerificationStatement = {
     kind: kind as VerificationKind,
     createdAt,
-    ...(title ? {title} : {}),
+    ...(title && !isReservedTitle(title) ? {title} : {}),
     ...(validUntil ? {validUntil} : {}),
     ...(typeof record.reviewOn === 'string' &&
     !Number.isNaN(new Date(record.reviewOn).getTime())

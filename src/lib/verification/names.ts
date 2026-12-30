@@ -8,7 +8,7 @@ export type VerifiedNames = {handle: string; displayName: string}
  * The letters and digits of a name, without case, spacing, punctuation, emoji
  * or invisible characters. NFKC also folds styled letters into plain ones.
  */
-function simplify(name: string): string {
+export function simplify(name: string): string {
   return name
     .normalize('NFKC')
     .toLowerCase()

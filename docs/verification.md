@@ -111,3 +111,14 @@ too, unless it is on one of our lists.
 What verified accounts were last known as is remembered on the device
 (`src/lib/verification/memory.ts`) and shown until the current answer is in. It decides
 nothing else.
+
+## Team members
+
+The list in `teamListUri` in `brand.json` names the people behind the app. Their
+profile and its preview say "Team Waldmeister" under the name, followed by the office or
+role our verifiers confirmed, if any. Posts leave the team out, so that what members
+write does not look like a statement of ours. Changes to the list show within an hour.
+
+This is separate from verification: being on the team does not allow anyone to verify
+others, and those who may verify others need not be on the team. No verifier can enter
+the same words as a role (`isReservedTitle`).

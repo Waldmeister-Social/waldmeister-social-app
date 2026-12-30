@@ -1,7 +1,10 @@
 import {type StyleProp, View, type ViewStyle} from 'react-native'
 import {useLingui} from '@lingui/react/macro'
 
+import {usePreferencesQuery} from '#/state/queries/preferences'
+import {useIsTeamMember} from '#/state/queries/verification/useIsTeamMember'
 import {atoms as a, useTheme} from '#/alf'
+import {BrandLogo} from '#/components/icons/BrandLogo'
 import {VerifierCheckOutline} from '#/components/icons/brands/VerifierCheck'
 import {type Props as SVGIconProps} from '#/components/icons/common'
 import {Flag_Stroke2_Corner0_Rounded as FlagIcon} from '#/components/icons/Flag'
@@ -51,22 +54,38 @@ export function ProfileNote({
   )
 }
 
+function TeamIcon({width = 13}: SVGIconProps) {
+  const t = useTheme()
+  return <BrandLogo size={Number(width)} square fill={t.palette.primary_500} />
+}
+
 /**
  * The public office our verifiers confirmed that the account holds or runs for,
- * or that it is our own account.
+ * that it is on our team, or that it is our own account.
  */
 export function VerifiedTitle({
   profile,
   showSource = false,
+  showTeam = false,
   style,
 }: {
   profile: bsky.profile.AnyProfileView
   /** Also say who confirmed it, to tell it from the account's own description. */
   showSource?: boolean
+  /**
+   * Also say if the account is on our team. Left out in posts, so that what
+   * members write does not look like a statement of ours.
+   */
+  showTeam?: boolean
   style?: StyleProp<ViewStyle>
 }) {
   const {t: l} = useLingui()
   const {title, badge, showBadge} = useSimpleVerificationState({profile})
+  const {data: preferences} = usePreferencesQuery()
+  const isTeamMember =
+    useIsTeamMember(profile.did) &&
+    showTeam &&
+    !preferences?.verificationPrefs?.hideBadges
   if (showBadge && badge?.category === 'official') {
     const text = l`Official account of ${brandName}`
     return (
@@ -76,6 +95,16 @@ export function VerifiedTitle({
         text={text}
         style={style}
       />
+    )
+  }
+  if (isTeamMember) {
+    const team = l({
+      message: `Team ${brandName}`,
+      comment: 'Said of a person: is on the team behind the app',
+    })
+    const text = title ? l`${team} · ${title}` : team
+    return (
+      <ProfileNote icon={TeamIcon} label={text} text={text} style={style} />
     )
   }
   if (!title) return null

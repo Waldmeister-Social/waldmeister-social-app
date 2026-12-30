@@ -244,7 +244,7 @@ const CID_ORIGINS: boolean = true
 // host of a site of its own, they are. It is part of the script, so nothing
 // set at run time (the base host included) can make a CID a tile origin on
 // these sites.
-const APP_SITES: string[] = ['mu.social', 'mycopunk.it', ...["mu.social"]].map(
+const APP_SITES: string[] = ['mu.social', 'mycopunk.it', ...["waldmeister.eu"]].map(
   siteOf,
 )
 

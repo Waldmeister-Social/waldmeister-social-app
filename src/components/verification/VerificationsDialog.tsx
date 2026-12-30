@@ -57,6 +57,9 @@ function Inner({
   const {gtMobile} = useBreakpoints()
 
   const {sentences} = useVerificationKindStrings()
+  const isRenamed = state.verifications.some(
+    v => v.isRenamed && v.source === 'own',
+  )
   const userName = getUserDisplayName(profile)
   const label = state.profile.isViewer
     ? state.profile.isVerified
@@ -92,6 +95,12 @@ function Inner({
                 {brandName} has not.
               </Trans>
             )
+          ) : state.profile.isViewer && isRenamed ? (
+            <Trans>
+              Your name or handle has changed since you were verified, so your
+              check mark is paused. {brandName}'s verifiers can see this and
+              confirm your account again.
+            </Trans>
           ) : (
             <Trans>
               This account has one or more attempted verifications, but it is

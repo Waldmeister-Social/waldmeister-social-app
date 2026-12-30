@@ -163,6 +163,7 @@ import {
 } from '#/screens/StarterPack/StarterPackScreen'
 import {Wizard} from '#/screens/StarterPack/Wizard'
 import TopicScreen from '#/screens/Topic'
+import {VerificationQueueScreen} from '#/screens/VerificationQueue'
 import {VideoFeed} from '#/screens/VideoFeed'
 import {type Theme, useBreakpoints, useTheme} from '#/alf'
 import {
@@ -687,6 +688,14 @@ function commonScreens(Stack: typeof Flat, unreadCountLabel?: string) {
         getComponent={() => PetCompanionSettingsScreen}
         options={{
           title: title(msg`Companion`),
+          requireAuth: true,
+        }}
+      />
+      <Stack.Screen
+        name="VerificationQueue"
+        getComponent={() => VerificationQueueScreen}
+        options={{
+          title: title(msg`Check verifications`),
           requireAuth: true,
         }}
       />

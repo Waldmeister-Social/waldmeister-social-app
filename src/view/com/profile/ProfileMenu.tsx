@@ -4,6 +4,7 @@ import {Trans, useLingui} from '@lingui/react/macro'
 import {useNavigation} from '@react-navigation/native'
 import {useQueryClient} from '@tanstack/react-query'
 
+import {OFFICIAL_ACCOUNT_DID} from '#/lib/constants'
 import {makeProfileLink} from '#/lib/routes/links'
 import {type NavigationProp} from '#/lib/routes/types'
 import {shareUrl, simpleShareText} from '#/lib/sharing'
@@ -58,6 +59,7 @@ import * as Toast from '#/components/Toast'
 import {useFullVerificationState} from '#/components/verification'
 import {VerificationCreatePrompt} from '#/components/verification/VerificationCreatePrompt'
 import {VerificationRemovePrompt} from '#/components/verification/VerificationRemovePrompt'
+import {VerificationRevokePrompt} from '#/components/verification/VerificationRevokePrompt'
 import {useAnalytics} from '#/analytics'
 import {IS_NATIVE, IS_WEB} from '#/env'
 import {useActorStatus, useLiveNowConfig} from '#/features/liveNow'
@@ -284,6 +286,14 @@ let ProfileMenu = ({
 
   const verificationCreatePromptControl = Prompt.usePromptControl()
   const verificationRemovePromptControl = Prompt.usePromptControl()
+  const verificationRevokePromptControl = Prompt.usePromptControl()
+  // Our own account can take away what others gave, too
+  const canRevoke =
+    !!currentAccount &&
+    currentAccount.did === OFFICIAL_ACCOUNT_DID &&
+    !isSelf &&
+    (verification.isRevoked ||
+      verification.verifications.some(v => v.source === 'own'))
   const currentAccountVerifications = verification.verifications.filter(v => {
     return v.issuer === currentAccount?.did
   })
@@ -474,6 +484,25 @@ let ProfileMenu = ({
                       <Menu.ItemIcon icon={CircleCheckIcon} />
                     </Menu.Item>
                   ))}
+                {canRevoke && (
+                  <Menu.Item
+                    testID="profileHeaderDropdownVerificationRevokeButton"
+                    label={
+                      verification.isRevoked
+                        ? l`Allow verification again`
+                        : l`Withdraw all verifications`
+                    }
+                    onPress={() => verificationRevokePromptControl.open()}>
+                    <Menu.ItemText>
+                      {verification.isRevoked ? (
+                        <Trans>Allow verification again</Trans>
+                      ) : (
+                        <Trans>Withdraw all verifications</Trans>
+                      )}
+                    </Menu.ItemText>
+                    <Menu.ItemIcon icon={CircleXIcon} />
+                  </Menu.Item>
+                )}
                 {!isSelf && (
                   <>
                     {!profile.viewer?.blocking &&
@@ -662,6 +691,11 @@ let ProfileMenu = ({
       <VerificationCreatePrompt
         control={verificationCreatePromptControl}
         profile={profile}
+      />
+      <VerificationRevokePrompt
+        control={verificationRevokePromptControl}
+        profile={profile}
+        isRevoked={verification.isRevoked}
       />
       <VerificationRemovePrompt
         control={verificationRemovePromptControl}

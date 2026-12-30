@@ -5,6 +5,9 @@ import {fireEvent, render} from '@testing-library/react-native'
 import {useIsSupporter} from '#/features/supporter'
 import {SupporterBadge, VerificationAndSupporterBadges} from './SupporterBadge'
 
+jest.mock('#/state/session', () => ({
+  useSession: () => ({currentAccount: undefined}),
+}))
 jest.mock('#/config/brand', () => ({BRAND: {name: 'Mu'}}))
 jest.mock('#/lib/constants', () => ({
   HITSLOP_20: {top: 20, bottom: 20, left: 20, right: 20},

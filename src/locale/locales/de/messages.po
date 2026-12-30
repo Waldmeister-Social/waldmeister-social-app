@@ -18533,8 +18533,8 @@ msgstr "öffentliche Stellen und Ämter"
 msgid "Public body or authority"
 msgstr "Behörde oder öffentliche Stelle"
 
-msgid "Running for (optional)"
-msgstr "Kandidatur (optional)"
+msgid "Role or candidacy (optional)"
+msgstr "Funktion oder Kandidatur (optional)"
 
 msgid "Verification changed"
 msgstr "Verifizierung geändert"
@@ -18553,3 +18553,147 @@ msgstr "Offizieller Account von {brandName}. Details ansehen"
 
 msgid "{brandName} itself runs this account and chooses who verifies others here. Only this account has a green check mark, and nobody else can verify it."
 msgstr "{brandName} betreibt diesen Account selbst und legt damit fest, wer hier andere verifiziert. Nur dieser Account hat ein grünes Häkchen, und niemand sonst kann ihn verifizieren."
+
+msgid "Check verifications"
+msgstr "Verifizierungen prüfen"
+
+msgid "Remind verifiers to check again"
+msgstr "An eine erneute Prüfung erinnern"
+
+msgid "Check again on"
+msgstr "Wieder prüfen am"
+
+msgid "Choose a day in the future to check this again."
+msgstr "Wähle für die erneute Prüfung einen Tag in der Zukunft."
+
+msgid "{brandName} has withdrawn verification from this account. Only its official account can allow it again."
+msgstr "{brandName} hat diesem Account die Verifizierung entzogen. Nur der offizielle Account kann sie wieder erlauben."
+
+msgid "Your name or handle has changed since you were verified, so your check mark is paused. {brandName}'s verifiers can see this and confirm your account again."
+msgstr "Dein Name oder Handle hat sich seit deiner Verifizierung geändert, deshalb pausiert dein Häkchen. Die Verifizierer von {brandName} sehen das und können deinen Account erneut bestätigen."
+
+msgid "You are verified. If you change your name or handle, your check mark is paused until a verifier for {brandName} confirms your account again. Emoji, spaces and capitalization in your name do not matter."
+msgstr "Du bist verifiziert. Wenn du deinen Namen oder dein Handle änderst, pausiert dein Häkchen, bis ein Verifizierer von {brandName} deinen Account erneut bestätigt. Emojis, Leerzeichen und Großschreibung im Namen spielen keine Rolle."
+
+msgid "Allow verification again"
+msgstr "Verifizierung wieder erlauben"
+
+msgid "Withdraw all verifications"
+msgstr "Alle Verifizierungen entziehen"
+
+msgid "Verification allowed again"
+msgstr "Verifizierung wieder erlaubt"
+
+msgid "Verifications withdrawn"
+msgstr "Verifizierungen entzogen"
+
+msgid "Allow verification again?"
+msgstr "Verifizierung wieder erlauben?"
+
+msgid "Withdraw all verifications of this account?"
+msgstr "Alle Verifizierungen dieses Accounts entziehen?"
+
+msgid "What verifiers for {brandName} said about this account counts again."
+msgstr "Was Verifizierer von {brandName} über diesen Account angegeben haben, gilt wieder."
+
+msgid "The account loses its check mark from {brandName}, whoever gave it, and verifiers cannot verify it again. You can undo this at any time. Verifications from elsewhere stay."
+msgstr "Der Account verliert sein Häkchen von {brandName}, egal wer es vergeben hat, und Verifizierer können ihn nicht erneut verifizieren. Du kannst das jederzeit rückgängig machen. Verifizierungen von anderswo bleiben bestehen."
+
+msgid "Allow again"
+msgstr "Wieder erlauben"
+
+msgid "Withdraw"
+msgstr "Entziehen"
+
+msgid "Only verifiers for {brandName} can use this page."
+msgstr "Diese Seite ist nur für Verifizierer von {brandName}."
+
+msgid "Could not load the list. Please try again later."
+msgstr "Die Liste konnte nicht geladen werden. Bitte versuche es später erneut."
+
+msgid "Name changed"
+msgstr "Name geändert"
+
+msgid "These accounts have a new name or handle, so their check mark is paused. Confirm them if it is still the same person or organization."
+msgstr "Diese Accounts haben einen neuen Namen oder ein neues Handle, deshalb pausiert ihr Häkchen. Bestätige sie, wenn es noch dieselbe Person oder Organisation ist."
+
+msgid "Verifiers disagree"
+msgstr "Widersprüche"
+
+msgid "These accounts are shown as a plain person until all verifiers say the same or the official account decides."
+msgstr "Diese Accounts werden als einfache Person angezeigt, bis alle Verifizierer dasselbe angeben oder der offizielle Account entscheidet."
+
+msgid "Due for another look"
+msgstr "Erneute Prüfung fällig"
+
+msgid "A verifier wanted to check these accounts again by now. They keep their check mark in the meantime."
+msgstr "Diese Accounts sollten inzwischen noch einmal geprüft werden. Ihr Häkchen behalten sie bis dahin."
+
+msgid "{0, plural, one {The verifications of # verifier could not be loaded, so this list may be incomplete.} other {The verifications of # verifiers could not be loaded, so this list may be incomplete.}}"
+msgstr "{0, plural, one {Die Verifizierungen von # Verifizierer konnten nicht geladen werden, die Liste ist also vielleicht unvollständig.} other {Die Verifizierungen von # Verifizierern konnten nicht geladen werden, die Liste ist also vielleicht unvollständig.}}"
+
+msgid "Nothing to check right now."
+msgstr "Gerade gibt es nichts zu prüfen."
+
+msgid "Some accounts could not be confirmed, please try again."
+msgstr "Einige Accounts konnten nicht bestätigt werden, bitte versuche es erneut."
+
+msgid "Accounts confirmed"
+msgstr "Accounts bestätigt"
+
+msgid "Account confirmed"
+msgstr "Account bestätigt"
+
+msgid "Take over verifications"
+msgstr "Verifizierungen übernehmen"
+
+msgid "If someone stops verifying, the accounts they verified lose their check mark. Enter their handle to see which ones nobody else has confirmed. This also works after they have left."
+msgstr "Wenn jemand nicht mehr verifiziert, verlieren die von dieser Person verifizierten Accounts ihr Häkchen. Gib das Handle ein, um zu sehen, welche davon sonst niemand bestätigt hat. Das geht auch noch, nachdem jemand gegangen ist."
+
+msgid "Handle of the verifier"
+msgstr "Handle des Verifizierers"
+
+msgid "Show accounts"
+msgstr "Accounts anzeigen"
+
+msgid "Could not load what this account verified. Check the handle."
+msgstr "Die Verifizierungen dieses Accounts konnten nicht geladen werden. Prüfe das Handle."
+
+msgid "Nothing to take over: no account you may verify depends on this verifier."
+msgstr "Nichts zu übernehmen: Kein Account, den du verifizieren darfst, hängt von diesem Verifizierer ab."
+
+msgid "Look through the list first. You vouch for every account you confirm."
+msgstr "Sieh dir die Liste vorher an. Du bürgst für jeden Account, den du bestätigst."
+
+msgid "Confirm all unchanged accounts shown"
+msgstr "Alle angezeigten unveränderten Accounts bestätigen"
+
+msgid "{0, plural, one {Confirm # unchanged account} other {Confirm # unchanged accounts}}"
+msgstr "{0, plural, one {# unveränderten Account bestätigen} other {# unveränderte Accounts bestätigen}}"
+
+msgid "{0, plural, one {# more account appears once you have confirmed some of these.} other {# more accounts appear once you have confirmed some of these.}}"
+msgstr "{0, plural, one {# weiterer Account erscheint, sobald du einige davon bestätigt hast.} other {# weitere Accounts erscheinen, sobald du einige davon bestätigt hast.}}"
+
+msgid "Verified under the name {previously}"
+msgstr "Verifiziert unter dem Namen {previously}"
+
+msgid "Verifiers say different things about this account."
+msgstr "Zu diesem Account gibt es verschiedene Angaben."
+
+msgid "Verified as {verifiedAs}"
+msgstr "Verifiziert als {verifiedAs}"
+
+msgid "Confirm {0}"
+msgstr "{0} bestätigen"
+
+msgid "Change verification of {0}"
+msgstr "Verifizierung von {0} ändern"
+
+msgid "Confirm again"
+msgstr "Erneut bestätigen"
+
+msgid "Decide"
+msgstr "Entscheiden"
+
+msgid "Verifiers say: {contradictions}"
+msgstr "Verifizierer sagen: {contradictions}"

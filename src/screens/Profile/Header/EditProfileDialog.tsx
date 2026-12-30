@@ -26,7 +26,7 @@ import {Loader} from '#/components/Loader'
 import * as Prompt from '#/components/Prompt'
 import * as Toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
-import {useSimpleVerificationState} from '#/components/verification'
+import {RenameWarning} from '#/components/verification/RenameWarning'
 import {useAnalytics} from '#/analytics'
 import {
   logProfileLinkChanges,
@@ -127,9 +127,6 @@ function DialogInner({
   useCallOnce(() => {
     ax.metric('profile:edit:open', {})
   })()
-  const verification = useSimpleVerificationState({
-    profile,
-  })
   const {
     mutateAsync: updateProfileMutation,
     error: updateProfileError,
@@ -454,9 +451,8 @@ function DialogInner({
           )}
         </View>
 
-        {verification.isVerified &&
-          verification.role === 'default' &&
-          displayName !== initialDisplayName && (
+        {displayName !== initialDisplayName && (
+          <RenameWarning profile={profile} displayName={displayName}>
             <Admonition type="error">
               <Trans>
                 You are verified. You will lose your verification status if you
@@ -473,7 +469,8 @@ function DialogInner({
                 </InlineLinkText>
               </Trans>
             </Admonition>
-          )}
+          </RenameWarning>
+        )}
 
         <View>
           <TextField.LabelText>

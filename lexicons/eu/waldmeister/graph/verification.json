@@ -8,7 +8,11 @@
       "key": "tid",
       "record": {
         "type": "object",
-        "required": ["subject", "kind", "createdAt"],
+        "required": [
+          "subject",
+          "kind",
+          "createdAt"
+        ],
         "properties": {
           "subject": {
             "type": "string",
@@ -29,12 +33,17 @@
             "type": "string",
             "maxLength": 640,
             "maxGraphemes": 64,
-            "description": "The office held or run for, e.g. 'Member of the Bundestag'."
+            "description": "The office or role held or run for, e.g. 'Member of the Bundestag'."
           },
           "validUntil": {
             "type": "string",
             "format": "datetime",
             "description": "When this statement ends, e.g. with the term of office. The accompanying verification stays valid."
+          },
+          "reviewOn": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When verifiers mean to look at this statement again. It stays valid."
           },
           "createdAt": {
             "type": "string",

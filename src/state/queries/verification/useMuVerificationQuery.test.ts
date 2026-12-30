@@ -15,6 +15,7 @@ const mockMembers: Record<string, string[]> = {}
 let mockBacklinks: string[] = []
 const mockRecord = jest.fn()
 const mockStatement = jest.fn()
+const mockRevocations = jest.fn<Promise<{rkey: string}[][]>, []>()
 
 // The hooks' session context pulls in the whole UI; only the query is tested.
 jest.mock('#/state/session', () => ({}))
@@ -48,6 +49,9 @@ jest.mock('#/lib/verification/constellation', () => ({
       mockBacklinks.map(issuer => ({issuer, uri: `at://${issuer}/v/1`})),
     ),
 }))
+jest.mock('#/lib/verification/repo', () => ({
+  listRepoRecords: () => mockRevocations(),
+}))
 jest.mock('#/lib/verification/record', () => ({
   fetchVerificationRecord: (uri: string) => mockRecord(uri) as unknown,
   fetchStatement: (uri: string, options: unknown) =>
@@ -65,6 +69,7 @@ beforeEach(() => {
   mockMembers[OTHER_LIST] = ['did:plc:theirs', 'did:plc:both']
   mockBacklinks = []
   mockRecord.mockReset()
+  mockRevocations.mockReset().mockResolvedValue([[]])
   mockStatement.mockReset().mockResolvedValue(undefined)
   mockMembers[ORG_LIST] = ['did:plc:orgs']
   mockMembers[GOV_LIST] = ['did:plc:govs']
@@ -172,6 +177,50 @@ it('reads the vouched names when they are checked', async () => {
       names: {handle: 'lena.example.com', displayName: 'Lena'},
     }),
   ])
+})
+
+it('does not check the names of those on our own lists', async () => {
+  mockConfig.checkNames = true
+  mockBacklinks = ['did:plc:both']
+  const {verifications} = await run('did:plc:ours')
+  expect(verifications).toHaveLength(1)
+  expect(verifications[0].names).toBeUndefined()
+  expect(mockRecord).not.toHaveBeenCalled()
+})
+
+it('still checks the names of those on lists of others', async () => {
+  mockConfig.checkNames = true
+  mockBacklinks = ['did:plc:ours']
+  mockRecord.mockResolvedValue({
+    subject: 'did:plc:theirs',
+    handle: 'theirs.example.com',
+    displayName: 'Theirs',
+    createdAt: '2026-12-30T00:00:00.000Z',
+  })
+  const {verifications} = await run('did:plc:theirs')
+  expect(verifications[0].names).toEqual({
+    handle: 'theirs.example.com',
+    displayName: 'Theirs',
+  })
+})
+
+it('voids what our verifiers said once our own account withdrew it', async () => {
+  mockRevocations.mockResolvedValue([[{rkey: SUBJECT}]])
+  mockBacklinks = ['did:plc:ours', 'did:plc:theirs']
+  const {verifications, isRevoked} = await run()
+  expect(isRevoked).toBe(true)
+  expect(verifications.map(v => [v.source, v.isValid])).toEqual([
+    ['own', false],
+    ['external', true],
+  ])
+  expect(mockStatement).not.toHaveBeenCalled()
+})
+
+it('withdraws nothing when that cannot be read', async () => {
+  mockRevocations.mockRejectedValue(new Error('unavailable'))
+  mockBacklinks = ['did:plc:ours']
+  const {verifications} = await run()
+  expect(verifications[0].isValid).toBe(true)
 })
 
 it('fails rather than vouch for names it could not read', async () => {

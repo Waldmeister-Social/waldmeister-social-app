@@ -7,8 +7,14 @@ import {
   createMuVerificationQueryKey,
   type MuVerification,
 } from '#/state/queries/verification/useMuVerificationQuery'
-import {ensureTrustedVerifiers} from '#/state/queries/verification/useTrustedVerifiersQuery'
 import {
+  createRevokedDidsQueryKey,
+  ensureRevokedDids,
+} from '#/state/queries/verification/useRevokedDidsQuery'
+import {ensureTrustedVerifiers} from '#/state/queries/verification/useTrustedVerifiersQuery'
+import {settleInVerificationQueue} from '#/state/queries/verification/useVerificationQueueQuery'
+import {
+  deleteRevocation,
   deleteStatement,
   type StatementInput,
   writeVerification,
@@ -58,6 +64,11 @@ export function useVerificationCreateMutation() {
         throw new Error('Not allowed to make this statement')
       }
 
+      const isOfficial = currentAccount.did === OFFICIAL_ACCOUNT_DID
+      if (!isOfficial && (await ensureRevokedDids(qc)).has(profile.did)) {
+        throw new Error('Our own account withdrew verification')
+      }
+
       const written = await writeVerification(pdsClient, {
         repo: currentAccount.did,
         profile,
@@ -74,6 +85,13 @@ export function useVerificationCreateMutation() {
           safeMessage: e as unknown,
         })
       })
+      if (isOfficial) {
+        // Verifying it says that it may be verified again
+        await deleteRevocation(pdsClient, currentAccount.did, profile.did)
+        qc.setQueryData<string[]>(createRevokedDidsQueryKey(), prev =>
+          prev?.filter(did => did !== profile.did),
+        )
+      }
       return {...written, rights}
     },
     onSuccess({uri, createdAt, rights}, {profile, statement, replaces = []}) {
@@ -81,6 +99,7 @@ export function useVerificationCreateMutation() {
       if (!currentAccount) return
 
       const issuer = currentAccount.did
+      void settleInVerificationQueue(qc, profile.did)
       const key = createMuVerificationQueryKey(profile.did)
       qc.setQueryData<MuVerification>(key, prev => {
         const next: MuVerification = prev ?? {
@@ -90,6 +109,7 @@ export function useVerificationCreateMutation() {
         if (next.verifications.some(v => v.uri === uri)) return next
         return {
           ...next,
+          isRevoked: undefined,
           verifications: [
             {
               issuer,

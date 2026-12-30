@@ -24,6 +24,8 @@ export type VerificationStatement = {
   kind: VerificationKind
   title?: string
   validUntil?: string
+  /** When verifiers mean to look at it again. It stays valid. */
+  reviewOn?: string
   createdAt: string
 }
 
@@ -48,7 +50,7 @@ export function mayState(
   if (rights.source !== 'own') return kind === 'person' && !title
   if (rights.isOwner) return true
   if (kind === 'organization') return rights.organization && !title
-  // A title says something about public office, also on a mere candidate
+  // A title often says something about public office, also on a candidate
   if (kind !== 'person' || title) return rights.publicBody
   return true
 }
@@ -99,13 +101,17 @@ export function parseStatement(
     createdAt,
     ...(title ? {title} : {}),
     ...(validUntil ? {validUntil} : {}),
+    ...(typeof record.reviewOn === 'string' &&
+    !Number.isNaN(new Date(record.reviewOn).getTime())
+      ? {reviewOn: record.reviewOn}
+      : {}),
   }
   return mayState(rights, statement) ? statement : undefined
 }
 
 export type ResolvedStatement = Pick<
   VerificationStatement,
-  'kind' | 'title' | 'validUntil'
+  'kind' | 'title' | 'validUntil' | 'reviewOn'
 > & {
   /** Verifiers disagree on what the account is, so it is only a person. */
   isDisputed: boolean
@@ -149,6 +155,7 @@ export function resolveStatements(
     ...(chosen.validUntil && !isTitleDisputed
       ? {validUntil: chosen.validUntil}
       : {}),
+    ...(chosen.reviewOn && !isTitleDisputed ? {reviewOn: chosen.reviewOn} : {}),
     isDisputed: isTitleDisputed,
   }
 }

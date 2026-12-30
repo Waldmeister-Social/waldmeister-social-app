@@ -46,7 +46,7 @@ import {SquareBehindSquare4_Stroke2_Corner0_Rounded as CopyIcon} from '#/compone
 import {InlineLinkText} from '#/components/Link'
 import {Loader} from '#/components/Loader'
 import {Text} from '#/components/Typography'
-import {useSimpleVerificationState} from '#/components/verification'
+import {RenameWarning} from '#/components/verification/RenameWarning'
 import {type com} from '#/lexicons'
 import {CopyButton} from './CopyButton'
 
@@ -251,9 +251,6 @@ function ProvidedHandlePage({
   const {partialRefreshSession} = useSessionApi()
   const queryClient = useQueryClient()
   const profile = useCurrentAccountProfile()
-  const verification = useSimpleVerificationState({
-    profile,
-  })
 
   const {
     mutate: changeHandle,
@@ -311,23 +308,25 @@ function ProvidedHandlePage({
         <Animated.View
           layout={native(LinearTransition)}
           style={[a.flex_1, a.gap_md]}>
-          {verification.isVerified && verification.role === 'default' && (
-            <Admonition type="error">
-              <Trans>
-                You are verified. You will lose your verification status if you
-                change your handle.{' '}
-                <InlineLinkText
-                  label={_(
-                    msg({
-                      message: `Learn more`,
-                      context: `english-only-resource`,
-                    }),
-                  )}
-                  to={urls.website.blog.initialVerificationAnnouncement}>
-                  <Trans context="english-only-resource">Learn more.</Trans>
-                </InlineLinkText>
-              </Trans>
-            </Admonition>
+          {profile && (
+            <RenameWarning profile={profile}>
+              <Admonition type="error">
+                <Trans>
+                  You are verified. You will lose your verification status if
+                  you change your handle.{' '}
+                  <InlineLinkText
+                    label={_(
+                      msg({
+                        message: `Learn more`,
+                        context: `english-only-resource`,
+                      }),
+                    )}
+                    to={urls.website.blog.initialVerificationAnnouncement}>
+                    <Trans context="english-only-resource">Learn more.</Trans>
+                  </InlineLinkText>
+                </Trans>
+              </Admonition>
+            </RenameWarning>
           )}
           <View>
             <TextField.LabelText>
@@ -415,6 +414,7 @@ function OwnHandlePage({goToServiceHandle}: {goToServiceHandle: () => void}) {
   const {_} = useLingui()
   const t = useTheme()
   const {currentAccount} = useSession()
+  const profile = useCurrentAccountProfile()
   const [dnsPanel, setDNSPanel] = useState(true)
   const [domain, setDomain] = useState('')
   const control = Dialog.useDialogContext()
@@ -494,6 +494,7 @@ function OwnHandlePage({goToServiceHandle}: {goToServiceHandle: () => void}) {
       <Animated.View
         layout={native(LinearTransition)}
         style={[a.flex_1, a.gap_md, a.overflow_hidden]}>
+        {profile && <RenameWarning profile={profile} />}
         <View>
           <TextField.LabelText>
             <Trans>Enter the domain you want to use</Trans>

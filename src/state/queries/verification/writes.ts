@@ -9,6 +9,7 @@ import {
 } from '@atproto/syntax'
 
 import {
+  REVOCATION_COLLECTION,
   STATEMENT_COLLECTION,
   VERIFICATION_COLLECTION,
 } from '#/lib/verification/const'
@@ -77,6 +78,9 @@ export async function writeVerification(
       createdAt,
       kind: statement.kind,
       ...(statement.title ? {title: statement.title} : {}),
+      ...(statement.reviewOn
+        ? {reviewOn: statement.reviewOn as DatetimeString}
+        : {}),
       ...(statement.validUntil
         ? {validUntil: statement.validUntil as DatetimeString}
         : {}),
@@ -100,4 +104,36 @@ export async function writeVerification(
     uri: AtUri.make(repo, VERIFICATION_COLLECTION, rkey).toString(),
     createdAt,
   }
+}
+
+/** Withdraws every verification our verifiers gave the account. */
+export function writeRevocation(
+  pdsClient: Client,
+  repo: DidString,
+  subject: DidString,
+) {
+  const record: $Typed<eu.waldmeister.graph.revocation.Main> = {
+    $type: 'eu.waldmeister.graph.revocation',
+    subject,
+    createdAt: toDatetimeString(new Date()),
+  }
+  return pdsClient.call(com.atproto.repo.putRecord, {
+    repo,
+    collection: REVOCATION_COLLECTION,
+    rkey: subject,
+    record,
+  })
+}
+
+/** Lets our verifiers verify the account again. A no-op if they may already. */
+export function deleteRevocation(
+  pdsClient: Client,
+  repo: DidString,
+  subject: DidString,
+) {
+  return pdsClient.call(com.atproto.repo.deleteRecord, {
+    repo,
+    collection: REVOCATION_COLLECTION,
+    rkey: subject,
+  })
 }

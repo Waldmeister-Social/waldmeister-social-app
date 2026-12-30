@@ -25,6 +25,8 @@ import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {useDeleteActorDeclaration} from '#/state/queries/messages/actor-declaration'
 import {useModerationInboxUnreadCountQuery} from '#/state/queries/moderation-inbox'
 import {useProfileQuery, useProfilesQuery} from '#/state/queries/profile'
+import {useVerifierRights} from '#/state/queries/verification/useTrustedVerifiersQuery'
+import {useVerificationQueueQuery} from '#/state/queries/verification/useVerificationQueueQuery'
 import {
   type SessionAccount,
   usePdsClient,
@@ -63,6 +65,7 @@ import {
   PersonX_Stroke2_Corner0_Rounded as PersonXIcon,
 } from '#/components/icons/Person'
 import {RaisingHand4Finger_Stroke2_Corner2_Rounded as HandIcon} from '#/components/icons/RaisingHand'
+import {Verified_Stroke2_Corner2_Rounded as VerifiedIcon} from '#/components/icons/Verified'
 import {Window_Stroke2_Corner2_Rounded as WindowIcon} from '#/components/icons/Window'
 import * as Layout from '#/components/Layout'
 import {Loader} from '#/components/Loader'
@@ -89,6 +92,8 @@ export function SettingsScreen({}: Props) {
   const reducedMotion = useReducedMotion()
   const {logoutEveryAccount} = useSessionApi()
   const {accounts, currentAccount} = useSession()
+  const verifierRights = useVerifierRights(currentAccount?.did)
+  const {data: verificationQueue} = useVerificationQueueQuery()
   const switchAccountControl = useDialogControl()
   const signOutPromptControl = Prompt.usePromptControl()
   const {data: profile} = useProfileQuery({did: currentAccount?.did})
@@ -215,6 +220,19 @@ export function SettingsScreen({}: Props) {
             </SettingsList.ItemText>
             <SettingsList.BadgeCount count={unreadCount} />
           </SettingsList.LinkItem>
+          {verifierRights?.source === 'own' && (
+            <SettingsList.LinkItem
+              to="/settings/verifications"
+              label={l`Check verifications`}>
+              <SettingsList.ItemIcon icon={VerifiedIcon} />
+              <SettingsList.ItemText>
+                <Trans>Check verifications</Trans>
+              </SettingsList.ItemText>
+              <SettingsList.BadgeCount
+                count={verificationQueue?.items.length ?? 0}
+              />
+            </SettingsList.LinkItem>
+          )}
           <SettingsList.LinkItem
             to="/settings/notifications"
             label={l`Notifications`}>

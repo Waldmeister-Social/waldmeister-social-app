@@ -5,6 +5,7 @@ import {Trans} from '@lingui/react/macro'
 
 import {urls} from '#/lib/constants'
 import {getUserDisplayName} from '#/lib/getUserDisplayName'
+import {matchesVerifiedNames} from '#/lib/verification/names'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
 import {useProfileQuery} from '#/state/queries/profile'
 import {useVerificationRecordQuery} from '#/state/queries/verification/useVerificationRecordQuery'
@@ -196,7 +197,7 @@ function VerifierCard({
 
   // Our verifications arrive from the backlink index without a body (empty
   // createdAt), so fetch the record here to recover the date and compute strict
-  // validity: the frozen handle/displayName must still match the subject's.
+  // validity: the frozen names must still match the subject's.
   const needsEnrichment = !verification.createdAt
   const {data: record} = useVerificationRecordQuery({
     uri: verification.uri,
@@ -205,8 +206,7 @@ function VerifierCard({
   const createdAt = verification.createdAt || record?.createdAt
   const isValid = needsEnrichment
     ? record
-      ? record.handle === subject.handle &&
-        record.displayName === (subject.displayName ?? '')
+      ? matchesVerifiedNames(record, subject)
       : verification.isValid
     : verification.isValid
 

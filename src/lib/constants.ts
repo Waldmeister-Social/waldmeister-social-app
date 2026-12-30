@@ -330,6 +330,20 @@ export const TRUSTED_VERIFIER_LIST_URIS =
   BRAND.verification.trustedVerifierListUris
 
 /**
+ * Waldmeister fork: those of `TRUSTED_VERIFIER_LIST_URIS` that are ours. Members
+ * of the others are external verifiers, as Bluesky's are.
+ */
+export const OWN_VERIFIER_LIST_URIS: readonly string[] =
+  BRAND.verification.ownVerifierListUris
+
+/**
+ * Waldmeister fork: whether a verification stops counting once the account is
+ * named differently (see `#/lib/verification/names`). Off until verifiers have a
+ * queue to confirm renamed accounts again, so that none loses its badge unseen.
+ */
+export const CHECK_VERIFIED_NAMES: boolean = BRAND.verification.checkNames
+
+/**
  * Whether to also honor Bluesky's own server-computed verification (the
  * `verification` field on appview profile responses). When false, only our
  * trusted-verifier verifications are shown; ours always count regardless.

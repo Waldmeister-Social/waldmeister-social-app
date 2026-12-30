@@ -2,7 +2,11 @@ import {type Client} from '@atproto/lex'
 import {AtUri} from '@atproto/syntax'
 import {type QueryClient, useQuery} from '@tanstack/react-query'
 
-import {TRUSTED_VERIFIER_LIST_URIS} from '#/lib/constants'
+import {
+  OWN_VERIFIER_LIST_URIS,
+  TRUSTED_VERIFIER_LIST_URIS,
+} from '#/lib/constants'
+import {type VerificationSource} from '#/lib/verification/sources'
 import {logger} from '#/logger'
 import {STALE} from '#/state/queries'
 import {getAllListMembers} from '#/state/queries/list-members'
@@ -11,7 +15,8 @@ import {useAppviewClient} from '#/state/session'
 
 /**
  * The trust root for our on-protocol verification: the set of DIDs allowed to
- * issue verifications that this app honors. It is the union, across every
+ * issue verifications that this app honors, each with whose verifier it is. It is
+ * the union, across every
  * configured `app.bsky.graph.list`, of that list's members plus its creator,
  * fetched at runtime so the trust root can change without an app release.
  *
@@ -33,13 +38,33 @@ function listCreatorDid(listUri: string): string {
   return new AtUri(listUri).host
 }
 
-async function fetchTrustedVerifierDids(
+/** Trusted verifiers by DID. */
+export type TrustedVerifiers = Partial<Record<string, VerificationSource>>
+
+/** Adds a verifier of the given list. On several lists, ours decides. */
+function addVerifier(
+  verifiers: TrustedVerifiers,
+  did: string,
+  listUri: string,
+) {
+  if (OWN_VERIFIER_LIST_URIS.includes(listUri)) verifiers[did] = 'own'
+  else verifiers[did] ??= 'external'
+}
+
+function listCreators(listUris: readonly string[]): TrustedVerifiers {
+  const verifiers: TrustedVerifiers = {}
+  for (const listUri of listUris) {
+    addVerifier(verifiers, listCreatorDid(listUri), listUri)
+  }
+  return verifiers
+}
+
+export async function fetchTrustedVerifiers(
   client: Client,
   listUris: readonly string[],
-): Promise<string[]> {
-  const dids = new Set<string>()
+): Promise<TrustedVerifiers> {
   // Creators are trusted unconditionally and need no fetch, so add them first.
-  for (const listUri of listUris) dids.add(listCreatorDid(listUri))
+  const verifiers = listCreators(listUris)
 
   // Resolve lists independently: trust is additive (a union of allowlists), so
   // one list failing must not discard the others - it can only make the set
@@ -53,7 +78,9 @@ async function fetchTrustedVerifierDids(
   results.forEach((result, i) => {
     if (result.status === 'fulfilled') {
       anyLoaded = true
-      for (const item of result.value) dids.add(item.subject.did)
+      for (const item of result.value) {
+        addVerifier(verifiers, item.subject.did, listUris[i])
+      }
     } else {
       logger.error('Failed to load a trusted verifier list', {
         safeMessage: result.reason,
@@ -70,11 +97,11 @@ async function fetchTrustedVerifierDids(
   if (listUris.length > 0 && !anyLoaded) {
     throw new Error('all trusted verifier lists failed to load')
   }
-  return Array.from(dids)
+  return verifiers
 }
 
 /**
- * Resolves the trusted-verifier DID set, going through the React Query cache so
+ * Resolves the trusted verifiers, going through the React Query cache so
  * every profile's verification lookup shares a single fetch (cached for an
  * hour). If the lists cannot be fetched we fall back to their creators alone
  * (the URI authorities, no network needed) rather than a hardcoded list: that
@@ -82,22 +109,20 @@ async function fetchTrustedVerifierDids(
  * The cost is that other verifiers' badges are briefly absent until the lists
  * load.
  */
-export async function ensureTrustedVerifierDids(
+export async function ensureTrustedVerifiers(
   qc: QueryClient,
   client: Client,
-): Promise<Set<string>> {
+): Promise<TrustedVerifiers> {
   try {
-    const dids = await qc.ensureQueryData({
+    return await qc.ensureQueryData({
       queryKey: createTrustedVerifiersQueryKey(TRUSTED_VERIFIER_LIST_URIS),
-      queryFn: () =>
-        fetchTrustedVerifierDids(client, TRUSTED_VERIFIER_LIST_URIS),
+      queryFn: () => fetchTrustedVerifiers(client, TRUSTED_VERIFIER_LIST_URIS),
       staleTime: STALE.HOURS.ONE,
       // Queries default to retry:false app-wide (fail fast for user-facing
       // fetches). This one is background and has no user-facing retry control,
       // so a transient blip shouldn't drop everyone to creators-only - retry it.
       retry: 2,
     })
-    return new Set(dids)
   } catch (err) {
     logger.error(
       'Failed to load trusted verifier lists, trusting creators only',
@@ -105,20 +130,20 @@ export async function ensureTrustedVerifierDids(
         safeMessage: err,
       },
     )
-    return new Set(TRUSTED_VERIFIER_LIST_URIS.map(listCreatorDid))
+    return listCreators(TRUSTED_VERIFIER_LIST_URIS)
   }
 }
 
 /**
  * Hook form of the trusted-verifier set, for UI that needs to display or manage
  * the lists directly. The verification pipeline itself resolves the set lazily
- * via `ensureTrustedVerifierDids` inside `useMuVerificationQuery`.
+ * via `ensureTrustedVerifiers` inside `useMuVerificationQuery`.
  */
 export function useTrustedVerifiersQuery() {
   const client = useAppviewClient()
   return useQuery({
     queryKey: createTrustedVerifiersQueryKey(TRUSTED_VERIFIER_LIST_URIS),
-    queryFn: () => fetchTrustedVerifierDids(client, TRUSTED_VERIFIER_LIST_URIS),
+    queryFn: () => fetchTrustedVerifiers(client, TRUSTED_VERIFIER_LIST_URIS),
     staleTime: STALE.HOURS.ONE,
     retry: 2,
   })

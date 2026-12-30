@@ -7,24 +7,16 @@ import {
   useQueryClient,
 } from '@tanstack/react-query'
 
+import {CHECK_VERIFIED_NAMES} from '#/lib/constants'
 import {getVerificationBacklinks} from '#/lib/verification/constellation'
+import {fetchVerificationRecord} from '#/lib/verification/record'
+import {type ListVerification} from '#/lib/verification/sources'
 import {STALE} from '#/state/queries'
 import {createQueryKey} from '#/state/queries/util'
-import {ensureTrustedVerifierDids} from '#/state/queries/verification/useTrustedVerifiersQuery'
+import {ensureTrustedVerifiers} from '#/state/queries/verification/useTrustedVerifiersQuery'
 import {useAppviewClient} from '#/state/session'
-import {type app} from '#/lexicons'
 
-export type MuVerification = {
-  /**
-   * Verifications of this subject issued by one of our trusted verifiers. These
-   * carry `isValid: true` and an empty `createdAt`: the backlink index gives us
-   * the record's identity but not its body, so strict validity and the creation
-   * date are resolved lazily where the record is actually fetched (the dialog).
-   */
-  verifications: app.bsky.actor.defs.VerificationView[]
-  /** Whether this subject is itself a trusted verifier. */
-  isVerifier: boolean
-}
+export type MuVerification = ListVerification
 
 const muVerificationQueryKeyRoot = 'mu-verification'
 export const createMuVerificationQueryKey = (did: string) =>
@@ -43,19 +35,37 @@ export function muVerificationQueryOptions(
     queryKey: createMuVerificationQueryKey(did ?? ''),
     staleTime: STALE.MINUTES.FIVE,
     queryFn: async () => {
-      const trusted = await ensureTrustedVerifierDids(qc, appviewClient)
+      const trusted = await ensureTrustedVerifiers(qc, appviewClient)
       const backlinks = did ? await getVerificationBacklinks(did) : []
-      const verifications = backlinks
-        .filter(b => trusted.has(b.issuer))
-        .map(b => ({
-          issuer: b.issuer,
-          uri: b.uri,
+      const verifications: MuVerification['verifications'] = []
+      for (const {issuer, uri} of backlinks) {
+        const source = trusted[issuer]
+        // Nobody vouches for themselves, whatever they may do for others.
+        if (!source || issuer === did) continue
+        const verification = {
+          issuer,
+          uri,
+          source,
           isValid: true,
           createdAt: '' as DatetimeString,
-        }))
+        }
+        if (!CHECK_VERIFIED_NAMES) {
+          verifications.push(verification)
+          continue
+        }
+        const record = await fetchVerificationRecord(uri)
+        // The backlink index can lag behind a deleted or edited record.
+        if (!record || record.subject !== did) continue
+        verifications.push({
+          ...verification,
+          createdAt: record.createdAt as DatetimeString,
+          names: {handle: record.handle, displayName: record.displayName},
+        })
+      }
       return {
         verifications,
-        isVerifier: !!did && trusted.has(did),
+        isVerifier: !!did && did in trusted,
+        verifierSource: did ? trusted[did] : undefined,
       }
     },
   })

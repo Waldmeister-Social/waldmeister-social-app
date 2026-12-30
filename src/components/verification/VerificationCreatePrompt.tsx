@@ -2,6 +2,7 @@ import {useState} from 'react'
 import {View} from 'react-native'
 import {Trans, useLingui} from '@lingui/react/macro'
 
+import {OFFICIAL_ACCOUNT_DID} from '#/lib/constants'
 import {STATEMENT_TITLE_LENGTH} from '#/lib/verification/const'
 import {type VerificationBadge} from '#/lib/verification/sources'
 import {
@@ -30,7 +31,10 @@ import * as Toast from '#/components/Toast'
 import {useFullVerificationState} from '#/components/verification'
 import {useVerificationKindStrings} from '#/components/verification/kinds'
 import {VerificationCheck} from '#/components/verification/VerificationCheck'
+import {BRAND} from '#/config/brand'
 import type * as bsky from '#/types/bsky'
+
+const brandName = BRAND.name
 
 /**
  * Verifies an account, or changes the user's verification of it. What there is
@@ -39,13 +43,18 @@ import type * as bsky from '#/types/bsky'
 export function VerificationCreatePrompt({
   control,
   profile,
+  initial,
+  onClose,
 }: {
   control: DialogControlProps
   profile: bsky.profile.AnyProfileView
+  /** What to start from, if the user has not verified the account. */
+  initial?: StatementInput
+  onClose?: () => void
 }) {
   return (
-    <Prompt.Outer control={control}>
-      <Inner control={control} profile={profile} />
+    <Prompt.Outer control={control} onClose={onClose}>
+      <Inner control={control} profile={profile} initial={initial} />
       <Dialog.Close />
     </Prompt.Outer>
   )
@@ -75,16 +84,19 @@ function toDay(date: Date): string {
 function Inner({
   control,
   profile,
+  initial,
 }: {
   control: DialogControlProps
   profile: bsky.profile.AnyProfileView
+  /** What to start from, if the user has not verified the account. */
+  initial?: StatementInput
 }) {
   const {t: l} = useLingui()
   const {gtMobile} = useBreakpoints()
   const {currentAccount} = useSession()
   const moderationOpts = useModerationOpts()
   const rights = useVerifierRights(currentAccount?.did)
-  const {verifications} = useFullVerificationState({profile})
+  const {verifications, isRevoked} = useFullVerificationState({profile})
   const {names} = useVerificationKindStrings()
   const {mutateAsync: create, isPending} = useVerificationCreateMutation()
 
@@ -92,7 +104,8 @@ function Inner({
   const others = verifications.filter(
     v => v.issuer !== currentAccount?.did && v.statement,
   )
-  const current = mine.find(v => v.statement)?.statement
+  const current = mine.find(v => v.statement)?.statement ?? initial
+  const isBlocked = isRevoked && currentAccount?.did !== OFFICIAL_ACCOUNT_DID
 
   const [kind, setKind] = useState<VerificationKind>(current?.kind ?? 'person')
   const [title, setTitle] = useState(current?.title ?? '')
@@ -100,6 +113,11 @@ function Inner({
   const [end, setEnd] = useState(
     current?.validUntil ? toDay(new Date(current.validUntil)) : '',
   )
+  // A date that has come is done with once the verifier confirms
+  const reviewOn = current?.reviewOn ? toDay(new Date(current.reviewOn)) : ''
+  const isReviewAhead = reviewOn > toDay(new Date())
+  const [hasReview, setHasReview] = useState(isReviewAhead)
+  const [review, setReview] = useState(isReviewAhead ? reviewOn : '')
   const [error, setError] = useState('')
 
   const kinds = getKinds(rights)
@@ -108,6 +126,7 @@ function Inner({
   const cleanedTitle = canHaveTitle ? cleanTitle(title) : ''
   // Only what can lapse needs an end: a title, and with it the office
   const canHaveEnd = canHaveTitle && !!cleanedTitle
+  const canHaveReview = rights?.source === 'own'
   const tomorrow = new Date()
   tomorrow.setDate(tomorrow.getDate() + 1)
 
@@ -121,16 +140,27 @@ function Inner({
       setError(l`Choose an end date in the future.`)
       return
     }
+    if (canHaveReview && hasReview && !(review >= toDay(tomorrow))) {
+      setError(l`Choose a day in the future to check this again.`)
+      return
+    }
     const statement: StatementInput = {
       kind,
       ...(cleanedTitle ? {title: cleanedTitle} : {}),
       ...(canHaveEnd && hasEnd
         ? {validUntil: new Date(`${end}T23:59:59`).toISOString()}
         : {}),
+      ...(canHaveReview && hasReview
+        ? {reviewOn: new Date(`${review}T00:00:00`).toISOString()}
+        : {}),
     }
     // A plain verification says all there is to say about a person, unless
     // others say something else
-    const isPlain = kind === 'person' && !cleanedTitle && others.length === 0
+    const isPlain =
+      kind === 'person' &&
+      !cleanedTitle &&
+      !statement.reviewOn &&
+      others.length === 0
     try {
       await create({
         profile,
@@ -226,7 +256,7 @@ function Inner({
                 {kind === 'officeHolder' ? (
                   <Trans>Office</Trans>
                 ) : (
-                  <Trans>Running for (optional)</Trans>
+                  <Trans>Role or candidacy (optional)</Trans>
                 )}
               </TextField.LabelText>
               <TextField.Root>
@@ -276,6 +306,44 @@ function Inner({
               )}
             </View>
           )}
+
+          {canHaveReview && (
+            <View style={[a.gap_sm]}>
+              <Toggle.Item
+                name="hasReview"
+                type="checkbox"
+                label={l`Remind verifiers to check again`}
+                value={hasReview}
+                onChange={setHasReview}
+                testID="verificationHasReview">
+                <Toggle.Checkbox />
+                <Toggle.LabelText>
+                  <Trans>Remind verifiers to check again</Trans>
+                </Toggle.LabelText>
+              </Toggle.Item>
+              {hasReview && (
+                <DateField.DateField
+                  testID="verificationReview"
+                  label={l`Check again on`}
+                  value={review}
+                  minimumDate={toDay(tomorrow)}
+                  onChangeDate={date => {
+                    setReview(date)
+                    setError('')
+                  }}
+                />
+              )}
+            </View>
+          )}
+
+          {isBlocked && (
+            <Admonition type="warning">
+              <Trans>
+                {brandName} has withdrawn verification from this account. Only
+                its official account can allow it again.
+              </Trans>
+            </Admonition>
+          )}
         </View>
       ) : null}
 
@@ -293,7 +361,7 @@ function Inner({
               color="primary"
               size={gtMobile ? 'small' : 'large'}
               label={confirmLabel}
-              disabled={isPending}
+              disabled={isPending || isBlocked}
               onPress={() => void onConfirm()}>
               <ButtonText>{confirmLabel}</ButtonText>
               {isPending && <ButtonIcon icon={Loader} />}

@@ -250,7 +250,7 @@
     "publicBodyVerifierListUris": [
       "at://did:plc:2lanhrca2yt4byrhv3ug34pw/app.bsky.graph.list/3n5vhreuoi32z"
     ],
-    "checkNames": false,
+    "checkNames": true,
     "includeBlueskyVerifications": true
   },
   "ageAssurance": {

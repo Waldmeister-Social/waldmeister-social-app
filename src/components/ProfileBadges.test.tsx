@@ -8,6 +8,9 @@ import {type app} from '#/lexicons'
 jest.mock('#/lib/constants', () => ({
   HITSLOP_20: {top: 20, bottom: 20, left: 20, right: 20},
 }))
+jest.mock('#/state/session', () => ({
+  useSession: () => ({currentAccount: {did: mockViewer}}),
+}))
 jest.mock('#/state/cache/profile-shadow', () => ({
   useProfileShadow: (profile: unknown) => profile,
 }))
@@ -30,6 +33,7 @@ jest.mock('#/alf/util/dimensions', () => ({useNativeFontScale: () => 2}))
 jest.mock('#/components/verification', () => ({
   useSimpleVerificationState: () => ({
     showBadge: mockVerified,
+    isPaused: mockPaused,
     role: 'verifier',
   }),
 }))
@@ -42,7 +46,7 @@ jest.mock('#/components/verification/VerificationCheck', () => ({
 jest.mock('#/components/verification/VerificationCheckButton', () => ({
   VerificationCheckButton: (props: {width: number; hitSlop: object}) => {
     const {View} = require('react-native') as typeof import('react-native')
-    return mockVerified ? (
+    return mockVerified || mockPaused ? (
       <View
         testID="verificationButton"
         style={{width: props.width}}
@@ -87,6 +91,8 @@ jest.mock('#/features/supporter', () => ({
 }))
 
 let mockVerified = false
+let mockPaused = false
+let mockViewer: string | undefined
 let mockBot = false
 let mockSupporter = false
 const profile = {did: 'did:plc:example', handle: 'example.test'} as const
@@ -108,6 +114,8 @@ function badges(
 
 beforeEach(() => {
   mockVerified = false
+  mockPaused = false
+  mockViewer = undefined
   mockBot = false
   mockSupporter = false
   jest.useFakeTimers().setSystemTime(new Date('2026-06-15T12:00:00Z'))
@@ -144,6 +152,18 @@ it('shares the hit area between adjacent interactive badges', () => {
   expect(screen.getByTestId('botButton').props).toMatchObject({
     hitSlop: {top: 20, bottom: 20, left: 4, right: 20},
   })
+})
+
+it('shows a paused mark to the account itself only', () => {
+  mockPaused = true
+  mockViewer = 'did:plc:someone'
+  const {toJSON, rerender} = render(
+    <ProfileBadges profile={profile} size="md" interactive />,
+  )
+  expect(toJSON()).toBeNull()
+  mockViewer = profile.did
+  rerender(<ProfileBadges profile={{...profile}} size="md" interactive />)
+  expect(screen.getByTestId('verificationButton')).toBeTruthy()
 })
 
 it('gives a lone bot badge its full hit area and respects disabled font scaling', () => {

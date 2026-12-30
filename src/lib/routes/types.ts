@@ -153,6 +153,7 @@ export type CommonNavigatorParams = {
   AppViewTransferSettings: undefined
   PetCompanionSettings: undefined
   SupporterSettings: undefined
+  VerificationQueue: undefined
   AccountSettings: undefined
   AutomationLabelSettings: undefined
   PrivacyAndSecuritySettings: undefined

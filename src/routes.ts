@@ -107,6 +107,7 @@ export const router = new Router<AllNavigatableRoutes>({
   AppViewTransferSettings: '/settings/network-services/transfer-app-data',
   PetCompanionSettings: '/settings/pet-companion',
   SupporterSettings: '/settings/supporter',
+  VerificationQueue: '/settings/verifications',
   SavedFeeds: '/settings/saved-feeds',
   AccountSettings: '/settings/account',
   AutomationLabelSettings: '/settings/automation-label',

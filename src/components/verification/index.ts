@@ -39,6 +39,8 @@ export type FullVerificationState = {
   verifications: SourcedVerification[]
   /** What our verifiers state the account is, if they verified it. */
   statement?: ResolvedStatement
+  /** Our own account withdrew what our verifiers gave the account. */
+  isRevoked: boolean
   /** The account is our own, which nobody can verify. */
   isOfficial: boolean
 }
@@ -89,6 +91,7 @@ export function useFullVerificationState({
             },
       verifications,
       statement: merged?.statement,
+      isRevoked: !!merged?.isRevoked,
       isOfficial: !!merged?.isOfficial,
     }
   }, [profile, currentAccount, profileState, viewerState, merged])
@@ -100,6 +103,8 @@ export type SimpleVerificationState = {
   showBadge: boolean
   /** The mark the account has earned, whether or not it is shown. */
   badge?: VerificationBadge
+  /** Lost the mark by changing its name, until a verifier confirms it again. */
+  isPaused?: boolean
   /** The public office held or run for, if it is to be shown. */
   title?: string
 }
@@ -136,6 +141,7 @@ export function useSimpleVerificationState({
       isVerified,
       showBadge: prefs.hideBadges ? false : isVerified,
       badge: getVerificationBadge(merged),
+      isPaused: !isVerified && merged.verifications.some(v => v.isRenamed),
       title: prefs.hideBadges ? undefined : merged.statement?.title,
     }
   }, [profile, merged, prefs])

@@ -118,7 +118,7 @@
         },
         "checkNames": {
           "type": "boolean",
-          "description": "Whether a verification stops counting once the account's handle or display name changed, other than in decoration such as emoji. Costs one record fetch per verified account."
+          "description": "Whether a verification stops counting once the account's handle or display name changed, other than in decoration such as emoji. Members of the brand's own lists are exempt. Costs one record fetch per verification by a listed verifier."
         },
         "includeBlueskyVerifications": {"type": "boolean"}
       }

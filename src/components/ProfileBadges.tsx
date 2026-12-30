@@ -3,6 +3,7 @@ import {View} from 'react-native'
 import {isCakeDay} from '#/lib/cake-day'
 import {HITSLOP_20} from '#/lib/constants'
 import {useProfileShadow} from '#/state/cache/profile-shadow'
+import {useSession} from '#/state/session'
 import {useTickEveryMinute} from '#/state/shell/tick-every-minute'
 import {atoms as a, useAlf, type ViewStyleProp} from '#/alf'
 import {useNativeFontScale} from '#/alf/util/dimensions'
@@ -69,13 +70,19 @@ export function ProfileBadges({
   allowFontScaling?: boolean
 }) {
   const shadowed = useProfileShadow(profile)
+  const {currentAccount} = useSession()
   const verification = useSimpleVerificationState({profile})
   const tick = useTickEveryMinute(Boolean(shadowed.createdAt))
   const showCake = isCakeDay(shadowed.createdAt, tick || Date.now())
   const isSupporter = useIsSupporter(profile.did)
+  // Only the account itself is told, by a gray mark that explains why
+  const isPausedForViewer =
+    interactive &&
+    !!verification.isPaused &&
+    profile.did === currentAccount?.did
   // In render order: the supporter mark sits right after the check.
   const badgeVisibility = [
-    verification.showBadge,
+    verification.showBadge || isPausedForViewer,
     isSupporter,
     isBotAccount(shadowed),
     showCake,

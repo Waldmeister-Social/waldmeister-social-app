@@ -465,6 +465,7 @@ func serve(cctx *cli.Context) error {
 		"/settings/network-services/transfer-app-data",
 		"/settings/pet-companion",
 		"/settings/supporter",
+		"/settings/verifications",
 		"/starter-pack/create",
 		"/starter-pack/edit/:rkey",
 		"/video-feed",

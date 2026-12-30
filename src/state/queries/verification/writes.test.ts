@@ -2,7 +2,7 @@ import {type Client} from '@atproto/lex'
 
 import {com} from '#/lexicons'
 import type * as bsky from '#/types/bsky'
-import {writeVerification} from './writes'
+import {deleteRevocation, writeRevocation, writeVerification} from './writes'
 
 const REPO = 'did:plc:verifier'
 const profile = {
@@ -92,4 +92,24 @@ it('replaces earlier verifications in the same step', async () => {
     collection: 'app.bsky.graph.verification',
     rkey: '3aaaaaaaaaa22',
   })
+})
+
+it('withdraws and allows again under the same key', async () => {
+  const call = jest.fn().mockResolvedValue({})
+  const client = {call} as unknown as Client
+  const target = {
+    repo: REPO,
+    collection: 'eu.waldmeister.graph.revocation',
+    rkey: profile.did,
+  }
+  await writeRevocation(client, REPO, profile.did)
+  expect(call).toHaveBeenLastCalledWith(
+    com.atproto.repo.putRecord,
+    expect.objectContaining({
+      ...target,
+      record: expect.objectContaining({subject: profile.did}) as unknown,
+    }),
+  )
+  await deleteRevocation(client, REPO, profile.did)
+  expect(call).toHaveBeenLastCalledWith(com.atproto.repo.deleteRecord, target)
 })

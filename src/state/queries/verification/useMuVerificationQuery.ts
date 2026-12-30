@@ -17,6 +17,7 @@ import {type ListVerification} from '#/lib/verification/sources'
 import {logger} from '#/logger'
 import {STALE} from '#/state/queries'
 import {createQueryKey} from '#/state/queries/util'
+import {ensureRevokedDids} from '#/state/queries/verification/useRevokedDidsQuery'
 import {ensureTrustedVerifiers} from '#/state/queries/verification/useTrustedVerifiersQuery'
 import {useAppviewClient} from '#/state/session'
 
@@ -40,14 +41,18 @@ export function muVerificationQueryOptions(
     staleTime: STALE.MINUTES.FIVE,
     queryFn: async () => {
       const trusted = await ensureTrustedVerifiers(qc, appviewClient)
+      const isRevoked = !!did && (await ensureRevokedDids(qc)).has(did)
       const backlinks = did ? await getVerificationBacklinks(did) : []
       const verifications: MuVerification['verifications'] = []
+      // We trust those on our own lists, whatever they call themselves
+      const checkNames =
+        CHECK_VERIFIED_NAMES && !(did && trusted[did]?.source === 'own')
       for (const {issuer, uri} of backlinks) {
         const rights = trusted[issuer]
         // Nobody vouches for themselves, whatever they may do for others.
         if (!did || !rights || issuer === did) continue
         const statement =
-          rights.source === 'own'
+          rights.source === 'own' && !isRevoked
             ? await fetchStatement(uri, {subject: did, rights}).catch(e => {
                 // Still verified, just not known as what
                 logger.error('Failed to read a verification statement', {
@@ -60,13 +65,13 @@ export function muVerificationQueryOptions(
           issuer,
           uri,
           source: rights.source,
-          isValid: true,
+          isValid: !(isRevoked && rights.source === 'own'),
           createdAt: '' as DatetimeString,
           ...(statement && {
             statement: {...statement, issuer, byOwner: rights.isOwner},
           }),
         }
-        if (!CHECK_VERIFIED_NAMES) {
+        if (!checkNames) {
           verifications.push(verification)
           continue
         }
@@ -81,6 +86,7 @@ export function muVerificationQueryOptions(
       }
       return {
         verifications,
+        ...(isRevoked && {isRevoked}),
         isVerifier: !!did && did in trusted,
         rights: did ? trusted[did] : undefined,
       }

@@ -353,8 +353,8 @@ export const PUBLIC_BODY_VERIFIER_LIST_URIS: readonly string[] =
 
 /**
  * Waldmeister fork: whether a verification stops counting once the account is
- * named differently (see `#/lib/verification/names`). Off until verifiers have a
- * queue to confirm renamed accounts again, so that none loses its badge unseen.
+ * named differently (see `#/lib/verification/names`). Verifiers find such accounts
+ * in their queue. Members of our own lists are exempt.
  */
 export const CHECK_VERIFIED_NAMES: boolean = BRAND.verification.checkNames
 

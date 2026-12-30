@@ -6,6 +6,7 @@ import {
   createMuVerificationQueryKey,
   type MuVerification,
 } from '#/state/queries/verification/useMuVerificationQuery'
+import {invalidateVerificationQueue} from '#/state/queries/verification/useVerificationQueueQuery'
 import {deleteStatement} from '#/state/queries/verification/writes'
 import {usePdsClient, useSession} from '#/state/session'
 import {useAnalytics} from '#/analytics'
@@ -58,6 +59,7 @@ export function useVerificationsRemoveMutation() {
     onSuccess({uris}, {profile}) {
       ax.metric('verification:revoke', {})
 
+      void invalidateVerificationQueue(qc)
       const key = createMuVerificationQueryKey(profile.did)
       qc.setQueryData<MuVerification>(key, prev => {
         if (!prev) return prev

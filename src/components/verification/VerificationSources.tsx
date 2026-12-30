@@ -3,6 +3,7 @@ import {msg} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
 import {Trans} from '@lingui/react/macro'
 
+import {CHECK_VERIFIED_NAMES} from '#/lib/constants'
 import {matchesVerifiedNames} from '#/lib/verification/names'
 import {type SourcedVerification} from '#/lib/verification/sources'
 import {useModerationOpts} from '#/state/preferences/moderation-opts'
@@ -99,8 +100,8 @@ function VerifierCard({
   const canAdminister = verification.issuer === currentAccount?.did
 
   // Our verifications arrive from the backlink index without a body (empty
-  // createdAt), so fetch the record here to recover the date and compute strict
-  // validity: the frozen names must still match the subject's.
+  // createdAt), so fetch the record here to recover the date and, where that has
+  // not been done yet, check that the frozen names still match the subject's.
   const needsEnrichment = !verification.createdAt
   const {data: record} = useVerificationRecordQuery({
     uri: verification.uri,
@@ -109,7 +110,8 @@ function VerifierCard({
   const createdAt = verification.createdAt || record?.createdAt
   const isValid = needsEnrichment
     ? record
-      ? matchesVerifiedNames(record, subject)
+      ? verification.isValid &&
+        (CHECK_VERIFIED_NAMES || matchesVerifiedNames(record, subject))
       : verification.isValid
     : verification.isValid
 

@@ -7,5 +7,11 @@ export const VERIFICATION_COLLECTION = 'app.bsky.graph.verification'
  */
 export const STATEMENT_COLLECTION = 'eu.waldmeister.graph.verification'
 
+/**
+ * Collection of the records that withdraw all verifications our verifiers gave an
+ * account. Only those of our own account count.
+ */
+export const REVOCATION_COLLECTION = 'eu.waldmeister.graph.revocation'
+
 /** The longest title, in characters. */
 export const STATEMENT_TITLE_LENGTH = 64

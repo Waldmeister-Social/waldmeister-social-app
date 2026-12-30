@@ -39,6 +39,8 @@ export type SourcedVerification = app.bsky.actor.defs.VerificationView & {
   source: VerificationSource
   /** What the issuer states the account is, if they do and may. */
   statement?: IssuedStatement
+  /** No longer valid because the account is named differently now. */
+  isRenamed?: boolean
 }
 
 /** Verification of an account by the verifiers on the lists we trust. */
@@ -55,6 +57,8 @@ export type ListVerification = {
   })[]
   /** Whether this subject is itself a trusted verifier. */
   isVerifier: boolean
+  /** Our own account withdrew what our verifiers gave the subject. */
+  isRevoked?: boolean
   /** What the subject may do as a verifier. */
   rights?: VerifierRights
 }
@@ -70,6 +74,8 @@ export type MergedVerificationState = Omit<
   verifierSource?: VerificationSource
   /** What our verifiers state the account is, if they verified it. */
   statement?: ResolvedStatement
+  /** Our own account withdrew what our verifiers gave the account. */
+  isRevoked?: boolean
   /** The account is our own, `OFFICIAL_ACCOUNT_DID`. */
   isOfficial?: boolean
 }
@@ -101,14 +107,19 @@ export function mergeVerifications({
 }): MergedVerificationState | undefined {
   const isVerifier = lists?.isVerifier ?? false
   const ours: SourcedVerification[] = (lists?.verifications ?? []).map(
-    ({names: verified, ...v}) => ({
-      ...v,
-      isValid:
-        v.isValid && (!verified || matchesVerifiedNames(verified, names)),
-    }),
+    ({names: verified, ...v}) => {
+      const isRenamed = !!verified && !matchesVerifiedNames(verified, names)
+      return {
+        ...v,
+        isValid: v.isValid && !isRenamed,
+        ...(isRenamed && {isRenamed}),
+      }
+    },
   )
 
-  if (!bluesky && ours.length === 0 && !isVerifier) return undefined
+  if (!bluesky && ours.length === 0 && !isVerifier && !lists?.isRevoked) {
+    return undefined
+  }
 
   // Dedupe by record URI in case one of our verifiers is also honored by
   // Bluesky and the same record shows up in both sources.
@@ -136,6 +147,7 @@ export function mergeVerifications({
 
   return {
     verifications,
+    ...(lists?.isRevoked && {isRevoked: true}),
     verifiedStatus,
     trustedVerifierStatus,
     statement:

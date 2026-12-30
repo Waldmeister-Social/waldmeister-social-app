@@ -18706,3 +18706,9 @@ msgstr "{team} · {title}"
 
 msgid "Only the team list of {brandName} says who is on the team. Enter the role alone."
 msgstr "Wer zum Team gehört, steht nur in der Team-Liste von {brandName}. Gib hier nur die Funktion ein."
+
+msgid "Trusted Verifier"
+msgstr "Vertrauenswürdiger Verifizierer"
+
+msgid "Verified Account"
+msgstr "Verifizierter Account"

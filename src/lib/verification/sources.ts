@@ -19,9 +19,11 @@ export type VerificationSource = 'own' | 'external'
 
 /**
  * What a verified account is. `public` stands for public bodies and people in
- * public office. External verifications only ever say `person`.
+ * public office, `official` for our own account and no other. External
+ * verifications only ever say `person`.
  */
-export type VerificationCategory = 'person' | 'organization' | 'public'
+export type VerificationCategory =
+  'person' | 'organization' | 'public' | 'official'
 
 /** What the mark beside a name says. */
 export type VerificationBadge = {
@@ -68,6 +70,18 @@ export type MergedVerificationState = Omit<
   verifierSource?: VerificationSource
   /** What our verifiers state the account is, if they verified it. */
   statement?: ResolvedStatement
+  /** The account is our own, `OFFICIAL_ACCOUNT_DID`. */
+  isOfficial?: boolean
+}
+
+/** Our own account, whatever anyone says about it. */
+export const OFFICIAL_STATE: MergedVerificationState = {
+  verifications: [],
+  verifiedStatus: 'valid',
+  trustedVerifierStatus: 'valid',
+  verifiedSource: 'own',
+  verifierSource: 'own',
+  isOfficial: true,
 }
 
 /**
@@ -157,10 +171,12 @@ export function getVerificationBadge({
   verifiedSource,
   verifierSource,
   statement,
+  isOfficial,
 }: Pick<
   MergedVerificationState,
-  'verifiedSource' | 'verifierSource' | 'statement'
+  'verifiedSource' | 'verifierSource' | 'statement' | 'isOfficial'
 >): VerificationBadge | undefined {
+  if (isOfficial) return {category: 'official', source: 'own', verifier: true}
   const category = CATEGORIES[statement?.kind ?? 'person']
   if (verifierSource === 'own') return {category, source: 'own', verifier: true}
   if (verifiedSource === 'own') {

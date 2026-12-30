@@ -13,6 +13,10 @@ How Waldmeister decides which mark an account gets, and how to run it.
 | Slate shield               | public body (square avatar) or person in office    |
 | Scalloped edge             | may verify others; the color says what it is itself |
 
+The account named by `verification.officialAccountDid` in `brand.json` is our own. It alone
+has a green scalloped mark. It is verified by being named there: no verifier can add to
+that or take it away, and it may verify everything.
+
 A confirmed office or candidacy is shown on a line under the name.
 
 ## Records

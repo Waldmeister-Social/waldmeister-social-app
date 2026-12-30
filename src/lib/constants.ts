@@ -336,6 +336,13 @@ export const TRUSTED_VERIFIER_LIST_URIS =
 export const OWN_VERIFIER_LIST_URIS: readonly string[] =
   BRAND.verification.ownVerifierListUris
 
+/**
+ * Waldmeister fork: our own account, or empty for none. It is verified by being
+ * named here, so nobody can verify it or take that away, and may verify all.
+ */
+export const OFFICIAL_ACCOUNT_DID: string =
+  BRAND.verification.officialAccountDid
+
 /** Waldmeister fork: our lists of who may also verify organizations. */
 export const ORGANIZATION_VERIFIER_LIST_URIS: readonly string[] =
   BRAND.verification.organizationVerifierListUris

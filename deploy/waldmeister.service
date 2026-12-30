@@ -1,0 +1,36 @@
+[Unit]
+Description=Waldmeister web app (bskyweb)
+After=network-online.target
+Wants=network-online.target
+# No start limit: after a crash loop systemd would also refuse the restart that
+# brings back the previous release.
+StartLimitIntervalSec=0
+
+[Service]
+# Override any of these in /etc/waldmeister/bskyweb.env
+Environment=HTTP_ADDRESS=127.0.0.1:8101
+Environment=METRICS_HTTP_ADDRESS=127.0.0.1:9101
+Environment=ATP_APPVIEW_HOST=https://public.api.bsky.app
+EnvironmentFile=-/etc/waldmeister/bskyweb.env
+
+WorkingDirectory=/opt/waldmeister/current
+ExecStart=/opt/waldmeister/current/bskyweb serve
+Restart=always
+RestartSec=2
+TimeoutStopSec=15
+
+# Runs as a throwaway user without write access to the system.
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

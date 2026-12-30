@@ -315,6 +315,22 @@ func serve(cctx *cli.Context) error {
 		}
 	})
 
+	// WALDMEISTER: the web build has no baseUrl (app.config.js), so the app asks
+	// for its lazy chunks and assets at the root instead of under /static. All
+	// file names there are content-hashed.
+	cacheForever := func(next echo.HandlerFunc) echo.HandlerFunc {
+		return func(c echo.Context) error {
+			c.Response().Before(func() {
+				if c.Response().Status < 300 {
+					c.Response().Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+				}
+			})
+			return next(c)
+		}
+	}
+	e.GET("/_expo/*", echo.WrapHandler(staticHandler), cacheForever)
+	e.GET("/assets/*", echo.WrapHandler(staticHandler), cacheForever)
+
 	// home
 	e.GET("/", server.WebHome)
 
@@ -410,6 +426,51 @@ func serve(cctx *cli.Context) error {
 	// EUROSKY: installed tiles, and a tile running on a page of its own
 	e.GET("/apps", server.WebGenericNoindex)
 	e.GET("/:handleOrDID/app/:rkey", server.WebGenericNoindex)
+
+	// WALDMEISTER: app routes (src/routes.ts) that would otherwise be a 404 when
+	// opened directly or reloaded
+	for _, path := range []string{
+		"/news",
+		"/news/settings",
+		"/news/explore",
+		"/news/article",
+		"/news/outlets",
+		"/news/supplements",
+		"/news/supplements/new",
+		"/news/supplements/:name/:rkey",
+		"/newsroom",
+		"/newsroom/explore",
+		"/newsroom/article",
+		"/newsroom/:name",
+		"/newsrooms",
+		"/outlets",
+		"/frontpage",
+		"/frontpage/:name",
+		"/find-contacts",
+		"/invite/scan",
+		"/messages/settings",
+		"/moderation/inbox",
+		"/moderation/inbox/settings",
+		"/moderation/inbox/notice/details",
+		"/moderation/inbox/report/:moderationService/:id",
+		"/moderation/interaction-settings",
+		"/profile/:handleOrDID/post/:rkey/image",
+		"/profile/:handleOrDID/post/:rkey/insights",
+		"/profile/:handleOrDID/post/:rkey/moment/:t",
+		"/settings/app-icon",
+		"/settings/find-contacts",
+		"/settings/network-services",
+		"/settings/network-services/content-service",
+		"/settings/network-services/image-cdn",
+		"/settings/network-services/transfer-app-data",
+		"/settings/pet-companion",
+		"/settings/supporter",
+		"/starter-pack/create",
+		"/starter-pack/edit/:rkey",
+		"/video-feed",
+	} {
+		e.GET(path, server.WebGenericNoindex)
+	}
 
 	// ipcc
 	e.GET("/ipcc", server.WebIpCC)

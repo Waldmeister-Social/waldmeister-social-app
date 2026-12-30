@@ -5,9 +5,8 @@ import {Trans} from '@lingui/react/macro'
 import {atoms as a, useTheme} from '#/alf'
 import {ArrowRight_Stroke2_Corner0_Rounded as ArrowRight} from '#/components/icons/Arrow'
 import {Full as Logo} from '#/components/icons/Logo'
-import {VerifiedCheck} from '#/components/icons/VerifiedCheck'
-import {VerifierCheck} from '#/components/icons/VerifierCheck'
 import {Text} from '#/components/Typography'
+import {VerificationCheck} from '#/components/verification/VerificationCheck'
 import {BRAND} from '#/config/brand'
 
 const ICON_SIZE = 56
@@ -54,13 +53,16 @@ export function VerificationAnnouncementIllustration() {
       <Arrow />
 
       <Step labelText={<Trans>Trusted Verifier</Trans>}>
-        <VerifierCheck width={ICON_SIZE} fill={t.palette.primary_500} />
+        <VerificationCheck
+          width={ICON_SIZE}
+          badge={{category: 'person', source: 'own', verifier: true}}
+        />
       </Step>
 
       <Arrow />
 
       <Step labelText={<Trans>Verified Account</Trans>}>
-        <VerifiedCheck width={ICON_SIZE} fill={t.palette.primary_500} />
+        <VerificationCheck width={ICON_SIZE} />
       </Step>
     </View>
   )

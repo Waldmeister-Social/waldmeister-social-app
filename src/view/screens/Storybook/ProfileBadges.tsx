@@ -7,11 +7,13 @@ import {
   type ViewStyle,
 } from 'react-native'
 
+import {type VerificationBadge} from '#/lib/verification/sources'
 import * as Item from '#/screens/Notifications/components/NotificationItem/Item'
 import {atoms as a, ThemeProvider, useAlf, useTheme} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import {ProfileBadges as Badges, type Size} from '#/components/ProfileBadges'
 import {H1, H3, Text} from '#/components/Typography'
+import {VerificationCheck} from '#/components/verification/VerificationCheck'
 import type * as bsky from '#/types/bsky'
 
 type Names = 'caps' | 'real'
@@ -453,6 +455,38 @@ function Specimens({names}: {names: Names}) {
       </Specimen>
 
       <CallSites name={name.short} />
+
+      <H3>Verification marks</H3>
+      <VerificationMarks />
+    </View>
+  )
+}
+
+/** Every mark at the sizes in use, and large. */
+function VerificationMarks() {
+  const badges: VerificationBadge[] = [
+    {category: 'person', source: 'own', verifier: false},
+    {category: 'organization', source: 'own', verifier: false},
+    {category: 'public', source: 'own', verifier: false},
+    {category: 'person', source: 'own', verifier: true},
+    {category: 'organization', source: 'own', verifier: true},
+    {category: 'public', source: 'own', verifier: true},
+    {category: 'person', source: 'external', verifier: false},
+    {category: 'person', source: 'external', verifier: true},
+  ]
+  return (
+    <View testID="verificationMarks" style={[a.gap_md]}>
+      {[12, 14, 18, 48].map(width => (
+        <View key={width} style={[a.flex_row, a.align_center, a.gap_md]}>
+          {badges.map(badge => (
+            <VerificationCheck
+              key={JSON.stringify(badge)}
+              width={width}
+              badge={badge}
+            />
+          ))}
+        </View>
+      ))}
     </View>
   )
 }

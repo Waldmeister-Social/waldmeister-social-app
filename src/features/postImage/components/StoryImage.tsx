@@ -524,10 +524,7 @@ function StoryCard({
              */}
             {verification.showBadge && (
               <View style={[a.pl_2xs]}>
-                <VerificationCheck
-                  verifier={verification.role === 'verifier'}
-                  width={10}
-                />
+                <VerificationCheck badge={verification.badge} width={13} />
               </View>
             )}
           </View>

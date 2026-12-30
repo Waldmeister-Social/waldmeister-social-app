@@ -1,6 +1,7 @@
 import {type Insets, View} from 'react-native'
 import {useLingui} from '@lingui/react/macro'
 
+import {type VerificationBadge} from '#/lib/verification/sources'
 import {type Shadow} from '#/state/cache/types'
 import {atoms as a, useTheme} from '#/alf'
 import {Button} from '#/components/Button'
@@ -11,7 +12,10 @@ import {VerificationCheck} from '#/components/verification/VerificationCheck'
 import {VerificationsDialog} from '#/components/verification/VerificationsDialog'
 import {VerifierDialog} from '#/components/verification/VerifierDialog'
 import {useAnalytics} from '#/analytics'
+import {BRAND} from '#/config/brand'
 import type * as bsky from '#/types/bsky'
+
+const brandName = BRAND.name
 
 export function shouldShowVerificationCheckButton(
   state: FullVerificationState,
@@ -93,6 +97,13 @@ function Badge({
   const verifierDialogControl = useDialogControl()
 
   const verifiedByHidden = !state.profile.showBadge && state.profile.isViewer
+  const isInactive = verifiedByHidden || !state.profile.isVerified
+  // Without a valid verification, a plain mark in the inactive color
+  const badge: VerificationBadge = state.profile.badge ?? {
+    category: 'person',
+    source: 'own',
+    verifier: state.profile.role === 'verifier',
+  }
 
   return (
     <>
@@ -100,13 +111,21 @@ function Badge({
         label={
           state.profile.isViewer
             ? l`View your verifications`
-            : l`View this user's verifications`
+            : badge.verifier
+              ? badge.source === 'own'
+                ? l`Verifier for ${brandName}. View details`
+                : l`Verifier elsewhere. View details`
+              : badge.source === 'own' && !isInactive
+                ? l`Verified by ${brandName}. View details`
+                : badge.source === 'external'
+                  ? l`Verified elsewhere. View details`
+                  : l`View this user's verifications`
         }
         hitSlop={hitSlop}
         onPress={evt => {
           evt.preventDefault()
           ax.metric('verification:badge:click', {})
-          if (state.profile.role === 'verifier') {
+          if (badge.verifier) {
             verifierDialogControl.open()
           } else {
             verificationsDialogControl.open()
@@ -131,13 +150,9 @@ function Badge({
             <VerificationCheck
               width={width}
               fill={
-                verifiedByHidden
-                  ? t.atoms.bg_contrast_100.backgroundColor
-                  : state.profile.isVerified
-                    ? t.palette.primary_500
-                    : t.atoms.bg_contrast_100.backgroundColor
+                isInactive ? t.atoms.bg_contrast_100.backgroundColor : undefined
               }
-              verifier={state.profile.role === 'verifier'}
+              badge={badge}
             />
           </View>
         )}

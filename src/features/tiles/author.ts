@@ -1,6 +1,11 @@
 import {type Client} from '@atproto/lex'
 import {type QueryClient} from '@tanstack/react-query'
 
+import {
+  getVerificationBadge,
+  mergeVerifications,
+  type VerificationBadge,
+} from '#/lib/verification/sources'
 import {STALE} from '#/state/queries'
 import {useProfileQuery} from '#/state/queries/profile'
 import {useMuVerificationQuery} from '#/state/queries/verification/useMuVerificationQuery'
@@ -50,6 +55,8 @@ export type TileAuthor = {
    * knows either way; false once the lookup has failed.
    */
   trusted: boolean | undefined
+  /** The mark for a trusted author, by whether we or others verified them. */
+  badge?: VerificationBadge
 }
 
 /**
@@ -71,5 +78,8 @@ export function useTileAuthor(tile: TileRef | string): TileAuthor | undefined {
   } else if (verification.isError) {
     trusted = false
   }
-  return {profile, trusted}
+  // Bluesky's verifications let no tile run, so the mark leaves them out too
+  const merged = mergeVerifications({names: profile, lists: verification.data})
+  const badge = merged && getVerificationBadge(merged)
+  return {profile, trusted, badge: badge && {...badge, verifier: false}}
 }

@@ -1,10 +1,14 @@
 import {useMemo} from 'react'
 
+import {
+  getVerificationBadge,
+  type SourcedVerification,
+  type VerificationBadge,
+} from '#/lib/verification/sources'
 import {usePreferencesQuery} from '#/state/queries/preferences'
 import {useCurrentAccountProfile} from '#/state/queries/useCurrentAccountProfile'
 import {useMergedVerificationState} from '#/state/queries/verification/useMergedVerificationState'
 import {useSession} from '#/state/session'
-import {type app} from '#/lexicons'
 import type * as bsky from '#/types/bsky'
 
 export type FullVerificationState = {
@@ -14,6 +18,8 @@ export type FullVerificationState = {
     wasVerified: boolean
     isViewer: boolean
     showBadge: boolean
+    /** The mark the account has earned, whether or not it is shown. */
+    badge?: VerificationBadge
   }
   viewer:
     | {
@@ -29,7 +35,7 @@ export type FullVerificationState = {
    * The merged verification records (ours + Bluesky's), exposed so consumers
    * read these instead of reaching into `profile.verification` directly.
    */
-  verifications: app.bsky.actor.defs.VerificationView[]
+  verifications: SourcedVerification[]
 }
 
 export function useFullVerificationState({
@@ -85,6 +91,8 @@ export type SimpleVerificationState = {
   role: 'default' | 'verifier'
   isVerified: boolean
   showBadge: boolean
+  /** The mark the account has earned, whether or not it is shown. */
+  badge?: VerificationBadge
 }
 
 export function useSimpleVerificationState({
@@ -118,6 +126,7 @@ export function useSimpleVerificationState({
       role: isVerifierUser ? 'verifier' : 'default',
       isVerified,
       showBadge: prefs.hideBadges ? false : isVerified,
+      badge: getVerificationBadge(merged),
     }
   }, [profile, merged, prefs])
 }

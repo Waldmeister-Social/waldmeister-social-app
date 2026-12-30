@@ -72,11 +72,7 @@ export function TileAuthorLine({
           {name}
         </Text>
         {author.trusted && (
-          <VerificationCheck
-            width={12}
-            fill={t.palette.primary_500}
-            verifier={false}
-          />
+          <VerificationCheck width={14} badge={author.badge} />
         )}
         <Text
           emoji

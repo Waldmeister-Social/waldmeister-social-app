@@ -78,7 +78,12 @@ function importAppIcon(entry) {
    * scale into its geometry before codegen. Both paint layers are preserved
    * in the SVG components and native font glyphs.
    */
-  const checkmarkBacking = ['VerifiedCheck', 'VerifierCheck'].includes(name)
+  const checkmarkBacking = [
+    'VerifiedCheck',
+    'VerifierCheck',
+    'OrganizationCheck',
+    'PublicBodyCheck',
+  ].includes(name)
     ? '<path fill="#fff" d="M64 128a64 64 0 1 0 128 0 64 64 0 1 0-128 0Z"/>'
     : ''
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" fill="currentColor" fill-rule="evenodd"><g transform="scale(${size / 256})${rotation}">${checkmarkBacking}${paths}</g></svg>`

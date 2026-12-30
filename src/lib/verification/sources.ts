@@ -10,6 +10,22 @@ import {type app} from '#/lexicons'
  */
 export type VerificationSource = 'own' | 'external'
 
+/**
+ * What a verified account is. `public` stands for public bodies and people in
+ * public office. External verifications only ever say `person`.
+ */
+export type VerificationCategory = 'person' | 'organization' | 'public'
+
+/** What the mark beside a name says. */
+export type VerificationBadge = {
+  /** Color, and shape unless the account is a verifier. */
+  category: VerificationCategory
+  /** Filled for our own, an outline for external ones. */
+  source: VerificationSource
+  /** Scalloped edge: the account may verify others. */
+  verifier: boolean
+}
+
 export type SourcedVerification = app.bsky.actor.defs.VerificationView & {
   source: VerificationSource
 }
@@ -107,4 +123,24 @@ export function mergeVerifications({
         ? 'external'
         : undefined,
   }
+}
+
+/**
+ * The mark for an account, or undefined for none. What we vouch for goes first:
+ * an account we verified is marked as such even if it is a verifier elsewhere.
+ */
+export function getVerificationBadge({
+  verifiedSource,
+  verifierSource,
+}: Pick<MergedVerificationState, 'verifiedSource' | 'verifierSource'>):
+  VerificationBadge | undefined {
+  // Records do not carry a category yet
+  const category = 'person'
+  if (verifierSource === 'own') return {category, source: 'own', verifier: true}
+  if (verifiedSource === 'own') {
+    return {category, source: 'own', verifier: false}
+  }
+  if (verifierSource) return {category, source: verifierSource, verifier: true}
+  if (verifiedSource) return {category, source: verifiedSource, verifier: false}
+  return undefined
 }

@@ -119,13 +119,7 @@ function ByLine({author}: {author: TileAuthor | undefined}) {
         ]}>
         {name}
       </Text>
-      {author.trusted && (
-        <VerificationCheck
-          width={11}
-          fill={t.palette.primary_500}
-          verifier={false}
-        />
-      )}
+      {author.trusted && <VerificationCheck width={13} badge={author.badge} />}
     </View>
   )
 }

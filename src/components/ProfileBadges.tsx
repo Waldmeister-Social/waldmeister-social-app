@@ -18,29 +18,36 @@ import type * as bsky from '#/types/bsky'
 export type Size = 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 const verificationIconSizes: Record<Size, number> = {
-  xs: 10,
-  sm: 12,
-  md: 14,
-  lg: 18,
-  xl: 22,
+  xs: 12,
+  sm: 15,
+  md: 17,
+  lg: 21,
+  xl: 25,
 } as const
 
 const botIconSizes: Record<Size, number> = {
-  xs: 11,
-  sm: 13,
-  md: 15,
-  lg: 19,
-  xl: 23,
+  xs: 13,
+  sm: 16,
+  md: 18,
+  lg: 22,
+  xl: 26,
 } as const
 
 /*
  * Inside a Text, the badges sit with their bottom on the baseline on every
  * platform (iOS needs patches/react-native/inline-view-baseline.patch). They
- * are a little taller than the cap height of the names they follow, which
- * leaves them about 0.75pt above its centre on iOS, Android and web (measured
- * in the Storybook "Profile badges" section), so nudge them down by that.
+ * are taller than the cap height of the names they follow, which leaves them
+ * above its centre, so nudge them down by that. Upstream measured 0.75pt for its
+ * badges (in the Storybook "Profile badges" section); ours are 3pt larger (xs
+ * 2pt), and half of that adds to it.
  */
-const INLINE_OFFSET = 0.75
+const inlineOffsets: Record<Size, number> = {
+  xs: 1.75,
+  sm: 2.25,
+  md: 2.25,
+  lg: 2.25,
+  xl: 2.25,
+} as const
 
 export function ProfileBadges({
   profile,
@@ -115,7 +122,7 @@ export function ProfileBadges({
         gap,
         inline && [
           a.px_2xs,
-          {transform: [{translateY: INLINE_OFFSET * scaleMultiplier}]},
+          {transform: [{translateY: inlineOffsets[size] * scaleMultiplier}]},
         ],
         style,
       ]}>
@@ -127,7 +134,7 @@ export function ProfileBadges({
         />
       ) : verification.showBadge ? (
         <VerificationCheck
-          verifier={verification.role === 'verifier'}
+          badge={verification.badge}
           width={verificationIconWidth}
         />
       ) : null}

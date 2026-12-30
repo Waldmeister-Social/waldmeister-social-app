@@ -15,7 +15,8 @@ Go or checkout of this repository to run it.
 
 ## Setup
 
-On the server (x86_64 Linux with systemd), in an up-to-date checkout:
+On the server (ARM64 Linux with systemd; for x86_64, change `runs-on` and `GOARCH` in the
+workflow), in an up-to-date checkout:
 
 ```bash
 ssh-keygen -t ed25519 -N '' -C github-deploy -f ~/github-deploy

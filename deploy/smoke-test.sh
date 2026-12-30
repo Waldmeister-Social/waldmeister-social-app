@@ -15,9 +15,14 @@ trap 'kill $! 2>/dev/null || true' EXIT
 curl -fsS --retry 20 --retry-connrefused --retry-delay 1 -o /dev/null "$URL/"
 
 failed=0
+count=0
 check() { # path, expected content type
   local got
-  got=$(curl -sS -o /dev/null -w '%{http_code} %{content_type}' "$URL$1")
+  # bskyweb limits requests per client, so ask as a new one (a documentation
+  # address) every time.
+  count=$((count + 1))
+  got=$(curl -sS -o /dev/null -w '%{http_code} %{content_type}' \
+    -H "X-Forwarded-For: 203.0.113.$((count % 250 + 1))" "$URL$1")
   if [[ "$got" == "200 $2"* ]]; then
     echo "ok   $1"
   else

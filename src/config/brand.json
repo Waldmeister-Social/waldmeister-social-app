@@ -238,14 +238,18 @@
   "verification": {
     "trustedVerifierListUris": [
       "at://did:plc:ooensn4mr5mhznzypvxelfa3/app.bsky.graph.list/3mogaw2g4an23",
-      "at://did:plc:5ur5o2ioynlahbbqagqcf4mj/app.bsky.graph.list/3mqzkqvikl22g"
+      "at://did:plc:2lanhrca2yt4byrhv3ug34pw/app.bsky.graph.list/3n5vhperrl32z"
     ],
     "officialAccountDid": "did:plc:2lanhrca2yt4byrhv3ug34pw",
     "ownVerifierListUris": [
-      "at://did:plc:5ur5o2ioynlahbbqagqcf4mj/app.bsky.graph.list/3mqzkqvikl22g"
+      "at://did:plc:2lanhrca2yt4byrhv3ug34pw/app.bsky.graph.list/3n5vhperrl32z"
     ],
-    "organizationVerifierListUris": [],
-    "publicBodyVerifierListUris": [],
+    "organizationVerifierListUris": [
+      "at://did:plc:2lanhrca2yt4byrhv3ug34pw/app.bsky.graph.list/3n5vhq2ukr32z"
+    ],
+    "publicBodyVerifierListUris": [
+      "at://did:plc:2lanhrca2yt4byrhv3ug34pw/app.bsky.graph.list/3n5vhreuoi32z"
+    ],
     "checkNames": false,
     "includeBlueskyVerifications": true
   },

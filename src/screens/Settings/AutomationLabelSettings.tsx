@@ -147,10 +147,7 @@ export function AutomationLabelSettingsScreen({}: Props) {
                       {profile.displayName || profile.handle}
                     </Text>
                     {verification.isVerified && (
-                      <VerificationCheck
-                        verifier={verification.role === 'verifier'}
-                        size="sm"
-                      />
+                      <VerificationCheck badge={verification.badge} size="sm" />
                     )}
                     {isSupporter && <SupporterBadge width={16} />}
                     <View style={{top: platform({ios: -1})}}>

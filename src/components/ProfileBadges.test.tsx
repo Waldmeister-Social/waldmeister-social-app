@@ -127,10 +127,10 @@ it('retains scaled verification and bot badges without reading beta preferences'
   mockBot = true
   render(<ProfileBadges profile={profile} size="md" />)
   expect(screen.getByTestId('verificationBadge').props).toMatchObject({
-    style: {width: 42},
+    style: {width: 51},
   })
   expect(screen.getByTestId('botBadge').props).toMatchObject({
-    style: {width: 45},
+    style: {width: 54},
   })
 })
 
@@ -158,14 +158,14 @@ it('gives a lone bot badge its full hit area and respects disabled font scaling'
   )
   expect(screen.queryByTestId('verificationButton')).toBeNull()
   expect(screen.getByTestId('botButton').props).toMatchObject({
-    style: {width: 15},
+    style: {width: 18},
     hitSlop: {top: 20, bottom: 20, left: 20, right: 20},
   })
 })
 
 it('renders a scaled cake even when there are no other badges', () => {
   render(badges())
-  expect(screen.getByTestId('cakeDayBadge').props.width).toBe(45)
+  expect(screen.getByTestId('cakeDayBadge').props.width).toBe(54)
   expect(screen.getByTestId('cakeDayBadge').props.interactive).toBe(false)
 })
 
@@ -173,7 +173,7 @@ it('supports the interactive profile header and its badge size', () => {
   render(badges({interactive: true, size: 'lg'}))
   const badge = screen.getByTestId('cakeDayBadge')
   expect(badge.props.interactive).toBe(true)
-  expect(badge.props.width).toBe(57)
+  expect(badge.props.width).toBe(66)
   expect(badge.props.hitSlop).toEqual({
     top: 20,
     bottom: 20,
@@ -209,11 +209,11 @@ it('shares hit areas when verification, bot, and cake badges are all visible', (
 it('retains inline alignment for a cake badge with font scaling disabled', () => {
   render(badges({inline: true, allowFontScaling: false}))
   const badge = screen.getByTestId('cakeDayBadge')
-  expect(badge.props.width).toBe(15)
+  expect(badge.props.width).toBe(18)
   expect(screen.toJSON()).toMatchObject({
     props: {
       style: expect.arrayContaining([
-        [{paddingHorizontal: 4}, {transform: [{translateY: 0.75}]}],
+        [{paddingHorizontal: 4}, {transform: [{translateY: 2.25}]}],
       ]),
     },
   })
@@ -248,7 +248,7 @@ it('renders the supporter mark at the verification size with no other badge', ()
   mockSupporter = true
   render(<ProfileBadges profile={profile} size="sm" allowFontScaling={false} />)
   expect(screen.getByTestId('supporterBadge').props).toMatchObject({
-    width: 12,
+    width: 15,
     interactive: false,
     hitSlop: {top: 20, bottom: 20, left: 20, right: 20},
   })
@@ -272,7 +272,7 @@ it('shares the hit area between the verification and supporter badges', () => {
     right: 4,
   })
   expect(screen.getByTestId('supporterBadge').props).toMatchObject({
-    width: 18,
+    width: 21,
     interactive: true,
     hitSlop: {top: 20, bottom: 20, left: 4, right: 20},
   })

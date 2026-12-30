@@ -18429,3 +18429,39 @@ msgstr "Dein Nutzername und dein Passwort werden an <0>{host}</0> übermittelt. 
 #: src/components/verification/VerificationsDialog.tsx:67
 msgid "Your verifications"
 msgstr "Deine Verifizierungen"
+
+msgid "{brandName} has chosen this account to verify others. Its check mark has a scalloped edge."
+msgstr "{brandName} hat diesen Account ausgewählt, um andere zu verifizieren. Sein Häkchen hat einen gewellten Rand."
+
+msgid "{brandName} has verified this account."
+msgstr "{brandName} hat diesen Account verifiziert."
+
+msgid "{userName} is a verifier elsewhere"
+msgstr "{userName} ist anderswo Verifizierer"
+
+msgid "It is also a verifier elsewhere."
+msgstr "Er ist außerdem anderswo Verifizierer."
+
+msgid "Others, such as Bluesky, have verified this account, but {brandName} has not."
+msgstr "Andere, zum Beispiel Bluesky, haben diesen Account verifiziert, {brandName} aber nicht."
+
+msgid "This account verifies others, for example on Bluesky. {brandName} has not chosen it as a verifier, so its check mark is only an outline."
+msgstr "Dieser Account verifiziert andere, zum Beispiel auf Bluesky. {brandName} hat ihn nicht als Verifizierer ausgewählt, deshalb ist sein Häkchen nur ein Umriss."
+
+msgid "Verified by {brandName}. View details"
+msgstr "Von {brandName} verifiziert. Details ansehen"
+
+msgid "Verified elsewhere by:"
+msgstr "Anderswo verifiziert von:"
+
+msgid "Verified elsewhere. View details"
+msgstr "Anderswo verifiziert. Details ansehen"
+
+msgid "Verifier elsewhere. View details"
+msgstr "Anderswo Verifizierer. Details ansehen"
+
+msgid "Verifier for {brandName}. View details"
+msgstr "Verifizierer für {brandName}. Details ansehen"
+
+msgid "You are a verifier elsewhere"
+msgstr "Du bist anderswo Verifizierer"

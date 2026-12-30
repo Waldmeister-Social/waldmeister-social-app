@@ -1,5 +1,9 @@
 import {type app} from '#/lexicons'
-import {type ListVerification, mergeVerifications} from './sources'
+import {
+  getVerificationBadge,
+  type ListVerification,
+  mergeVerifications,
+} from './sources'
 
 type Verification = ListVerification['verifications'][number]
 
@@ -125,5 +129,28 @@ describe('mergeVerifications', () => {
       trustedVerifierStatus: 'valid',
       verifierSource: 'external',
     })
+  })
+})
+
+describe('getVerificationBadge', () => {
+  it.each([
+    [{}, undefined],
+    [{verifiedSource: 'own'}, {source: 'own', verifier: false}],
+    [{verifiedSource: 'external'}, {source: 'external', verifier: false}],
+    [{verifierSource: 'own'}, {source: 'own', verifier: true}],
+    [{verifierSource: 'external'}, {source: 'external', verifier: true}],
+    [
+      {verifierSource: 'own', verifiedSource: 'external'},
+      {source: 'own', verifier: true},
+    ],
+    // Verified by us, a verifier elsewhere only
+    [
+      {verifierSource: 'external', verifiedSource: 'own'},
+      {source: 'own', verifier: false},
+    ],
+  ] as const)('marks %j as %j', (state, expected) => {
+    const badge = getVerificationBadge(state)
+    if (expected) expect(badge).toEqual({category: 'person', ...expected})
+    else expect(badge).toBeUndefined()
   })
 })

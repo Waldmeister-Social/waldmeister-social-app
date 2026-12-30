@@ -1,4 +1,4 @@
-import {Text as RNText, View} from 'react-native'
+import {View} from 'react-native'
 import {msg} from '@lingui/core/macro'
 import {useLingui} from '@lingui/react'
 import {Trans} from '@lingui/react/macro'
@@ -8,13 +8,16 @@ import {useSession} from '#/state/session'
 import {atoms as a, useBreakpoints, useTheme, web} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
-import {VerifierCheck} from '#/components/icons/VerifierCheck'
 import {Text} from '#/components/Typography'
 import {type FullVerificationState} from '#/components/verification'
 import {VerificationAnnouncementIllustration} from '#/components/verification/VerificationAnnouncementIllustration'
+import {VerificationSources} from '#/components/verification/VerificationSources'
+import {BRAND} from '#/config/brand'
 import type * as bsky from '#/types/bsky'
 
 export {useDialogControl} from '#/components/Dialog'
+
+const brandName = BRAND.name
 
 export function VerifierDialog({
   control,
@@ -41,6 +44,7 @@ export function VerifierDialog({
 function Inner({
   profile,
   control,
+  verificationState: state,
 }: {
   control: Dialog.DialogControlProps
   profile: bsky.profile.AnyProfileView
@@ -53,9 +57,14 @@ function Inner({
 
   const isSelf = profile.did === currentAccount?.did
   const userName = getUserDisplayName(profile)
-  const label = isSelf
-    ? _(msg`You are a trusted verifier`)
-    : _(msg`${userName} is a trusted verifier`)
+  const isOwn = state.profile.badge?.source !== 'external'
+  const label = isOwn
+    ? isSelf
+      ? _(msg`You are a trusted verifier`)
+      : _(msg`${userName} is a trusted verifier`)
+    : isSelf
+      ? _(msg`You are a verifier elsewhere`)
+      : _(msg`${userName} is a verifier elsewhere`)
 
   return (
     <Dialog.ScrollableInner
@@ -65,16 +74,18 @@ function Inner({
         gtMobile && web({width: 'auto', maxWidth: 400, minWidth: 200}),
       ]}>
       <View style={[a.gap_lg]}>
-        <View
-          style={[
-            a.w_full,
-            a.rounded_md,
-            a.overflow_hidden,
-            t.atoms.bg_contrast_25,
-            {minHeight: 100},
-          ]}>
-          <VerificationAnnouncementIllustration />
-        </View>
+        {isOwn && (
+          <View
+            style={[
+              a.w_full,
+              a.rounded_md,
+              a.overflow_hidden,
+              t.atoms.bg_contrast_25,
+              {minHeight: 100},
+            ]}>
+            <VerificationAnnouncementIllustration />
+          </View>
+        )}
 
         <View style={[a.gap_sm]}>
           <Text
@@ -82,15 +93,27 @@ function Inner({
             {label}
           </Text>
           <Text style={[a.text_md, a.leading_snug]}>
-            <Trans>
-              Accounts with a scalloped check mark{' '}
-              <RNText>
-                <VerifierCheck width={14} />
-              </RNText>{' '}
-              are trusted verifiers. They can verify individual accounts.
-            </Trans>
+            {isOwn ? (
+              <Trans>
+                {brandName} has chosen this account to verify others. Its check
+                mark has a scalloped edge.
+              </Trans>
+            ) : (
+              <Trans>
+                This account verifies others, for example on Bluesky.{' '}
+                {brandName} has not chosen it as a verifier, so its check mark
+                is only an outline.
+              </Trans>
+            )}
           </Text>
         </View>
+
+        <VerificationSources
+          verifications={state.verifications}
+          subject={profile}
+          isViewer={isSelf}
+          outerDialogControl={control}
+        />
 
         <View
           style={[

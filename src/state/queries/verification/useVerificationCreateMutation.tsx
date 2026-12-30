@@ -1,5 +1,6 @@
 import {useMutation, useQueryClient} from '@tanstack/react-query'
 
+import {OFFICIAL_ACCOUNT_DID} from '#/lib/constants'
 import {mayState} from '#/lib/verification/statement'
 import {logger} from '#/logger'
 import {
@@ -46,6 +47,9 @@ export function useVerificationCreateMutation() {
       }
       if (profile.did === currentAccount.did) {
         throw new Error('Accounts cannot verify themselves')
+      }
+      if (profile.did === OFFICIAL_ACCOUNT_DID) {
+        throw new Error('Our own account needs no verification')
       }
       const verifiers = await ensureTrustedVerifiers(qc, appviewClient)
       const rights = verifiers[currentAccount.did]

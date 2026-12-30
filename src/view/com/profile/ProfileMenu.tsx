@@ -438,6 +438,7 @@ let ProfileMenu = ({
                 )}
                 {verification.viewer.role === 'verifier' &&
                   !verification.profile.isViewer &&
+                  !verification.isOfficial &&
                   verification.viewer.hasIssuedVerification && (
                     <Menu.Item
                       testID="profileHeaderDropdownVerificationChangeButton"
@@ -451,6 +452,7 @@ let ProfileMenu = ({
                   )}
                 {verification.viewer.role === 'verifier' &&
                   !verification.profile.isViewer &&
+                  !verification.isOfficial &&
                   (verification.viewer.hasIssuedVerification ? (
                     <Menu.Item
                       testID="profileHeaderDropdownVerificationRemoveButton"

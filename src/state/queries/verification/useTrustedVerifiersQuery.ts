@@ -3,6 +3,7 @@ import {AtUri} from '@atproto/syntax'
 import {type QueryClient, useQuery} from '@tanstack/react-query'
 
 import {
+  OFFICIAL_ACCOUNT_DID,
   ORGANIZATION_VERIFIER_LIST_URIS,
   OWN_VERIFIER_LIST_URIS,
   PUBLIC_BODY_VERIFIER_LIST_URIS,
@@ -80,6 +81,14 @@ function listCreators(listUris: readonly string[]): TrustedVerifiers {
   const verifiers: TrustedVerifiers = {}
   for (const listUri of listUris) {
     addRights(verifiers, listCreatorDid(listUri), listUri, true)
+  }
+  if (OFFICIAL_ACCOUNT_DID) {
+    verifiers[OFFICIAL_ACCOUNT_DID] = {
+      source: 'own',
+      organization: true,
+      publicBody: true,
+      isOwner: true,
+    }
   }
   return verifiers
 }

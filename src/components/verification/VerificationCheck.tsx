@@ -16,6 +16,8 @@ const SHAPES = {
   person: VerifiedCheck,
   organization: OrganizationCheck,
   public: PublicBodyCheck,
+  // Always a verifier, so this is never drawn
+  official: VerifiedCheck,
 }
 
 function getIcon({category, source, verifier}: VerificationBadge) {

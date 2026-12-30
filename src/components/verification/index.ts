@@ -39,6 +39,8 @@ export type FullVerificationState = {
   verifications: SourcedVerification[]
   /** What our verifiers state the account is, if they verified it. */
   statement?: ResolvedStatement
+  /** The account is our own, which nobody can verify. */
+  isOfficial: boolean
 }
 
 export function useFullVerificationState({
@@ -87,6 +89,7 @@ export function useFullVerificationState({
             },
       verifications,
       statement: merged?.statement,
+      isOfficial: !!merged?.isOfficial,
     }
   }, [profile, currentAccount, profileState, viewerState, merged])
 }
@@ -139,8 +142,8 @@ export function useSimpleVerificationState({
 }
 
 /**
- * Avatars of organizations and public bodies we verified are square, those of
- * people round. Returns undefined to leave the shape as it is otherwise.
+ * Our own avatar and those of organizations and public bodies we verified are
+ * square, those of people round. Returns undefined to leave the shape as it is otherwise.
  *
  * Pass no profile where the shape would not tell, such as in small avatars, to
  * save looking up the verification.
@@ -153,7 +156,7 @@ export function useVerifiedAvatarShape(
   const kind = merged?.statement?.kind
   return showBadge &&
     badge?.source === 'own' &&
-    (kind === 'organization' || kind === 'publicBody')
+    (merged?.isOfficial || kind === 'organization' || kind === 'publicBody')
     ? 'square'
     : undefined
 }

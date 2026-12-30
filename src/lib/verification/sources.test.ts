@@ -3,6 +3,7 @@ import {
   getVerificationBadge,
   type ListVerification,
   mergeVerifications,
+  OFFICIAL_STATE,
 } from './sources'
 
 type Verification = ListVerification['verifications'][number]
@@ -216,5 +217,13 @@ describe('categories', () => {
       source: 'external',
       verifier: false,
     })
+  })
+})
+
+it('marks our own account like no other', () => {
+  expect(getVerificationBadge(OFFICIAL_STATE)).toEqual({
+    category: 'official',
+    source: 'own',
+    verifier: true,
   })
 })

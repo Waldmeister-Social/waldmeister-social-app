@@ -20,6 +20,7 @@ const mockStatement = jest.fn()
 jest.mock('#/state/session', () => ({}))
 jest.mock('#/logger', () => ({logger: {error: jest.fn()}}))
 jest.mock('#/lib/constants', () => ({
+  OFFICIAL_ACCOUNT_DID: 'did:plc:official',
   TRUSTED_VERIFIER_LIST_URIS: [
     'at://did:plc:other/app.bsky.graph.list/other',
     'at://did:plc:owner/app.bsky.graph.list/own',
@@ -103,6 +104,8 @@ it('says whose verifier the account is', async () => {
 
 it('gives each verifier the rights of their lists, and the owner all', async () => {
   const cases = {
+    // On no list at all
+    'did:plc:official': {organization: true, publicBody: true, isOwner: true},
     'did:plc:orgs': {organization: true, publicBody: false, isOwner: false},
     'did:plc:govs': {organization: false, publicBody: true, isOwner: false},
     'did:plc:owner': {organization: true, publicBody: true, isOwner: true},

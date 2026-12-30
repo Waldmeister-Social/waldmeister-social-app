@@ -113,15 +113,17 @@ function Badge({
         label={
           state.profile.isViewer
             ? l`View your verifications`
-            : badge.verifier
-              ? badge.source === 'own'
-                ? l`Verifier for ${brandName}. View details`
-                : l`Verifier elsewhere. View details`
-              : badge.source === 'own' && !isInactive
-                ? l`${sentences[state.statement?.kind ?? 'person']} View details`
-                : badge.source === 'external'
-                  ? l`Verified elsewhere. View details`
-                  : l`View this user's verifications`
+            : state.isOfficial
+              ? l`Official account of ${brandName}. View details`
+              : badge.verifier
+                ? badge.source === 'own'
+                  ? l`Verifier for ${brandName}. View details`
+                  : l`Verifier elsewhere. View details`
+                : badge.source === 'own' && !isInactive
+                  ? l`${sentences[state.statement?.kind ?? 'person']} View details`
+                  : badge.source === 'external'
+                    ? l`Verified elsewhere. View details`
+                    : l`View this user's verifications`
         }
         hitSlop={hitSlop}
         onPress={evt => {

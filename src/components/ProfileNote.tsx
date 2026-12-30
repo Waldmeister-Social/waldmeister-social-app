@@ -2,6 +2,7 @@ import {type StyleProp, View, type ViewStyle} from 'react-native'
 import {useLingui} from '@lingui/react/macro'
 
 import {atoms as a, useTheme} from '#/alf'
+import {VerifierCheckOutline} from '#/components/icons/brands/VerifierCheck'
 import {type Props as SVGIconProps} from '#/components/icons/common'
 import {Flag_Stroke2_Corner0_Rounded as FlagIcon} from '#/components/icons/Flag'
 import {Text} from '#/components/Typography'
@@ -50,7 +51,10 @@ export function ProfileNote({
   )
 }
 
-/** The public office our verifiers confirmed that the account holds or runs for. */
+/**
+ * The public office our verifiers confirmed that the account holds or runs for,
+ * or that it is our own account.
+ */
 export function VerifiedTitle({
   profile,
   showSource = false,
@@ -62,7 +66,18 @@ export function VerifiedTitle({
   style?: StyleProp<ViewStyle>
 }) {
   const {t: l} = useLingui()
-  const {title} = useSimpleVerificationState({profile})
+  const {title, badge, showBadge} = useSimpleVerificationState({profile})
+  if (showBadge && badge?.category === 'official') {
+    const text = l`Official account of ${brandName}`
+    return (
+      <ProfileNote
+        icon={VerifierCheckOutline}
+        label={text}
+        text={text}
+        style={style}
+      />
+    )
+  }
   if (!title) return null
   return (
     <ProfileNote

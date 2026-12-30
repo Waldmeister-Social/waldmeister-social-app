@@ -64,13 +64,15 @@ function Inner({
   const {listRights} = useVerificationKindStrings()
   const rightsList = rights ? listRights(rights).join(', ') : ''
   const isOwn = state.profile.badge?.source !== 'external'
-  const label = isOwn
-    ? isSelf
-      ? _(msg`You are a trusted verifier`)
-      : _(msg`${userName} is a trusted verifier`)
-    : isSelf
-      ? _(msg`You are a verifier elsewhere`)
-      : _(msg`${userName} is a verifier elsewhere`)
+  const label = state.isOfficial
+    ? _(msg`Official account of ${brandName}`)
+    : isOwn
+      ? isSelf
+        ? _(msg`You are a trusted verifier`)
+        : _(msg`${userName} is a trusted verifier`)
+      : isSelf
+        ? _(msg`You are a verifier elsewhere`)
+        : _(msg`${userName} is a verifier elsewhere`)
 
   return (
     <Dialog.ScrollableInner
@@ -99,7 +101,13 @@ function Inner({
             {label}
           </Text>
           <Text style={[a.text_md, a.leading_snug]}>
-            {isOwn ? (
+            {state.isOfficial ? (
+              <Trans>
+                {brandName} itself runs this account and chooses who verifies
+                others here. Only this account has a green check mark, and
+                nobody else can verify it.
+              </Trans>
+            ) : isOwn ? (
               <Trans>
                 {brandName} has chosen this account to verify others. Its check
                 mark has a scalloped edge.
@@ -114,7 +122,7 @@ function Inner({
           </Text>
         </View>
 
-        {isOwn && rights && (
+        {isOwn && rights && !state.isOfficial && (
           <Text style={[a.text_md, a.leading_snug]}>
             <Trans>May verify: {rightsList}</Trans>
           </Text>

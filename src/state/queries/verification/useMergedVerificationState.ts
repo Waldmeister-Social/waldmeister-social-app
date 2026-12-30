@@ -1,10 +1,12 @@
 import {
   INCLUDE_BLUESKY_VERIFICATIONS,
+  OFFICIAL_ACCOUNT_DID,
   VERIFICATION_DENYLIST_DIDS,
 } from '#/lib/constants'
 import {
   type MergedVerificationState,
   mergeVerifications,
+  OFFICIAL_STATE,
 } from '#/lib/verification/sources'
 import {useMuVerificationQuery} from '#/state/queries/verification/useMuVerificationQuery'
 import type * as bsky from '#/types/bsky'
@@ -26,9 +28,13 @@ export function useMergedVerificationState({
 }: {
   profile?: bsky.profile.AnyProfileView
 }): MergedVerificationState | undefined {
-  const {data: lists} = useMuVerificationQuery({did: profile?.did})
+  const isOfficial = !!profile && profile.did === OFFICIAL_ACCOUNT_DID
+  const {data: lists} = useMuVerificationQuery({
+    did: isOfficial ? undefined : profile?.did,
+  })
 
   if (!profile) return undefined
+  if (isOfficial) return OFFICIAL_STATE
 
   // Never surface verification for denylisted accounts, regardless of what
   // Bluesky or our trusted verifiers say. Returning undefined matches the

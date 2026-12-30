@@ -18544,3 +18544,12 @@ msgstr "Was ist dieser Account?"
 
 msgid "Person"
 msgstr "Person"
+
+msgid "Official account of {brandName}"
+msgstr "Offizieller Account von {brandName}"
+
+msgid "Official account of {brandName}. View details"
+msgstr "Offizieller Account von {brandName}. Details ansehen"
+
+msgid "{brandName} itself runs this account and chooses who verifies others here. Only this account has a green check mark, and nobody else can verify it."
+msgstr "{brandName} betreibt diesen Account selbst und legt damit fest, wer hier andere verifiziert. Nur dieser Account hat ein grünes Häkchen, und niemand sonst kann ihn verifizieren."

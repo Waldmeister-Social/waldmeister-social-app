@@ -97,6 +97,10 @@
           "type": "array",
           "items": {"type": "string"}
         },
+        "officialAccountDid": {
+          "type": "string",
+          "description": "DID of the brand's own account. Always verified, with a mark in the brand color that no other account gets, and out of reach of every verifier. Empty for none."
+        },
         "ownVerifierListUris": {
           "type": "array",
           "description": "Those of trustedVerifierListUris that are the brand's own. Verifications by members of the others count as external.",

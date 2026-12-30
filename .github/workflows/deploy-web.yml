@@ -21,9 +21,9 @@
 #   BUNNY_API_KEY           account-level API key (cache purge + edge setup)
 name: Deploy web
 
+# WALDMEISTER: manual only. Waldmeister runs on its own server, deployed by
+# deploy-server.yml; this workflow targets Mu's Bunny zones.
 on:
-  push:
-    branches: [eurosky/fork, eurosky/deploy]
   workflow_dispatch:
     inputs:
       environment:

@@ -1,0 +1,96 @@
+#!/usr/bin/env bash
+# Installs a release sent by GitHub Actions and restarts the service.
+#
+# This is the only command the deploy SSH key may run (see setup-server.sh):
+#   deploy <release>   release archive (.tar.gz) on stdin
+#   rollback           back to the previous release
+#
+# A release that does not come up is replaced by the one before it.
+set -euo pipefail
+
+BASE=${WALDMEISTER_BASE:-/opt/waldmeister}
+URL=${WALDMEISTER_URL:-http://127.0.0.1:8101/}
+TRIES=${WALDMEISTER_TRIES:-30}
+KEEP=5
+
+fail() {
+  echo "error: $*" >&2
+  exit 1
+}
+
+restart() {
+  sudo -n /usr/bin/systemctl restart waldmeister.service
+}
+
+activate() {
+  ln -sfn "releases/$1" "$BASE/current.new"
+  mv -T "$BASE/current.new" "$BASE/current"
+}
+
+# The page must load this release's script, so that another process still
+# holding the port cannot pass for it.
+healthy() {
+  local entry page
+  entry=$(cat "$BASE/releases/$1/entry")
+  [[ -n "$entry" ]] || return 1
+  for ((i = 0; i < TRIES; i++)); do
+    if page=$(curl -fsS --max-time 5 "$URL" 2>/dev/null) && [[ "$page" == *"$entry"* ]]; then
+      return 0
+    fi
+    sleep 1
+  done
+  return 1
+}
+
+read -r action release rest <<<"${SSH_ORIGINAL_COMMAND:-$*}" || true
+[[ -z "${rest:-}" ]] || fail "too many arguments"
+
+exec 9>"$BASE/lock"
+flock -n 9 || fail "another deploy is running"
+
+previous=$(basename "$(readlink "$BASE/current" || true)")
+
+case "${action:-}" in
+  deploy)
+    [[ "${release:-}" =~ ^[0-9]{14}-[0-9a-f]{7,40}$ ]] || fail "invalid release name"
+    dir="$BASE/releases/$release"
+    [[ ! -e "$dir" ]] || fail "release $release already exists"
+    incoming=$(mktemp -d "$BASE/releases/.incoming.XXXXXX")
+    trap 'rm -rf "$incoming"' EXIT
+    tar -xzf - --no-same-owner -C "$incoming"
+    for file in bskyweb entry oauth-client-metadata.json; do
+      [[ -f "$incoming/$file" && ! -L "$incoming/$file" ]] || fail "archive has no $file"
+    done
+    chmod -R u=rwX,go=rX "$incoming"
+    mv -T "$incoming" "$dir"
+    ;;
+  rollback)
+    release=$(cd "$BASE/releases" && printf '%s\n' [0-9]* | sort -r |
+      awk -v current="$previous" '$0 < current { print; exit }')
+    [[ -n "$release" ]] || fail "no earlier release"
+    ;;
+  *)
+    fail "usage: deploy <release> | rollback"
+    ;;
+esac
+
+activate "$release"
+if restart && healthy "$release"; then
+  echo "running: $release"
+  # Never removes the running release, also after a rollback.
+  (cd "$BASE/releases" && printf '%s\n' [0-9]* | sort -r | tail -n "+$((KEEP + 1))" |
+    grep -vxF "$release" | xargs -r rm -rf --) || true
+  exit 0
+fi
+
+echo "release $release did not come up" >&2
+if [[ -n "$previous" && "$previous" != "$release" ]]; then
+  activate "$previous"
+  restart || true
+  if healthy "$previous"; then
+    [[ "$action" != deploy ]] || rm -rf "$dir"
+    fail "went back to $previous"
+  fi
+  fail "$previous does not come up either: journalctl -u waldmeister"
+fi
+fail "no earlier release to go back to: journalctl -u waldmeister"

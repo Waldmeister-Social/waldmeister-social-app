@@ -9,8 +9,12 @@ import {
 
 import {CHECK_VERIFIED_NAMES} from '#/lib/constants'
 import {getVerificationBacklinks} from '#/lib/verification/constellation'
-import {fetchVerificationRecord} from '#/lib/verification/record'
+import {
+  fetchStatement,
+  fetchVerificationRecord,
+} from '#/lib/verification/record'
 import {type ListVerification} from '#/lib/verification/sources'
+import {logger} from '#/logger'
 import {STALE} from '#/state/queries'
 import {createQueryKey} from '#/state/queries/util'
 import {ensureTrustedVerifiers} from '#/state/queries/verification/useTrustedVerifiersQuery'
@@ -39,15 +43,28 @@ export function muVerificationQueryOptions(
       const backlinks = did ? await getVerificationBacklinks(did) : []
       const verifications: MuVerification['verifications'] = []
       for (const {issuer, uri} of backlinks) {
-        const source = trusted[issuer]
+        const rights = trusted[issuer]
         // Nobody vouches for themselves, whatever they may do for others.
-        if (!source || issuer === did) continue
+        if (!did || !rights || issuer === did) continue
+        const statement =
+          rights.source === 'own'
+            ? await fetchStatement(uri, {subject: did, rights}).catch(e => {
+                // Still verified, just not known as what
+                logger.error('Failed to read a verification statement', {
+                  safeMessage: e as unknown,
+                })
+                return undefined
+              })
+            : undefined
         const verification = {
           issuer,
           uri,
-          source,
+          source: rights.source,
           isValid: true,
           createdAt: '' as DatetimeString,
+          ...(statement && {
+            statement: {...statement, issuer, byOwner: rights.isOwner},
+          }),
         }
         if (!CHECK_VERIFIED_NAMES) {
           verifications.push(verification)
@@ -65,7 +82,7 @@ export function muVerificationQueryOptions(
       return {
         verifications,
         isVerifier: !!did && did in trusted,
-        verifierSource: did ? trusted[did] : undefined,
+        rights: did ? trusted[did] : undefined,
       }
     },
   })

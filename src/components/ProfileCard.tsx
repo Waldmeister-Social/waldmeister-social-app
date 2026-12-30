@@ -41,6 +41,7 @@ import {ProfileBadges} from '#/components/ProfileBadges'
 import {RichText} from '#/components/RichText'
 import * as Toast from '#/components/Toast'
 import {Text} from '#/components/Typography'
+import {useVerifiedAvatarShape} from '#/components/verification'
 import {type Metrics} from '#/analytics'
 import {useActorStatus} from '#/features/liveNow'
 import type * as bsky from '#/types/bsky'
@@ -174,9 +175,11 @@ export function Avatar({
   const moderation = moderateProfile(profile, moderationOpts)
 
   const {isActive: live} = useActorStatus(profile)
+  const shape = useVerifiedAvatarShape(size >= 32 ? profile : undefined)
 
   return disabledPreview ? (
     <UserAvatar
+      shape={shape}
       size={size}
       avatar={profile.avatar}
       type={profile.associated?.labeler ? 'labeler' : 'user'}

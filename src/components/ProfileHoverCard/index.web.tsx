@@ -40,8 +40,10 @@ import {Loader} from '#/components/Loader'
 import * as Pills from '#/components/Pills'
 import {Portal} from '#/components/Portal'
 import {ProfileBadges} from '#/components/ProfileBadges'
+import {VerifiedTitle} from '#/components/ProfileNote'
 import {RichText} from '#/components/RichText'
 import {Text} from '#/components/Typography'
+import {useVerifiedAvatarShape} from '#/components/verification'
 import {IS_WEB_TOUCH_DEVICE} from '#/env'
 import {useFeedItemFeedback} from '#/features/feedFeedback'
 import {useActorStatus} from '#/features/liveNow'
@@ -464,6 +466,7 @@ function Inner({
   )
   const [descriptionRT] = useRichText(profile.description ?? '')
   const profileShadow = useProfileShadow(profile)
+  const avatarShape = useVerifiedAvatarShape(profileShadow)
   const {follow, unfollow} = useFollowMethods({
     profile: profileShadow,
     logContext: 'ProfileHoverCard',
@@ -501,6 +504,7 @@ function Inner({
             size={64}
             avatar={profile.avatar}
             type={isLabeler ? 'labeler' : 'user'}
+            shape={avatarShape}
             moderation={moderation.ui('avatar')}
           />
         </Link>
@@ -567,6 +571,7 @@ function Inner({
             moderation={moderation}
             disableTaps
           />
+          <VerifiedTitle profile={profileShadow} style={[a.pt_xs]} />
         </View>
       </Link>
 

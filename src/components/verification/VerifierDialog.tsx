@@ -4,12 +4,15 @@ import {useLingui} from '@lingui/react'
 import {Trans} from '@lingui/react/macro'
 
 import {getUserDisplayName} from '#/lib/getUserDisplayName'
+import {useVerifierRights} from '#/state/queries/verification/useTrustedVerifiersQuery'
 import {useSession} from '#/state/session'
 import {atoms as a, useBreakpoints, useTheme, web} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
 import {Text} from '#/components/Typography'
 import {type FullVerificationState} from '#/components/verification'
+import {useVerificationKindStrings} from '#/components/verification/kinds'
+import {StatementDetails} from '#/components/verification/StatementDetails'
 import {VerificationAnnouncementIllustration} from '#/components/verification/VerificationAnnouncementIllustration'
 import {VerificationSources} from '#/components/verification/VerificationSources'
 import {BRAND} from '#/config/brand'
@@ -57,6 +60,9 @@ function Inner({
 
   const isSelf = profile.did === currentAccount?.did
   const userName = getUserDisplayName(profile)
+  const rights = useVerifierRights(profile.did)
+  const {listRights} = useVerificationKindStrings()
+  const rightsList = rights ? listRights(rights).join(', ') : ''
   const isOwn = state.profile.badge?.source !== 'external'
   const label = isOwn
     ? isSelf
@@ -107,6 +113,14 @@ function Inner({
             )}
           </Text>
         </View>
+
+        {isOwn && rights && (
+          <Text style={[a.text_md, a.leading_snug]}>
+            <Trans>May verify: {rightsList}</Trans>
+          </Text>
+        )}
+
+        <StatementDetails statement={state.statement} />
 
         <VerificationSources
           verifications={state.verifications}

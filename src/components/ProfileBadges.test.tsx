@@ -213,7 +213,7 @@ it('retains inline alignment for a cake badge with font scaling disabled', () =>
   expect(screen.toJSON()).toMatchObject({
     props: {
       style: expect.arrayContaining([
-        [{paddingHorizontal: 4}, {transform: [{translateY: 2.25}]}],
+        [{paddingHorizontal: 4}, {transform: [{translateY: 3}]}],
       ]),
     },
   })

@@ -11,6 +11,8 @@ import * as Dialog from '#/components/Dialog'
 import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
 import {type FullVerificationState} from '#/components/verification'
+import {useVerificationKindStrings} from '#/components/verification/kinds'
+import {StatementDetails} from '#/components/verification/StatementDetails'
 import {VerificationSources} from '#/components/verification/VerificationSources'
 import {useAnalytics} from '#/analytics'
 import {BRAND} from '#/config/brand'
@@ -54,6 +56,7 @@ function Inner({
   const {_} = useLingui()
   const {gtMobile} = useBreakpoints()
 
+  const {sentences} = useVerificationKindStrings()
   const userName = getUserDisplayName(profile)
   const label = state.profile.isViewer
     ? state.profile.isVerified
@@ -82,7 +85,7 @@ function Inner({
         <Text style={[a.text_md, a.leading_snug]}>
           {state.profile.isVerified ? (
             state.profile.badge?.source === 'own' ? (
-              <Trans>{brandName} has verified this account.</Trans>
+              sentences[state.statement?.kind ?? 'person']
             ) : (
               <Trans>
                 Others, such as Bluesky, have verified this account, but{' '}
@@ -102,6 +105,8 @@ function Inner({
           </Text>
         )}
       </View>
+
+      <StatementDetails statement={state.statement} />
 
       <VerificationSources
         verifications={state.verifications}

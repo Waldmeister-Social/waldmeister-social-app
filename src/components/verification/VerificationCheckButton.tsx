@@ -8,6 +8,7 @@ import {Button} from '#/components/Button'
 import {useDialogControl} from '#/components/Dialog'
 import {useFullVerificationState} from '#/components/verification'
 import {type FullVerificationState} from '#/components/verification'
+import {useVerificationKindStrings} from '#/components/verification/kinds'
 import {VerificationCheck} from '#/components/verification/VerificationCheck'
 import {VerificationsDialog} from '#/components/verification/VerificationsDialog'
 import {VerifierDialog} from '#/components/verification/VerifierDialog'
@@ -93,6 +94,7 @@ function Badge({
   const t = useTheme()
   const ax = useAnalytics()
   const {t: l} = useLingui()
+  const {sentences} = useVerificationKindStrings()
   const verificationsDialogControl = useDialogControl()
   const verifierDialogControl = useDialogControl()
 
@@ -116,7 +118,7 @@ function Badge({
                 ? l`Verifier for ${brandName}. View details`
                 : l`Verifier elsewhere. View details`
               : badge.source === 'own' && !isInactive
-                ? l`Verified by ${brandName}. View details`
+                ? l`${sentences[state.statement?.kind ?? 'person']} View details`
                 : badge.source === 'external'
                   ? l`Verified elsewhere. View details`
                   : l`View this user's verifications`

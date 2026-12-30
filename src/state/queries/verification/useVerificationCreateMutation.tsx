@@ -1,14 +1,19 @@
-import {toDatetimeString} from '@atproto/syntax'
 import {useMutation, useQueryClient} from '@tanstack/react-query'
 
+import {mayState} from '#/lib/verification/statement'
+import {logger} from '#/logger'
 import {
   createMuVerificationQueryKey,
   type MuVerification,
 } from '#/state/queries/verification/useMuVerificationQuery'
 import {ensureTrustedVerifiers} from '#/state/queries/verification/useTrustedVerifiersQuery'
+import {
+  deleteStatement,
+  type StatementInput,
+  writeVerification,
+} from '#/state/queries/verification/writes'
 import {useAppviewClient, usePdsClient, useSession} from '#/state/session'
 import {useAnalytics} from '#/analytics'
-import {app} from '#/lexicons'
 import type * as bsky from '#/types/bsky'
 
 // Constellation indexes new records off the firehose with a few seconds of lag,
@@ -25,29 +30,53 @@ export function useVerificationCreateMutation() {
   const {currentAccount} = useSession()
 
   return useMutation({
-    async mutationFn({profile}: {profile: bsky.profile.AnyProfileView}) {
+    async mutationFn({
+      profile,
+      statement,
+      replaces = [],
+    }: {
+      profile: bsky.profile.AnyProfileView
+      /** What the account is. Left out, it is merely verified. */
+      statement?: StatementInput
+      /** URIs of the user's own verifications of the account so far. */
+      replaces?: string[]
+    }) {
       if (!currentAccount) {
         throw new Error('User not logged in')
       }
       if (profile.did === currentAccount.did) {
         throw new Error('Accounts cannot verify themselves')
       }
-
-      const createdAt = toDatetimeString(new Date())
-      const {uri} = await pdsClient.create(app.bsky.graph.verification, {
-        subject: profile.did,
-        createdAt,
-        handle: profile.handle,
-        displayName: profile.displayName || '',
-      })
       const verifiers = await ensureTrustedVerifiers(qc, appviewClient)
-      const source = verifiers[currentAccount.did] ?? 'external'
-      return {uri, createdAt, source}
+      const rights = verifiers[currentAccount.did]
+      // Nobody would honor it, so do not leave the verifier thinking otherwise
+      if (statement && !(rights && mayState(rights, statement))) {
+        throw new Error('Not allowed to make this statement')
+      }
+
+      const written = await writeVerification(pdsClient, {
+        repo: currentAccount.did,
+        profile,
+        statement,
+        replaces,
+      })
+      await Promise.all(
+        replaces.map(uri =>
+          deleteStatement(pdsClient, currentAccount.did, uri),
+        ),
+      ).catch(e => {
+        // Without its verification a statement means nothing, so this can wait
+        logger.error('Failed to delete a replaced verification statement', {
+          safeMessage: e as unknown,
+        })
+      })
+      return {...written, rights}
     },
-    onSuccess({uri, createdAt, source}, {profile}) {
+    onSuccess({uri, createdAt, rights}, {profile, statement, replaces = []}) {
       ax.metric('verification:create', {})
       if (!currentAccount) return
 
+      const issuer = currentAccount.did
       const key = createMuVerificationQueryKey(profile.did)
       qc.setQueryData<MuVerification>(key, prev => {
         const next: MuVerification = prev ?? {
@@ -58,8 +87,22 @@ export function useVerificationCreateMutation() {
         return {
           ...next,
           verifications: [
-            {issuer: currentAccount.did, uri, source, isValid: true, createdAt},
-            ...next.verifications,
+            {
+              issuer,
+              uri,
+              source: rights?.source ?? 'external',
+              isValid: true,
+              createdAt,
+              ...(statement && {
+                statement: {
+                  ...statement,
+                  createdAt,
+                  issuer,
+                  byOwner: !!rights?.isOwner,
+                },
+              }),
+            },
+            ...next.verifications.filter(v => !replaces.includes(v.uri)),
           ],
         }
       })

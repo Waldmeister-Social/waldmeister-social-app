@@ -1,10 +1,12 @@
 import {AtUri} from '@atproto/syntax'
 import {useMutation, useQueryClient} from '@tanstack/react-query'
 
+import {logger} from '#/logger'
 import {
   createMuVerificationQueryKey,
   type MuVerification,
 } from '#/state/queries/verification/useMuVerificationQuery'
+import {deleteStatement} from '#/state/queries/verification/writes'
 import {usePdsClient, useSession} from '#/state/session'
 import {useAnalytics} from '#/analytics'
 import {app} from '#/lexicons'
@@ -40,6 +42,16 @@ export function useVerificationsRemoveMutation() {
           })
         }),
       )
+
+      // What they said goes with them. A no-op where there was nothing.
+      await Promise.all(
+        uris.map(uri => deleteStatement(pdsClient, currentAccount.did, uri)),
+      ).catch(e => {
+        // Without its verification a statement means nothing, so this can wait
+        logger.error('Failed to delete a verification statement', {
+          safeMessage: e as unknown,
+        })
+      })
 
       return {uris}
     },

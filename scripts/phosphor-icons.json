@@ -1394,21 +1394,6 @@
         "name": "VerifiedCheck",
         "icon": "check-circle",
         "weight": "fill"
-      },
-      {
-        "name": "VerifiedCheckOutline",
-        "icon": "check-circle",
-        "weight": "bold"
-      },
-      {
-        "name": "OrganizationCheck",
-        "icon": "check-square",
-        "weight": "fill"
-      },
-      {
-        "name": "PublicBodyCheck",
-        "icon": "shield-check",
-        "weight": "fill"
       }
     ],
     "VerifierCheck": [
@@ -1416,11 +1401,6 @@
         "name": "VerifierCheck",
         "icon": "seal-check",
         "weight": "fill"
-      },
-      {
-        "name": "VerifierCheckOutline",
-        "icon": "seal-check",
-        "weight": "bold"
       }
     ],
     "VideoClip": [

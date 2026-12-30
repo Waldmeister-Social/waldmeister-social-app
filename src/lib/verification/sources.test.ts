@@ -7,6 +7,13 @@ import {
 
 type Verification = ListVerification['verifications'][number]
 
+const ownRights = {
+  source: 'own',
+  organization: false,
+  publicBody: false,
+  isOwner: false,
+} as const
+
 const names = {handle: 'lena.example.com', displayName: 'Lena'}
 
 function verification(overrides: Partial<Verification> = {}): Verification {
@@ -117,7 +124,7 @@ describe('mergeVerifications', () => {
     expect(
       mergeVerifications({
         names,
-        lists: {verifications: [], isVerifier: true, verifierSource: 'own'},
+        lists: {verifications: [], isVerifier: true, rights: ownRights},
       }),
     ).toMatchObject({trustedVerifierStatus: 'valid', verifierSource: 'own'})
     expect(
@@ -152,5 +159,62 @@ describe('getVerificationBadge', () => {
     const badge = getVerificationBadge(state)
     if (expected) expect(badge).toEqual({category: 'person', ...expected})
     else expect(badge).toBeUndefined()
+  })
+})
+
+describe('categories', () => {
+  const statement = {
+    kind: 'publicBody',
+    createdAt: '2026-12-30T00:00:00.000Z',
+    issuer: 'did:plc:verifier',
+    byOwner: false,
+  } as const
+
+  function badgeOf(state: ReturnType<typeof mergeVerifications>) {
+    return state && getVerificationBadge(state)
+  }
+
+  it('shows what our verifiers say an account is', () => {
+    const merged = mergeVerifications({
+      names,
+      lists: lists(verification({statement})),
+    })
+    expect(badgeOf(merged)).toEqual({
+      category: 'public',
+      source: 'own',
+      verifier: false,
+    })
+  })
+
+  it('keeps the category on one of our verifiers', () => {
+    const merged = mergeVerifications({
+      names,
+      lists: {
+        verifications: [verification({statement})],
+        isVerifier: true,
+        rights: ownRights,
+      },
+    })
+    expect(badgeOf(merged)).toEqual({
+      category: 'public',
+      source: 'own',
+      verifier: true,
+    })
+  })
+
+  it('drops it with the verification it belongs to', () => {
+    const merged = mergeVerifications({
+      names,
+      lists: lists(
+        verification({statement, names: {...names, displayName: 'Other'}}),
+      ),
+      bluesky: bluesky(),
+    })
+    expect(merged?.statement).toBeUndefined()
+    expect(badgeOf(merged)).toEqual({
+      category: 'person',
+      source: 'external',
+      verifier: false,
+    })
   })
 })

@@ -3,10 +3,12 @@ import {AtUri} from '@atproto/syntax'
 import {type QueryClient, useQuery} from '@tanstack/react-query'
 
 import {
+  ORGANIZATION_VERIFIER_LIST_URIS,
   OWN_VERIFIER_LIST_URIS,
+  PUBLIC_BODY_VERIFIER_LIST_URIS,
   TRUSTED_VERIFIER_LIST_URIS,
 } from '#/lib/constants'
-import {type VerificationSource} from '#/lib/verification/sources'
+import {type VerifierRights} from '#/lib/verification/statement'
 import {logger} from '#/logger'
 import {STALE} from '#/state/queries'
 import {getAllListMembers} from '#/state/queries/list-members'
@@ -15,7 +17,7 @@ import {useAppviewClient} from '#/state/session'
 
 /**
  * The trust root for our on-protocol verification: the set of DIDs allowed to
- * issue verifications that this app honors, each with whose verifier it is. It is
+ * issue verifications that this app honors, each with what it may state. It is
  * the union, across every
  * configured `app.bsky.graph.list`, of that list's members plus its creator,
  * fetched at runtime so the trust root can change without an app release.
@@ -38,23 +40,46 @@ function listCreatorDid(listUri: string): string {
   return new AtUri(listUri).host
 }
 
-/** Trusted verifiers by DID. */
-export type TrustedVerifiers = Partial<Record<string, VerificationSource>>
+/** What each trusted verifier may do, by DID. */
+export type TrustedVerifiers = Partial<Record<string, VerifierRights>>
 
-/** Adds a verifier of the given list. On several lists, ours decides. */
-function addVerifier(
+/** Our own lists. Being on any of them is enough to verify people. */
+const OWN_LISTS = new Set([
+  ...OWN_VERIFIER_LIST_URIS,
+  ...ORGANIZATION_VERIFIER_LIST_URIS,
+  ...PUBLIC_BODY_VERIFIER_LIST_URIS,
+])
+
+const ALL_LISTS = [...new Set([...TRUSTED_VERIFIER_LIST_URIS, ...OWN_LISTS])]
+
+/** Adds what being on the given list, or owning it, allows a verifier. */
+function addRights(
   verifiers: TrustedVerifiers,
   did: string,
   listUri: string,
+  isCreator = false,
 ) {
-  if (OWN_VERIFIER_LIST_URIS.includes(listUri)) verifiers[did] = 'own'
-  else verifiers[did] ??= 'external'
+  const isOwn = OWN_LISTS.has(listUri)
+  const isOwner = isOwn && isCreator
+  const known = verifiers[did]
+  verifiers[did] = {
+    source: isOwn ? 'own' : (known?.source ?? 'external'),
+    organization:
+      known?.organization ||
+      isOwner ||
+      ORGANIZATION_VERIFIER_LIST_URIS.includes(listUri),
+    publicBody:
+      known?.publicBody ||
+      isOwner ||
+      PUBLIC_BODY_VERIFIER_LIST_URIS.includes(listUri),
+    isOwner: known?.isOwner || isOwner,
+  }
 }
 
 function listCreators(listUris: readonly string[]): TrustedVerifiers {
   const verifiers: TrustedVerifiers = {}
   for (const listUri of listUris) {
-    addVerifier(verifiers, listCreatorDid(listUri), listUri)
+    addRights(verifiers, listCreatorDid(listUri), listUri, true)
   }
   return verifiers
 }
@@ -79,7 +104,7 @@ export async function fetchTrustedVerifiers(
     if (result.status === 'fulfilled') {
       anyLoaded = true
       for (const item of result.value) {
-        addVerifier(verifiers, item.subject.did, listUris[i])
+        addRights(verifiers, item.subject.did, listUris[i])
       }
     } else {
       logger.error('Failed to load a trusted verifier list', {
@@ -115,8 +140,8 @@ export async function ensureTrustedVerifiers(
 ): Promise<TrustedVerifiers> {
   try {
     return await qc.ensureQueryData({
-      queryKey: createTrustedVerifiersQueryKey(TRUSTED_VERIFIER_LIST_URIS),
-      queryFn: () => fetchTrustedVerifiers(client, TRUSTED_VERIFIER_LIST_URIS),
+      queryKey: createTrustedVerifiersQueryKey(ALL_LISTS),
+      queryFn: () => fetchTrustedVerifiers(client, ALL_LISTS),
       staleTime: STALE.HOURS.ONE,
       // Queries default to retry:false app-wide (fail fast for user-facing
       // fetches). This one is background and has no user-facing retry control,
@@ -130,7 +155,7 @@ export async function ensureTrustedVerifiers(
         safeMessage: err,
       },
     )
-    return listCreators(TRUSTED_VERIFIER_LIST_URIS)
+    return listCreators(ALL_LISTS)
   }
 }
 
@@ -142,9 +167,17 @@ export async function ensureTrustedVerifiers(
 export function useTrustedVerifiersQuery() {
   const client = useAppviewClient()
   return useQuery({
-    queryKey: createTrustedVerifiersQueryKey(TRUSTED_VERIFIER_LIST_URIS),
-    queryFn: () => fetchTrustedVerifiers(client, TRUSTED_VERIFIER_LIST_URIS),
+    queryKey: createTrustedVerifiersQueryKey(ALL_LISTS),
+    queryFn: () => fetchTrustedVerifiers(client, ALL_LISTS),
     staleTime: STALE.HOURS.ONE,
     retry: 2,
   })
+}
+
+/** What an account may do as one of our verifiers. */
+export function useVerifierRights(
+  did: string | undefined,
+): VerifierRights | undefined {
+  const {data} = useTrustedVerifiersQuery()
+  return did ? data?.[did] : undefined
 }

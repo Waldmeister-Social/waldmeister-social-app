@@ -78,12 +78,7 @@ function importAppIcon(entry) {
    * scale into its geometry before codegen. Both paint layers are preserved
    * in the SVG components and native font glyphs.
    */
-  const checkmarkBacking = [
-    'VerifiedCheck',
-    'VerifierCheck',
-    'OrganizationCheck',
-    'PublicBodyCheck',
-  ].includes(name)
+  const checkmarkBacking = ['VerifiedCheck', 'VerifierCheck'].includes(name)
     ? '<path fill="#fff" d="M64 128a64 64 0 1 0 128 0 64 64 0 1 0-128 0Z"/>'
     : ''
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" fill="currentColor" fill-rule="evenodd"><g transform="scale(${size / 256})${rotation}">${checkmarkBacking}${paths}</g></svg>`
@@ -166,13 +161,24 @@ for (const [name, icon] of Object.entries(upstreamIcons)) {
 }
 for (const entry of entries.values()) importAppIcon(entry)
 
+/*
+ * Drawn for Waldmeister to go with Phosphor's verification marks, so there is no
+ * Phosphor icon to import. See docs/icons.md.
+ */
+const OWN_ARTWORK = [
+  'OrganizationCheck.svg',
+  'PublicBodyCheck.svg',
+  'VerifiedCheckOutline.svg',
+  'VerifierCheckOutline.svg',
+]
+
 /* A sync must not silently put restricted upstream artwork back in the fonts. */
 for (const lane of ['ui', 'brands']) {
   for (const file of fs.readdirSync(path.join(ROOT, 'assets/icons', lane))) {
     if (!file.endsWith('.svg')) continue
     if (
       lane === 'brands' &&
-      ['AppleLogo.svg', 'AndroidLogo.svg'].includes(file)
+      ['AppleLogo.svg', 'AndroidLogo.svg', ...OWN_ARTWORK].includes(file)
     )
       continue
     const relativePath = `assets/icons/${lane}/${file}`

@@ -102,6 +102,16 @@
           "description": "Those of trustedVerifierListUris that are the brand's own. Verifications by members of the others count as external.",
           "items": {"type": "string"}
         },
+        "organizationVerifierListUris": {
+          "type": "array",
+          "description": "The brand's own app.bsky.graph.list AT-URIs whose members may also verify organizations. Members need not be on ownVerifierListUris too.",
+          "items": {"type": "string"}
+        },
+        "publicBodyVerifierListUris": {
+          "type": "array",
+          "description": "The brand's own app.bsky.graph.list AT-URIs whose members may also verify public bodies and people in public office. Members need not be on ownVerifierListUris too.",
+          "items": {"type": "string"}
+        },
         "checkNames": {
           "type": "boolean",
           "description": "Whether a verification stops counting once the account's handle or display name changed, other than in decoration such as emoji. Costs one record fetch per verified account."

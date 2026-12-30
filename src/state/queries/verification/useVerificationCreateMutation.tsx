@@ -5,7 +5,8 @@ import {
   createMuVerificationQueryKey,
   type MuVerification,
 } from '#/state/queries/verification/useMuVerificationQuery'
-import {usePdsClient, useSession} from '#/state/session'
+import {ensureTrustedVerifiers} from '#/state/queries/verification/useTrustedVerifiersQuery'
+import {useAppviewClient, usePdsClient, useSession} from '#/state/session'
 import {useAnalytics} from '#/analytics'
 import {app} from '#/lexicons'
 import type * as bsky from '#/types/bsky'
@@ -19,6 +20,7 @@ const CONSTELLATION_INDEX_DELAY = 8e3
 export function useVerificationCreateMutation() {
   const ax = useAnalytics()
   const pdsClient = usePdsClient()
+  const appviewClient = useAppviewClient()
   const qc = useQueryClient()
   const {currentAccount} = useSession()
 
@@ -26,6 +28,9 @@ export function useVerificationCreateMutation() {
     async mutationFn({profile}: {profile: bsky.profile.AnyProfileView}) {
       if (!currentAccount) {
         throw new Error('User not logged in')
+      }
+      if (profile.did === currentAccount.did) {
+        throw new Error('Accounts cannot verify themselves')
       }
 
       const createdAt = toDatetimeString(new Date())
@@ -35,9 +40,11 @@ export function useVerificationCreateMutation() {
         handle: profile.handle,
         displayName: profile.displayName || '',
       })
-      return {uri, createdAt}
+      const verifiers = await ensureTrustedVerifiers(qc, appviewClient)
+      const source = verifiers[currentAccount.did] ?? 'external'
+      return {uri, createdAt, source}
     },
-    onSuccess({uri, createdAt}, {profile}) {
+    onSuccess({uri, createdAt, source}, {profile}) {
       ax.metric('verification:create', {})
       if (!currentAccount) return
 
@@ -51,7 +58,7 @@ export function useVerificationCreateMutation() {
         return {
           ...next,
           verifications: [
-            {issuer: currentAccount.did, uri, isValid: true, createdAt},
+            {issuer: currentAccount.did, uri, source, isValid: true, createdAt},
             ...next.verifications,
           ],
         }

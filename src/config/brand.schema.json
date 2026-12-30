@@ -97,6 +97,15 @@
           "type": "array",
           "items": {"type": "string"}
         },
+        "ownVerifierListUris": {
+          "type": "array",
+          "description": "Those of trustedVerifierListUris that are the brand's own. Verifications by members of the others count as external.",
+          "items": {"type": "string"}
+        },
+        "checkNames": {
+          "type": "boolean",
+          "description": "Whether a verification stops counting once the account's handle or display name changed, other than in decoration such as emoji. Costs one record fetch per verified account."
+        },
         "includeBlueskyVerifications": {"type": "boolean"}
       }
     },

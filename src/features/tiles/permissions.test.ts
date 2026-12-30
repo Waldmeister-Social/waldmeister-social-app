@@ -20,6 +20,7 @@ const verified = verification({
     {
       issuer: 'did:plc:verifier',
       uri: 'at://did:plc:verifier/app.bsky.graph.verification/3abc',
+      source: 'own',
       isValid: true,
       createdAt: '' as DatetimeString,
     },

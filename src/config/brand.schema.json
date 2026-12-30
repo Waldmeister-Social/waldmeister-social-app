@@ -120,7 +120,12 @@
           "type": "boolean",
           "description": "Whether a verification stops counting once the account's handle or display name changed, other than in decoration such as emoji. Members of the brand's own lists are exempt. Costs one record fetch per verification by a listed verifier."
         },
-        "includeBlueskyVerifications": {"type": "boolean"}
+        "includeBlueskyVerifications": {"type": "boolean"},
+        "blueskyVerifierDids": {
+          "type": "array",
+          "description": "DIDs of Bluesky and the verifiers it trusts. Only Bluesky's AppView says who they are and who they verified, so with any other AppView the app looks for verifications by these. Only for the mark beside a name.",
+          "items": {"type": "string"}
+        }
       }
     },
     "ageAssurance": {

@@ -93,3 +93,21 @@ and removing members later does not; apps notice within an hour.
 Removing someone from a list also withdraws everything they verified under it. Have
 someone else take it over first, or afterwards: enter the handle under "Take over
 verifications" on the page above. It shows what nobody else vouches for.
+
+## Verifications by Bluesky
+
+Only Bluesky's own AppView tells the app whom Bluesky and the verifiers it trusts have
+verified. We use another one, so the app reads their records itself, for the accounts in
+`blueskyVerifierDids` in `brand.json`. Bluesky does not publish who these are, so new
+ones have to be added there by hand: `verification.trustedVerifierStatus` of the
+account's profile on `public.api.bsky.app` has to be `valid`.
+
+They only count for the mark beside a name. They are not part of our trust root, which
+also decides whose minis run. Withdrawing our verifications stops an account's minis,
+too, unless it is on one of our lists.
+
+## Showing marks at once
+
+What verified accounts were last known as is remembered on the device
+(`src/lib/verification/memory.ts`) and shown until the current answer is in. It decides
+nothing else.

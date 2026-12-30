@@ -24,7 +24,9 @@ jest.mock('#/state/queries/verification/useMuVerificationQuery', () => ({
       mockFetched.push(did)
       return Promise.resolve({
         isVerifier: false,
-        verifications: mockVerified.has(did) ? [{issuer: 'did:plc:v'}] : [],
+        verifications: mockVerified.has(did)
+          ? [{issuer: 'did:plc:v', isValid: true}]
+          : [],
       })
     },
   }),

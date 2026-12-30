@@ -42,6 +42,29 @@ describe('isTrustedTileAuthor', () => {
     expect(isTrustedTileAuthor(DID, verification())).toBe(false)
   })
 
+  it('refuses an author whose verifications were withdrawn', () => {
+    const withdrawn = verified.verifications.map(v => ({...v, isValid: false}))
+    expect(
+      isTrustedTileAuthor(DID, verification({verifications: withdrawn})),
+    ).toBe(false)
+  })
+
+  it('refuses those only Bluesky vouches for', () => {
+    const {issuer, uri} = verified.verifications[0]
+    const names = {handle: 'example.com', displayName: ''}
+    expect(
+      isTrustedTileAuthor(
+        DID,
+        verification({
+          bluesky: {
+            verifications: [{issuer, uri, createdAt: '', names}],
+            isVerifier: true,
+          },
+        }),
+      ),
+    ).toBe(false)
+  })
+
   it('refuses when the verification is unknown', () => {
     expect(isTrustedTileAuthor(DID, undefined)).toBe(false)
   })

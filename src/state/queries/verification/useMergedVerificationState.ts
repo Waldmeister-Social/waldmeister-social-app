@@ -7,13 +7,15 @@ import {
   type MergedVerificationState,
   mergeVerifications,
   OFFICIAL_STATE,
+  toBlueskyState,
 } from '#/lib/verification/sources'
 import {useMuVerificationQuery} from '#/state/queries/verification/useMuVerificationQuery'
 import type * as bsky from '#/types/bsky'
 
 /**
  * Combines our on-protocol verification (issued by our trusted verifiers,
- * resolved via Constellation) with Bluesky's own server-computed verification.
+ * resolved via Constellation) with Bluesky's own server-computed verification,
+ * or, from an AppView that does not compute it, what its records say.
  *
  * Bluesky's verifications are shown additively, unless disabled via
  * `INCLUDE_BLUESKY_VERIFICATIONS`, in which case only ours count.
@@ -44,6 +46,9 @@ export function useMergedVerificationState({
   return mergeVerifications({
     names: profile,
     lists,
-    bluesky: INCLUDE_BLUESKY_VERIFICATIONS ? profile.verification : undefined,
+    bluesky: INCLUDE_BLUESKY_VERIFICATIONS
+      ? (profile.verification ??
+        (lists?.bluesky && toBlueskyState(lists.bluesky, profile)))
+      : undefined,
   })
 }

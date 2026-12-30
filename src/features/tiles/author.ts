@@ -73,7 +73,10 @@ export function useTileAuthor(tile: TileRef | string): TileAuthor | undefined {
   const verification = useMuVerificationQuery({did: profile?.did})
   if (!profile) return undefined
   let trusted: boolean | undefined
-  if (verification.data) {
+  // What was remembered may have been withdrawn since
+  if (verification.isPlaceholderData) {
+    trusted = undefined
+  } else if (verification.data) {
     trusted = isTrustedTileAuthor(profile.did, verification.data)
   } else if (verification.isError) {
     trusted = false

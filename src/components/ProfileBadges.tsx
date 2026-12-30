@@ -33,26 +33,25 @@ const botIconSizes: Record<Size, number> = {
   xl: 26,
 } as const
 
+/** Height of capital letters in Inter, as a share of the font size. */
+const CAP_HEIGHT = 0.727
+
 /*
  * Inside a Text, the badges sit with their bottom on the baseline on every
- * platform (iOS needs patches/react-native/inline-view-baseline.patch). They
- * are taller than the cap height of the names they follow, which leaves them
- * above its centre, so nudge them down by that. Upstream measured 0.75pt for its
- * badges (in the Storybook "Profile badges" section); ours are 3pt larger (xs
- * 2pt), and half of that adds to it.
+ * platform (iOS needs patches/react-native/inline-view-baseline.patch). This is
+ * how far to nudge them down, or up if negative, to put their middle on the
+ * middle of the capital letters beside them.
  */
-const inlineOffsets: Record<Size, number> = {
-  xs: 1.75,
-  sm: 2.25,
-  md: 2.25,
-  lg: 2.25,
-  xl: 2.25,
-} as const
+function getInlineOffset(badgeSize: number, textSize: number): number {
+  const offset = badgeSize / 2 - (textSize * CAP_HEIGHT) / 2
+  return Math.round(offset * 4) / 4
+}
 
 export function ProfileBadges({
   profile,
   interactive = false,
   inline = false,
+  textSize = 15,
   size,
   style,
   allowFontScaling = true,
@@ -64,6 +63,8 @@ export function ProfileBadges({
    * they're centred on the name's cap height.
    */
   inline?: boolean
+  /** Unscaled font size of the text around `inline` badges, `text_md` if left out. */
+  textSize?: number
   size: Size
   allowFontScaling?: boolean
 }) {
@@ -122,7 +123,15 @@ export function ProfileBadges({
         gap,
         inline && [
           a.px_2xs,
-          {transform: [{translateY: inlineOffsets[size] * scaleMultiplier}]},
+          {
+            transform: [
+              {
+                translateY:
+                  getInlineOffset(verificationIconSizes[size], textSize) *
+                  scaleMultiplier,
+              },
+            ],
+          },
         ],
         style,
       ]}>

@@ -41,11 +41,17 @@ native release.
 
 ## Verification marks
 
-`VerifiedCheck`, `VerifierCheck`, `OrganizationCheck` and `PublicBodyCheck` retain
-Phosphor's silhouettes, with a white backing behind their transparent checkmark cutouts. The importer adds this layer
+`VerifiedCheck` and `VerifierCheck` retain Phosphor's silhouettes, with a white
+backing behind their transparent checkmark cutouts. The importer adds this layer
 so checkmarks stay white on every surface, including profile names in posts and
 trusted-verifier badges. The generated SVGs and native fonts preserve both paint
 roles. `pnpm icons:test` checks their rendered ticks and native glyph layers.
+
+`OrganizationCheck`, `PublicBodyCheck`, `VerifiedCheckOutline` and `VerifierCheckOutline`
+are drawn for Waldmeister: a rounded square, a shield and two outlines, with the tick (and
+for `VerifierCheckOutline` the edge) of the Phosphor marks. Edit their SVGs in
+`assets/icons/brands/` directly, then run `pnpm icons:generate`. The importer lets them pass
+by name (`OWN_ARTWORK`).
 
 ## Weights
 

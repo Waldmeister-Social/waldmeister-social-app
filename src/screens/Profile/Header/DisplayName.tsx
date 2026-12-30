@@ -19,6 +19,8 @@ export function ProfileHeaderDisplayName({
   const t = useTheme()
   const {gtMobile} = useBreakpoints()
 
+  const textStyle = gtMobile ? a.text_4xl : a.text_3xl
+
   return (
     <View>
       <Text
@@ -26,7 +28,7 @@ export function ProfileHeaderDisplayName({
         testID="profileHeaderDisplayName"
         style={[
           t.atoms.text,
-          gtMobile ? a.text_4xl : a.text_3xl,
+          textStyle,
           a.self_start,
           a.font_bold,
           a.leading_tight,
@@ -40,6 +42,7 @@ export function ProfileHeaderDisplayName({
           size="lg"
           interactive
           inline
+          textSize={textStyle.fontSize}
           style={[a.pl_xs]}
         />
         {/*

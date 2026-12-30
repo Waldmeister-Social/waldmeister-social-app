@@ -367,6 +367,16 @@ export const INCLUDE_BLUESKY_VERIFICATIONS =
   BRAND.verification.includeBlueskyVerifications
 
 /**
+ * Waldmeister fork: Bluesky and the verifiers it trusts. Only Bluesky's own
+ * AppView computes the `verification` field, so with another one we look up the
+ * records ourselves. Never part of our trust root, which also decides whose
+ * tiles run.
+ */
+export const BLUESKY_VERIFIER_DIDS: ReadonlySet<string> = new Set(
+  INCLUDE_BLUESKY_VERIFICATIONS ? BRAND.verification.blueskyVerifierDids : [],
+)
+
+/**
  * Accounts that must never be shown as verified in our app, regardless of any
  * verification issued by Bluesky or by one of our trusted verifiers. Keyed by
  * DID (stable across handle changes). This is a client-side display block only:

@@ -11,7 +11,8 @@ import {
  * Whether a tile may run: its author (the account whose repo holds the
  * `ing.dasl.masl` record) has been verified by one of mu's trusted verifiers,
  * or is one of them. A tile is code, so the trust root is ours alone: Bluesky's
- * own verifications do not count here, and a denylisted account never does.
+ * own verifications do not count here, nor do those our own account withdrew, and
+ * a denylisted account never does.
  *
  * Anyone may post, repost or quote a tile; the rule is about who made it.
  */
@@ -22,7 +23,7 @@ export function isTrustedTileAuthor(
   if (VERIFICATION_DENYLIST_DIDS.has(did)) return false
   return (
     !!verification &&
-    (verification.isVerifier || verification.verifications.length > 0)
+    (verification.isVerifier || verification.verifications.some(v => v.isValid))
   )
 }
 

@@ -251,7 +251,18 @@
       "at://did:plc:2lanhrca2yt4byrhv3ug34pw/app.bsky.graph.list/3n5vhreuoi32z"
     ],
     "checkNames": true,
-    "includeBlueskyVerifications": true
+    "includeBlueskyVerifications": true,
+    "blueskyVerifierDids": [
+      "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "did:plc:eclio37ymobqex2ncko63h4r",
+      "did:plc:inz4fkbbp7ms3ixufw6xuvdi",
+      "did:plc:oxo226vi7t2btjokm2buusoy",
+      "did:plc:dzezcmpb3fhcpns4n4xm4ur5",
+      "did:plc:5u54z2qgkq43dh2nzwzdbbhb",
+      "did:plc:k5nskatzhyxersjilvtnz4lh",
+      "did:plc:wmho6q2uiyktkam3jsvrms3s",
+      "did:plc:i3fhjvvkbmirhyu4aeihhrnv"
+    ]
   },
   "ageAssurance": {
     "serviceUrl": "https://age.waldmeister.eu",

@@ -20,7 +20,12 @@ const mockRevocations = jest.fn<Promise<{rkey: string}[][]>, []>()
 // The hooks' session context pulls in the whole UI; only the query is tested.
 jest.mock('#/state/session', () => ({}))
 jest.mock('#/logger', () => ({logger: {error: jest.fn()}}))
+jest.mock('#/lib/verification/memory', () => ({
+  recallVerification: () => undefined,
+  rememberVerification: jest.fn(),
+}))
 jest.mock('#/lib/constants', () => ({
+  BLUESKY_VERIFIER_DIDS: new Set(['did:plc:bsky', 'did:plc:news']),
   OFFICIAL_ACCOUNT_DID: 'did:plc:official',
   TRUSTED_VERIFIER_LIST_URIS: [
     'at://did:plc:other/app.bsky.graph.list/other',
@@ -221,6 +226,35 @@ it('withdraws nothing when that cannot be read', async () => {
   mockBacklinks = ['did:plc:ours']
   const {verifications} = await run()
   expect(verifications[0].isValid).toBe(true)
+})
+
+it('keeps what Bluesky says apart from our trusted verifiers', async () => {
+  mockBacklinks = ['did:plc:bsky', 'did:plc:news', 'did:plc:stranger']
+  mockRecord
+    .mockResolvedValueOnce({
+      subject: SUBJECT,
+      handle: 'lena.example.com',
+      displayName: 'Lena',
+      createdAt: '2026-12-30T00:00:00.000Z',
+    })
+    // Ours must not depend on it
+    .mockRejectedValueOnce(new Error('unavailable'))
+  const {verifications, isVerifier, bluesky} = await run()
+  expect(verifications).toEqual([])
+  expect(isVerifier).toBe(false)
+  expect(bluesky).toEqual({
+    isVerifier: false,
+    verifications: [
+      expect.objectContaining({
+        issuer: 'did:plc:bsky',
+        names: {handle: 'lena.example.com', displayName: 'Lena'},
+      }),
+    ],
+  })
+  await expect(run('did:plc:news')).resolves.toMatchObject({
+    isVerifier: false,
+    bluesky: {isVerifier: true},
+  })
 })
 
 it('fails rather than vouch for names it could not read', async () => {

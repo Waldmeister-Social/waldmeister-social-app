@@ -7,13 +7,23 @@ import {
   useQueryClient,
 } from '@tanstack/react-query'
 
-import {CHECK_VERIFIED_NAMES} from '#/lib/constants'
-import {getVerificationBacklinks} from '#/lib/verification/constellation'
+import {BLUESKY_VERIFIER_DIDS, CHECK_VERIFIED_NAMES} from '#/lib/constants'
+import {
+  getVerificationBacklinks,
+  type VerificationBacklink,
+} from '#/lib/verification/constellation'
+import {
+  recallVerification,
+  rememberVerification,
+} from '#/lib/verification/memory'
 import {
   fetchStatement,
   fetchVerificationRecord,
 } from '#/lib/verification/record'
-import {type ListVerification} from '#/lib/verification/sources'
+import {
+  type BlueskyVerification,
+  type ListVerification,
+} from '#/lib/verification/sources'
 import {logger} from '#/logger'
 import {STALE} from '#/state/queries'
 import {createQueryKey} from '#/state/queries/util'
@@ -43,55 +53,89 @@ export function muVerificationQueryOptions(
       const trusted = await ensureTrustedVerifiers(qc, appviewClient)
       const isRevoked = !!did && (await ensureRevokedDids(qc)).has(did)
       const backlinks = did ? await getVerificationBacklinks(did) : []
-      const verifications: MuVerification['verifications'] = []
       // We trust those on our own lists, whatever they call themselves
       const checkNames =
         CHECK_VERIFIED_NAMES && !(did && trusted[did]?.source === 'own')
-      for (const {issuer, uri} of backlinks) {
+
+      async function read({
+        issuer,
+        uri,
+      }: VerificationBacklink): Promise<
+        MuVerification['verifications'][number] | undefined
+      > {
         const rights = trusted[issuer]
-        // Nobody vouches for themselves, whatever they may do for others.
-        if (!did || !rights || issuer === did) continue
-        const statement =
+        if (!did || !rights) return undefined
+        const [statement, record] = await Promise.all([
           rights.source === 'own' && !isRevoked
-            ? await fetchStatement(uri, {subject: did, rights}).catch(e => {
+            ? fetchStatement(uri, {subject: did, rights}).catch(e => {
                 // Still verified, just not known as what
                 logger.error('Failed to read a verification statement', {
                   safeMessage: e as unknown,
                 })
                 return undefined
               })
-            : undefined
-        const verification = {
+            : undefined,
+          checkNames ? fetchVerificationRecord(uri) : undefined,
+        ])
+        // The backlink index can lag behind a deleted or edited record.
+        if (checkNames && record?.subject !== did) return undefined
+        return {
           issuer,
           uri,
           source: rights.source,
           isValid: !(isRevoked && rights.source === 'own'),
-          createdAt: '' as DatetimeString,
+          createdAt: (record?.createdAt ?? '') as DatetimeString,
           ...(statement && {
             statement: {...statement, issuer, byOwner: rights.isOwner},
           }),
+          ...(record && {
+            names: {handle: record.handle, displayName: record.displayName},
+          }),
         }
-        if (!checkNames) {
-          verifications.push(verification)
-          continue
-        }
-        const record = await fetchVerificationRecord(uri)
-        // The backlink index can lag behind a deleted or edited record.
-        if (!record || record.subject !== did) continue
-        verifications.push({
-          ...verification,
-          createdAt: record.createdAt as DatetimeString,
-          names: {handle: record.handle, displayName: record.displayName},
-        })
       }
-      return {
-        verifications,
+
+      // Nobody vouches for themselves, whatever they may do for others.
+      const byOthers = backlinks.filter(({issuer}) => issuer !== did)
+      const [verifications, bluesky] = await Promise.all([
+        Promise.all(byOthers.map(read)),
+        Promise.all(
+          byOthers
+            .filter(({issuer}) => BLUESKY_VERIFIER_DIDS.has(issuer))
+            .map(backlink => readBluesky(backlink, did)),
+        ),
+      ])
+      const answer: MuVerification = {
+        verifications: verifications.filter(v => v !== undefined),
         ...(isRevoked && {isRevoked}),
         isVerifier: !!did && did in trusted,
         rights: did ? trusted[did] : undefined,
+        bluesky: {
+          verifications: bluesky.filter(v => v !== undefined),
+          isVerifier: !!did && BLUESKY_VERIFIER_DIDS.has(did),
+        },
       }
+      if (did) rememberVerification(did, answer)
+      return answer
     },
   })
+}
+
+async function readBluesky(
+  {issuer, uri}: VerificationBacklink,
+  subject: string | undefined,
+): Promise<BlueskyVerification['verifications'][number] | undefined> {
+  try {
+    const record = await fetchVerificationRecord(uri)
+    if (!record || record.subject !== subject) return undefined
+    const {handle, displayName, createdAt} = record
+    return {issuer, uri, createdAt, names: {handle, displayName}}
+  } catch (e) {
+    // No reason to go without what our own verifiers say
+    logger.error('Failed to read a verification by Bluesky', {
+      safeMessage: e,
+    })
+    return undefined
+  }
 }
 
 export function useMuVerificationQuery({did}: {did?: string}) {
@@ -100,5 +144,6 @@ export function useMuVerificationQuery({did}: {did?: string}) {
   return useQuery({
     ...muVerificationQueryOptions(qc, appviewClient, did),
     enabled: !!did,
+    placeholderData: () => (did ? recallVerification(did) : undefined),
   })
 }

@@ -48,3 +48,37 @@ it('takes no other account for ours', () => {
   expect(run('did:plc:subject')?.isOfficial).toBeUndefined()
   expect(run('did:plc:denied')).toBeUndefined()
 })
+
+it('shows what Bluesky says when the AppView does not', () => {
+  const lena = {
+    did: 'did:plc:lena',
+    handle: 'lena.example.com',
+    displayName: 'Lena',
+  } as bsky.profile.AnyProfileView
+  const byBluesky = (displayName: string) => ({
+    data: {
+      isVerifier: false,
+      verifications: [],
+      bluesky: {
+        isVerifier: false,
+        verifications: [
+          {
+            issuer: 'did:plc:bsky',
+            uri: 'at://did:plc:bsky/app.bsky.graph.verification/1',
+            createdAt: '',
+            names: {handle: 'lena.example.com', displayName},
+          },
+        ],
+      },
+    },
+  })
+  const run = () =>
+    renderHook(() => useMergedVerificationState({profile: lena})).result.current
+  mockQuery.mockReturnValue(byBluesky('Lena'))
+  expect(run()).toMatchObject({
+    verifiedStatus: 'valid',
+    verifiedSource: 'external',
+  })
+  mockQuery.mockReturnValue(byBluesky('Someone else'))
+  expect(run()).toMatchObject({verifiedStatus: 'invalid'})
+})

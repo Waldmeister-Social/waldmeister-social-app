@@ -1,3 +1,4 @@
+import {type ListVerification} from '#/lib/verification/sources'
 import {type PolicyAgreement} from '#/components/PolicyUpdateBanner/config'
 import {type ID as PolicyUpdate202508} from '#/components/PolicyUpdateOverlay/updates/202508/config'
 import {type SessionRecord} from '#/analytics/identifiers/session'
@@ -92,6 +93,11 @@ export type Device = {
     string,
     {name: string; icon?: {url: string; svg: boolean}}
   >
+  /**
+   * What verified accounts were last known as, by DID, to show their marks at
+   * once - see `#/lib/verification/memory`.
+   */
+  verificationsSeen?: Record<string, ListVerification>
   /**
    * EUROSKY: the minis pinned to the right column of a wide window, in the
    * order they are shown: a tile by its at-URI, an official mini as

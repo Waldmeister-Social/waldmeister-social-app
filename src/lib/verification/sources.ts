@@ -61,6 +61,42 @@ export type ListVerification = {
   isRevoked?: boolean
   /** What the subject may do as a verifier. */
   rights?: VerifierRights
+  /**
+   * The same by Bluesky's verifiers. Kept apart, because trusting our lists
+   * means more than a mark: it also decides whose tiles run.
+   */
+  bluesky?: BlueskyVerification
+}
+
+export type BlueskyVerification = {
+  verifications: {
+    issuer: string
+    uri: string
+    createdAt: string
+    names: VerifiedNames
+  }[]
+  isVerifier: boolean
+}
+
+/** Works out what Bluesky's AppView would say, from the records themselves. */
+export function toBlueskyState(
+  {verifications, isVerifier}: BlueskyVerification,
+  names: {handle: string; displayName?: string},
+): app.bsky.actor.defs.VerificationState | undefined {
+  if (verifications.length === 0 && !isVerifier) return undefined
+  const checked = verifications.map(({names: verified, ...v}) => ({
+    ...v,
+    isValid: matchesVerifiedNames(verified, names),
+  })) as app.bsky.actor.defs.VerificationView[]
+  return {
+    verifications: checked,
+    verifiedStatus: checked.some(v => v.isValid)
+      ? 'valid'
+      : checked.length > 0
+        ? 'invalid'
+        : 'none',
+    trustedVerifierStatus: isVerifier ? 'valid' : 'none',
+  }
 }
 
 export type MergedVerificationState = Omit<

@@ -7,6 +7,7 @@ import {STATEMENT_TITLE_LENGTH} from '#/lib/verification/const'
 import {type VerificationBadge} from '#/lib/verification/sources'
 import {
   cleanTitle,
+  isReservedTitle,
   type VerificationKind,
   type VerifierRights,
 } from '#/lib/verification/statement'
@@ -134,6 +135,12 @@ function Inner({
     setError('')
     if (kind === 'officeHolder' && !cleanedTitle) {
       setError(l`Enter which office the person holds.`)
+      return
+    }
+    if (isReservedTitle(cleanedTitle)) {
+      setError(
+        l`Only the team list of ${brandName} says who is on the team. Enter the role alone.`,
+      )
       return
     }
     if (canHaveEnd && hasEnd && !(end >= toDay(tomorrow))) {

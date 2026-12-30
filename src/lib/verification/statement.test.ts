@@ -1,5 +1,7 @@
+import {BRAND} from '#/config/brand'
 import {
   cleanTitle,
+  isReservedTitle,
   type IssuedStatement,
   mayState,
   parseStatement,
@@ -52,7 +54,24 @@ describe('mayState', () => {
   })
 })
 
+describe('isReservedTitle', () => {
+  it.each([
+    [`Team ${BRAND.name}`, true],
+    [`${BRAND.name.toUpperCase()}-Team`, true],
+    [`Im T.e.a.m  ${BRAND.name} 🌿`, true],
+    [`Chef von ${BRAND.name}`, false],
+    ['Teamleiterin', false],
+    ['', false],
+  ])('%s: %s', (title, expected) => {
+    expect(isReservedTitle(title)).toBe(expected)
+  })
+})
+
 describe('parseStatement', () => {
+  it('drops a title that claims to be on our team', () => {
+    expect(parse(record({title: `Team ${BRAND.name}`}))?.title).toBeUndefined()
+  })
+
   it('reads a statement', () => {
     expect(parse(record({validUntil: '2029-10-01T00:00:00.000Z'}))).toEqual({
       kind: 'officeHolder',

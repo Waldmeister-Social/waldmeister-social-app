@@ -101,6 +101,10 @@
           "type": "string",
           "description": "DID of the brand's own account. Always verified, with a mark in the brand color that no other account gets, and out of reach of every verifier. Empty for none."
         },
+        "teamListUri": {
+          "type": "string",
+          "description": "app.bsky.graph.list AT-URI, owned by the brand's own account, of the people behind the app. Their profiles say so. Does not allow them to verify anyone. Empty for none."
+        },
         "ownVerifierListUris": {
           "type": "array",
           "description": "Those of trustedVerifierListUris that are the brand's own. Verifications by members of the others count as external.",

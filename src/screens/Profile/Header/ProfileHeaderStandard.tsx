@@ -144,7 +144,7 @@ let ProfileHeaderStandard = ({
               moderation={moderation}
             />
             <ProfileHeaderHandle profile={profile} moderation={moderation} />
-            <VerifiedTitle profile={profile} showSource />
+            <VerifiedTitle profile={profile} showSource showTeam />
           </View>
           {!isPlaceholderProfile && !isBlockedUser && (
             <View style={a.gap_md}>

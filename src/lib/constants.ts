@@ -343,6 +343,12 @@ export const OWN_VERIFIER_LIST_URIS: readonly string[] =
 export const OFFICIAL_ACCOUNT_DID: string =
   BRAND.verification.officialAccountDid
 
+/**
+ * Waldmeister fork: our list of the people behind the app, or empty for none.
+ * Separate from who may verify others.
+ */
+export const TEAM_LIST_URI: string = BRAND.verification.teamListUri
+
 /** Waldmeister fork: our lists of who may also verify organizations. */
 export const ORGANIZATION_VERIFIER_LIST_URIS: readonly string[] =
   BRAND.verification.organizationVerifierListUris

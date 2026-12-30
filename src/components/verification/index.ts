@@ -5,6 +5,7 @@ import {
   type SourcedVerification,
   type VerificationBadge,
 } from '#/lib/verification/sources'
+import {type ResolvedStatement} from '#/lib/verification/statement'
 import {usePreferencesQuery} from '#/state/queries/preferences'
 import {useCurrentAccountProfile} from '#/state/queries/useCurrentAccountProfile'
 import {useMergedVerificationState} from '#/state/queries/verification/useMergedVerificationState'
@@ -36,6 +37,8 @@ export type FullVerificationState = {
    * read these instead of reaching into `profile.verification` directly.
    */
   verifications: SourcedVerification[]
+  /** What our verifiers state the account is, if they verified it. */
+  statement?: ResolvedStatement
 }
 
 export function useFullVerificationState({
@@ -83,6 +86,7 @@ export function useFullVerificationState({
               isVerified: viewerState.isVerified,
             },
       verifications,
+      statement: merged?.statement,
     }
   }, [profile, currentAccount, profileState, viewerState, merged])
 }
@@ -93,6 +97,8 @@ export type SimpleVerificationState = {
   showBadge: boolean
   /** The mark the account has earned, whether or not it is shown. */
   badge?: VerificationBadge
+  /** The public office held or run for, if it is to be shown. */
+  title?: string
 }
 
 export function useSimpleVerificationState({
@@ -127,6 +133,27 @@ export function useSimpleVerificationState({
       isVerified,
       showBadge: prefs.hideBadges ? false : isVerified,
       badge: getVerificationBadge(merged),
+      title: prefs.hideBadges ? undefined : merged.statement?.title,
     }
   }, [profile, merged, prefs])
+}
+
+/**
+ * Avatars of organizations and public bodies we verified are square, those of
+ * people round. Returns undefined to leave the shape as it is otherwise.
+ *
+ * Pass no profile where the shape would not tell, such as in small avatars, to
+ * save looking up the verification.
+ */
+export function useVerifiedAvatarShape(
+  profile: bsky.profile.AnyProfileView | undefined,
+): 'square' | undefined {
+  const {badge, showBadge} = useSimpleVerificationState({profile})
+  const merged = useMergedVerificationState({profile})
+  const kind = merged?.statement?.kind
+  return showBadge &&
+    badge?.source === 'own' &&
+    (kind === 'organization' || kind === 'publicBody')
+    ? 'square'
+    : undefined
 }

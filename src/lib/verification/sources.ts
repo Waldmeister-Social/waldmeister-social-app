@@ -2,6 +2,13 @@ import {
   matchesVerifiedNames,
   type VerifiedNames,
 } from '#/lib/verification/names'
+import {
+  type IssuedStatement,
+  type ResolvedStatement,
+  resolveStatements,
+  type VerificationKind,
+  type VerifierRights,
+} from '#/lib/verification/statement'
 import {type app} from '#/lexicons'
 
 /**
@@ -28,6 +35,8 @@ export type VerificationBadge = {
 
 export type SourcedVerification = app.bsky.actor.defs.VerificationView & {
   source: VerificationSource
+  /** What the issuer states the account is, if they do and may. */
+  statement?: IssuedStatement
 }
 
 /** Verification of an account by the verifiers on the lists we trust. */
@@ -44,8 +53,8 @@ export type ListVerification = {
   })[]
   /** Whether this subject is itself a trusted verifier. */
   isVerifier: boolean
-  /** Whose list makes the subject a verifier. */
-  verifierSource?: VerificationSource
+  /** What the subject may do as a verifier. */
+  rights?: VerifierRights
 }
 
 export type MergedVerificationState = Omit<
@@ -57,6 +66,8 @@ export type MergedVerificationState = Omit<
   verifiedSource?: VerificationSource
   /** Whose verifier the account is. */
   verifierSource?: VerificationSource
+  /** What our verifiers state the account is, if they verified it. */
+  statement?: ResolvedStatement
 }
 
 /**
@@ -96,6 +107,7 @@ export function mergeVerifications({
   ]
 
   const valid = ours.filter(v => v.isValid)
+  const own = valid.filter(v => v.source === 'own')
   const verifiedStatus =
     valid.length > 0
       ? 'valid'
@@ -112,17 +124,29 @@ export function mergeVerifications({
     verifications,
     verifiedStatus,
     trustedVerifierStatus,
-    verifiedSource: valid.some(v => v.source === 'own')
-      ? 'own'
-      : verifiedStatus === 'valid'
-        ? 'external'
+    statement:
+      own.length > 0
+        ? resolveStatements(own.flatMap(v => v.statement ?? []))
         : undefined,
+    verifiedSource:
+      own.length > 0
+        ? 'own'
+        : verifiedStatus === 'valid'
+          ? 'external'
+          : undefined,
     verifierSource: isVerifier
-      ? (lists?.verifierSource ?? 'external')
+      ? (lists?.rights?.source ?? 'external')
       : trustedVerifierStatus === 'valid'
         ? 'external'
         : undefined,
   }
+}
+
+const CATEGORIES: Record<VerificationKind, VerificationCategory> = {
+  person: 'person',
+  organization: 'organization',
+  publicBody: 'public',
+  officeHolder: 'public',
 }
 
 /**
@@ -132,15 +156,19 @@ export function mergeVerifications({
 export function getVerificationBadge({
   verifiedSource,
   verifierSource,
-}: Pick<MergedVerificationState, 'verifiedSource' | 'verifierSource'>):
-  VerificationBadge | undefined {
-  // Records do not carry a category yet
-  const category = 'person'
+  statement,
+}: Pick<
+  MergedVerificationState,
+  'verifiedSource' | 'verifierSource' | 'statement'
+>): VerificationBadge | undefined {
+  const category = CATEGORIES[statement?.kind ?? 'person']
   if (verifierSource === 'own') return {category, source: 'own', verifier: true}
   if (verifiedSource === 'own') {
     return {category, source: 'own', verifier: false}
   }
-  if (verifierSource) return {category, source: verifierSource, verifier: true}
-  if (verifiedSource) return {category, source: verifiedSource, verifier: false}
+  // Others do not tell us a category
+  const external = {category: 'person', source: 'external'} as const
+  if (verifierSource) return {...external, verifier: true}
+  if (verifiedSource) return {...external, verifier: false}
   return undefined
 }

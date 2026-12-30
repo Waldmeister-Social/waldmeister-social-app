@@ -26,6 +26,7 @@ import {ArrowLeft_Stroke2_Corner0_Rounded as ArrowLeftIcon} from '#/components/i
 import {useLightboxControls} from '#/components/Lightbox/state'
 import {LabelsOnMe} from '#/components/moderation/LabelsOnMe'
 import {ProfileHeaderAlerts} from '#/components/moderation/ProfileHeaderAlerts'
+import {useVerifiedAvatarShape} from '#/components/verification'
 import {useAnalytics} from '#/analytics'
 import {IS_IOS} from '#/env'
 import {useActorStatus} from '#/features/liveNow'
@@ -116,6 +117,7 @@ let ProfileHeaderShell = ({
     [currentAccount, profile],
   )
 
+  const avatarShape = useVerifiedAvatarShape(profile)
   const live = useActorStatus(profile)
 
   useEffect(() => {
@@ -274,11 +276,13 @@ let ProfileHeaderShell = ({
                   ? t.palette.negative_500
                   : t.atoms.bg.backgroundColor,
               },
-              profile.associated?.labeler && a.rounded_md,
+              (profile.associated?.labeler || avatarShape === 'square') &&
+                a.rounded_md,
             ]}>
             <Animated.View ref={aviRef} collapsable={false}>
               <UserAvatar
                 type={profile.associated?.labeler ? 'labeler' : 'user'}
+                shape={avatarShape}
                 size={live.isActive ? 88 : 90}
                 avatar={profile.avatar}
                 moderation={moderation.ui('avatar')}

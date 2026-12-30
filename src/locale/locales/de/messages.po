@@ -18448,8 +18448,6 @@ msgstr "Andere, zum Beispiel Bluesky, haben diesen Account verifiziert, {brandNa
 msgid "This account verifies others, for example on Bluesky. {brandName} has not chosen it as a verifier, so its check mark is only an outline."
 msgstr "Dieser Account verifiziert andere, zum Beispiel auf Bluesky. {brandName} hat ihn nicht als Verifizierer ausgewählt, deshalb ist sein Häkchen nur ein Umriss."
 
-msgid "Verified by {brandName}. View details"
-msgstr "Von {brandName} verifiziert. Details ansehen"
 
 msgid "Verified elsewhere by:"
 msgstr "Anderswo verifiziert von:"
@@ -18465,3 +18463,84 @@ msgstr "Verifizierer für {brandName}. Details ansehen"
 
 msgid "You are a verifier elsewhere"
 msgstr "Du bist anderswo Verifizierer"
+
+msgid "{0} View details"
+msgstr "{0} Details ansehen"
+
+msgid "{brandName} has verified this account as a person in public office."
+msgstr "{brandName} hat diesen Account als Person mit öffentlichem Amt verifiziert."
+
+msgid "{brandName} has verified this account as a public body."
+msgstr "{brandName} hat diesen Account als öffentliche Stelle verifiziert."
+
+msgid "{brandName} has verified this account as an organization."
+msgstr "{brandName} hat diesen Account als Organisation verifiziert."
+
+msgid "{title} · confirmed by {brandName}"
+msgstr "{title} · von {brandName} bestätigt"
+
+msgid "{title}, confirmed by {brandName}"
+msgstr "{title}, von {brandName} bestätigt"
+
+msgid "Change verification"
+msgstr "Verifizierung ändern"
+
+msgid "Change your verification?"
+msgstr "Deine Verifizierung ändern?"
+
+msgid "Choose an end date in the future."
+msgstr "Wähle ein Enddatum in der Zukunft."
+
+msgid "Confirmed until {end}"
+msgstr "Bestätigt bis {end}"
+
+msgid "e.g. Candidate for the Bundestag"
+msgstr "z. B. Kandidatin für den Bundestag"
+
+msgid "e.g. Member of the Bundestag"
+msgstr "z. B. Mitglied des Bundestages"
+
+msgid "Ends on a certain date"
+msgstr "Endet an einem bestimmten Tag"
+
+msgid "Enter which office the person holds."
+msgstr "Gib an, welches Amt die Person hat."
+
+msgid "Last day"
+msgstr "Letzter Tag"
+
+msgid "May verify: {rightsList}"
+msgstr "Darf verifizieren: {rightsList}"
+
+msgid "Office"
+msgstr "Amt oder Mandat"
+
+msgid "Organization, company or association"
+msgstr "Organisation, Unternehmen oder Verein"
+
+msgid "Organizations"
+msgstr "Organisationen"
+
+msgid "Others have already said what this account is. If you disagree, it is shown as a person until that is settled, unless you manage the verifiers."
+msgstr "Andere haben diesen Account schon eingestuft. Wenn du ihn anders einstufst, wird er bis zur Klärung als Person angezeigt, außer du verwaltest die Verifizierer."
+
+msgid "Person in public office"
+msgstr "Person mit Amt oder Mandat"
+
+msgid "Public bodies and offices"
+msgstr "öffentliche Stellen und Ämter"
+
+msgid "Public body or authority"
+msgstr "Behörde oder öffentliche Stelle"
+
+msgid "Running for (optional)"
+msgstr "Kandidatur (optional)"
+
+msgid "Verification changed"
+msgstr "Verifizierung geändert"
+
+msgid "What is this account?"
+msgstr "Was ist dieser Account?"
+
+msgid "Person"
+msgstr "Person"

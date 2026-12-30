@@ -55,6 +55,7 @@ import {TranslatedPost} from '#/components/Post/Translated'
 import {PostControlsSkeleton} from '#/components/PostControls'
 import {ProfileBadges} from '#/components/ProfileBadges'
 import {ProfileHoverCard} from '#/components/ProfileHoverCard'
+import {VerifiedTitle} from '#/components/ProfileNote'
 import {RichText} from '#/components/RichText'
 import * as Skele from '#/components/Skeleton'
 import {Text} from '#/components/Typography'
@@ -339,6 +340,7 @@ const ThreadItemAnchorInner = memo(function ThreadItemAnchorInner({
                       numberOfLines={1}>
                       {sanitizeHandle(post.author.handle, '@')}
                     </Text>
+                    <VerifiedTitle profile={authorShadow} />
                   </ProfileHoverCard>
                 </View>
               </Link>

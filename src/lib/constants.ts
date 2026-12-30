@@ -336,6 +336,14 @@ export const TRUSTED_VERIFIER_LIST_URIS =
 export const OWN_VERIFIER_LIST_URIS: readonly string[] =
   BRAND.verification.ownVerifierListUris
 
+/** Waldmeister fork: our lists of who may also verify organizations. */
+export const ORGANIZATION_VERIFIER_LIST_URIS: readonly string[] =
+  BRAND.verification.organizationVerifierListUris
+
+/** Waldmeister fork: our lists of who may also verify public bodies and offices. */
+export const PUBLIC_BODY_VERIFIER_LIST_URIS: readonly string[] =
+  BRAND.verification.publicBodyVerifierListUris
+
 /**
  * Waldmeister fork: whether a verification stops counting once the account is
  * named differently (see `#/lib/verification/names`). Off until verifiers have a

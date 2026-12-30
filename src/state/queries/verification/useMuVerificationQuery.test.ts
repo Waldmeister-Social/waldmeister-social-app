@@ -5,6 +5,8 @@ import {BRAND} from '#/config/brand'
 import {muVerificationQueryOptions} from './useMuVerificationQuery'
 
 const OWN_LIST = 'at://did:plc:owner/app.bsky.graph.list/own'
+const ORG_LIST = 'at://did:plc:owner/app.bsky.graph.list/org'
+const GOV_LIST = 'at://did:plc:owner/app.bsky.graph.list/gov'
 const OTHER_LIST = 'at://did:plc:other/app.bsky.graph.list/other'
 const SUBJECT = 'did:plc:subject'
 
@@ -12,15 +14,23 @@ const mockConfig = {checkNames: false}
 const mockMembers: Record<string, string[]> = {}
 let mockBacklinks: string[] = []
 const mockRecord = jest.fn()
+const mockStatement = jest.fn()
 
 // The hooks' session context pulls in the whole UI; only the query is tested.
 jest.mock('#/state/session', () => ({}))
+jest.mock('#/logger', () => ({logger: {error: jest.fn()}}))
 jest.mock('#/lib/constants', () => ({
   TRUSTED_VERIFIER_LIST_URIS: [
     'at://did:plc:other/app.bsky.graph.list/other',
     'at://did:plc:owner/app.bsky.graph.list/own',
   ],
   OWN_VERIFIER_LIST_URIS: ['at://did:plc:owner/app.bsky.graph.list/own'],
+  ORGANIZATION_VERIFIER_LIST_URIS: [
+    'at://did:plc:owner/app.bsky.graph.list/org',
+  ],
+  PUBLIC_BODY_VERIFIER_LIST_URIS: [
+    'at://did:plc:owner/app.bsky.graph.list/gov',
+  ],
   get CHECK_VERIFIED_NAMES() {
     return mockConfig.checkNames
   },
@@ -39,6 +49,8 @@ jest.mock('#/lib/verification/constellation', () => ({
 }))
 jest.mock('#/lib/verification/record', () => ({
   fetchVerificationRecord: (uri: string) => mockRecord(uri) as unknown,
+  fetchStatement: (uri: string, options: unknown) =>
+    mockStatement(uri, options) as unknown,
 }))
 
 function run(did = SUBJECT) {
@@ -52,6 +64,9 @@ beforeEach(() => {
   mockMembers[OTHER_LIST] = ['did:plc:theirs', 'did:plc:both']
   mockBacklinks = []
   mockRecord.mockReset()
+  mockStatement.mockReset().mockResolvedValue(undefined)
+  mockMembers[ORG_LIST] = ['did:plc:orgs']
+  mockMembers[GOV_LIST] = ['did:plc:govs']
 })
 
 it('marks each verification with whose verifier issued it', async () => {
@@ -78,12 +93,53 @@ it('marks each verification with whose verifier issued it', async () => {
 it('says whose verifier the account is', async () => {
   await expect(run('did:plc:ours')).resolves.toMatchObject({
     isVerifier: true,
-    verifierSource: 'own',
+    rights: {source: 'own', organization: false, publicBody: false},
   })
   await expect(run('did:plc:theirs')).resolves.toMatchObject({
     isVerifier: true,
-    verifierSource: 'external',
+    rights: {source: 'external', organization: false, publicBody: false},
   })
+})
+
+it('gives each verifier the rights of their lists, and the owner all', async () => {
+  const cases = {
+    'did:plc:orgs': {organization: true, publicBody: false, isOwner: false},
+    'did:plc:govs': {organization: false, publicBody: true, isOwner: false},
+    'did:plc:owner': {organization: true, publicBody: true, isOwner: true},
+    // Owns a list we merely trust
+    'did:plc:other': {organization: false, publicBody: false, isOwner: false},
+  }
+  for (const [did, rights] of Object.entries(cases)) {
+    const result = await run(did)
+    expect(result.rights).toEqual({
+      source: did === 'did:plc:other' ? 'external' : 'own',
+      ...rights,
+    })
+  }
+})
+
+it('reads what our own verifiers say the account is, and no others', async () => {
+  mockBacklinks = ['did:plc:owner', 'did:plc:theirs']
+  mockStatement.mockResolvedValue({kind: 'organization', createdAt: '2026'})
+  const {verifications} = await run()
+  expect(verifications.map(v => v.statement)).toEqual([
+    {
+      kind: 'organization',
+      createdAt: '2026',
+      issuer: 'did:plc:owner',
+      byOwner: true,
+    },
+    undefined,
+  ])
+  expect(mockStatement).toHaveBeenCalledTimes(1)
+})
+
+it('keeps the verification when the statement cannot be read', async () => {
+  mockBacklinks = ['did:plc:ours']
+  mockStatement.mockRejectedValue(new Error('unavailable'))
+  const {verifications} = await run()
+  expect(verifications).toHaveLength(1)
+  expect(verifications[0].statement).toBeUndefined()
 })
 
 it('ignores accounts vouching for themselves', async () => {

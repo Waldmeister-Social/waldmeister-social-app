@@ -438,6 +438,19 @@ let ProfileMenu = ({
                 )}
                 {verification.viewer.role === 'verifier' &&
                   !verification.profile.isViewer &&
+                  verification.viewer.hasIssuedVerification && (
+                    <Menu.Item
+                      testID="profileHeaderDropdownVerificationChangeButton"
+                      label={l`Change verification`}
+                      onPress={() => verificationCreatePromptControl.open()}>
+                      <Menu.ItemText>
+                        <Trans>Change verification</Trans>
+                      </Menu.ItemText>
+                      <Menu.ItemIcon icon={CircleCheckIcon} />
+                    </Menu.Item>
+                  )}
+                {verification.viewer.role === 'verifier' &&
+                  !verification.profile.isViewer &&
                   (verification.viewer.hasIssuedVerification ? (
                     <Menu.Item
                       testID="profileHeaderDropdownVerificationRemoveButton"

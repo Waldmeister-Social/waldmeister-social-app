@@ -34,6 +34,7 @@ import {
   shouldShowKnownFollowers,
 } from '#/components/KnownFollowers'
 import {Link} from '#/components/Link'
+import {VerifiedTitle} from '#/components/ProfileNote'
 import * as Prompt from '#/components/Prompt'
 import {RichText} from '#/components/RichText'
 import * as Toast from '#/components/Toast'
@@ -143,6 +144,7 @@ let ProfileHeaderStandard = ({
               moderation={moderation}
             />
             <ProfileHeaderHandle profile={profile} moderation={moderation} />
+            <VerifiedTitle profile={profile} showSource />
           </View>
           {!isPlaceholderProfile && !isBlockedUser && (
             <View style={a.gap_md}>

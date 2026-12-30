@@ -53,6 +53,7 @@ import {Link} from '#/components/Link'
 import {MediaInsetBorder} from '#/components/MediaInsetBorder'
 import * as Menu from '#/components/Menu'
 import {ProfileHoverCard} from '#/components/ProfileHoverCard'
+import {useVerifiedAvatarShape} from '#/components/verification'
 import {useAnalytics} from '#/analytics'
 import {IS_ANDROID, IS_NATIVE, IS_WEB, IS_WEB_TOUCH_DEVICE} from '#/env'
 import {useActorStatus} from '#/features/liveNow'
@@ -192,7 +193,6 @@ let DefaultAvatar = ({
       </Svg>
     )
   }
-  // TODO: shape=square
   return (
     <Svg
       testID="userAvatarFallback"
@@ -202,7 +202,11 @@ let DefaultAvatar = ({
       fill="none"
       stroke="none"
       style={aviStyle}>
-      <Circle cx="12" cy="12" r="12" fill="#0070ff" />
+      {finalShape === 'square' ? (
+        <Rect width="24" height="24" fill="#0070ff" />
+      ) : (
+        <Circle cx="12" cy="12" r="12" fill="#0070ff" />
+      )}
       <Circle cx="12" cy="9.5" r="3.5" fill="#fff" />
       <Path
         strokeLinecap="round"
@@ -575,8 +579,12 @@ let PreviewableUserAvatar = ({
     liveControl.open()
   }
 
+  // In smaller avatars the shape would not tell
+  const shape = useVerifiedAvatarShape(props.size >= 32 ? profile : undefined)
+
   const avatarEl = (
     <UserAvatar
+      shape={shape}
       avatar={profile.avatar}
       moderation={moderation}
       type={profile.associated?.labeler ? 'labeler' : 'user'}
@@ -586,7 +594,7 @@ let PreviewableUserAvatar = ({
   )
 
   const linkStyle =
-    props.type !== 'algo' && props.type !== 'list'
+    props.type !== 'algo' && props.type !== 'list' && shape !== 'square'
       ? a.rounded_full
       : {borderRadius: props.size > 32 ? 8 : 3}
 

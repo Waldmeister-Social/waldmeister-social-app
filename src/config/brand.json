@@ -243,6 +243,8 @@
     "ownVerifierListUris": [
       "at://did:plc:5ur5o2ioynlahbbqagqcf4mj/app.bsky.graph.list/3mqzkqvikl22g"
     ],
+    "organizationVerifierListUris": [],
+    "publicBodyVerifierListUris": [],
     "checkNames": false,
     "includeBlueskyVerifications": true
   },

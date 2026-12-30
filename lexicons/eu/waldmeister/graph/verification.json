@@ -1,0 +1,47 @@
+{
+  "lexicon": 1,
+  "id": "eu.waldmeister.graph.verification",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "Says what a verified account is. Accompanies the app.bsky.graph.verification record with the same record key in the same repository, and means nothing without it. Only considered by an app if issued by an account the app allows to make this statement.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["subject", "kind", "createdAt"],
+        "properties": {
+          "subject": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the verified account, as in the accompanying record."
+          },
+          "kind": {
+            "type": "string",
+            "description": "What the account is: a person, an organization (also a company or association), a public body, or a person holding public office.",
+            "knownValues": [
+              "person",
+              "organization",
+              "publicBody",
+              "officeHolder"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 640,
+            "maxGraphemes": 64,
+            "description": "The office held or run for, e.g. 'Member of the Bundestag'."
+          },
+          "validUntil": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When this statement ends, e.g. with the term of office. The accompanying verification stays valid."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}

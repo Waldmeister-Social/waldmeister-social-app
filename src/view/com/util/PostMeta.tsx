@@ -18,7 +18,9 @@ import {WebOnlyInlineLinkText} from '#/components/Link'
 import {EditedIcon} from '#/components/Post/Edited'
 import {ProfileBadges} from '#/components/ProfileBadges'
 import {ProfileHoverCard} from '#/components/ProfileHoverCard'
+import {VerifiedTitle} from '#/components/ProfileNote'
 import {Text} from '#/components/Typography'
+import {useSimpleVerificationState} from '#/components/verification'
 import {getEditedAt} from '#/features/editPost/metadata'
 import {useActorStatus} from '#/features/liveNow'
 import {PostTopic} from '#/features/topics/components/PostTopic'
@@ -64,16 +66,16 @@ let PostMeta = (opts: PostMetaOpts): React.ReactNode => {
 
   const MaybeLinkText = opts.linkDisabled ? Text : WebOnlyInlineLinkText
 
-  return (
+  const {title} = useSimpleVerificationState({profile: author})
+
+  const row = (
     <View
       style={[
-        a.flex_1,
         a.flex_row,
         a.align_center,
-        a.pb_xs,
         a.gap_xs,
         a.z_20,
-        opts.style,
+        !title && [a.flex_1, a.pb_xs, opts.style],
       ]}>
       {opts.showAvatar && (
         <View style={[a.self_center, a.mr_2xs]}>
@@ -183,6 +185,15 @@ let PostMeta = (opts: PostMetaOpts): React.ReactNode => {
           />
         )}
       </View>
+    </View>
+  )
+
+  if (!title) return row
+
+  return (
+    <View style={[a.flex_1, a.pb_xs, a.gap_2xs, a.z_20, opts.style]}>
+      {row}
+      <VerifiedTitle profile={author} />
     </View>
   )
 }

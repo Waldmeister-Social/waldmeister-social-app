@@ -293,21 +293,47 @@ module.exports = function (_config) {
           'android.permission.ACCESS_MEDIA_LOCATION',
           'android.permission.ACCESS_FINE_LOCATION',
         ],
-        /*
-         * Lets users opt in to opening bsky.app links and our own here via Android's
-         * "Open by default" settings. Neither assetlinks.json lists
-         * this app, so the filter is unverified (no autoVerify) and Android
-         * never makes it the default on its own.
-         */
         intentFilters: [
+          /*
+           * Lets users opt in to opening bsky.app links here via Android's
+           * "Open by default" settings. bsky.app's assetlinks.json doesn't list
+           * this app, so the filter is unverified (no autoVerify) and Android
+           * never makes it the default on its own. The same goes for our own
+           * links in a build of a pull request.
+           */
           {
             action: 'VIEW',
-            data: ['bsky.app', ...brand.hosts].map(host => ({
+            data: ['bsky.app', ...(PR_NUMBER ? brand.hosts : [])].map(host => ({
               scheme: 'https',
               host,
             })),
             category: ['BROWSABLE', 'DEFAULT'],
           },
+          /*
+           * Waldmeister fork: our own links open here at once, as
+           * bskyweb/static/.well-known/assetlinks.json lists this app. Only what
+           * people share: signing in on the website comes back to its root, which
+           * has to stay in the browser.
+           */
+          ...(PR_NUMBER
+            ? []
+            : [
+                {
+                  autoVerify: true,
+                  action: 'VIEW',
+                  data: brand.hosts.flatMap(host =>
+                    [
+                      '/profile/',
+                      '/hashtag/',
+                      '/topic',
+                      '/start/',
+                      '/starter-pack',
+                      '/chat/',
+                    ].map(pathPrefix => ({scheme: 'https', host, pathPrefix})),
+                  ),
+                  category: ['BROWSABLE', 'DEFAULT'],
+                },
+              ]),
         ],
       },
       web: {

@@ -42,6 +42,8 @@ done
 check "/static/_expo/static/js/web/$(basename "$file")" text/javascript
 font=$(basename "$(find "$STATIC/assets/assets/fonts/inter" -name 'InterVariable.*.woff2' | head -n 1)")
 check "/assets/assets/fonts/inter/$font" font/woff2
+# The Android app may open our links only if this is there
+check /.well-known/assetlinks.json application/json
 
 ((failed == 0)) || tail -n 20 server.log
 exit "$failed"

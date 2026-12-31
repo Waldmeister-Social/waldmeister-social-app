@@ -44,6 +44,23 @@ ones.
   built, but not signed, published or commented on.
 - Changes to documents and the server alone are not built.
 
+## Links to waldmeister.eu
+
+Profiles, posts, lists, feeds, hashtags, topics, starter packs and chat invites open in the
+app (`intentFilters` in `app.config.js`). Everything else stays in the browser, above all the
+root: signing in on the website comes back there.
+
+Android checks on installation that `https://waldmeister.eu/.well-known/assetlinks.json`
+lists the app and its key. **So the website has to be deployed first.** The app of a pull
+request does not take part; turn links on in its Android settings to try them.
+
+## Developer verification
+
+Both application IDs are registered in the
+[Android Developer Console](https://developer.android.com/developer-verification) with the
+fingerprints of their keys. A new key has to be added there, and the release key also to
+`bskyweb/static/.well-known/assetlinks.json`.
+
 ## Icons
 
 `node scripts/gen-app-icons.mjs` draws them from `assets/brand/mark.svg`. Run it after
@@ -53,8 +70,5 @@ changing the mark or the default accent.
 
 - **Push notifications** need a Firebase project (`google-services.json`) and a service
   that sends them. `PUSH_APP_ID` still names Mu's app.
-- **Links** to waldmeister.eu open in the app only after turning that on in its Android
-  settings. To make it automatic, list the fingerprint of the release key in
-  `bskyweb/static/.well-known/assetlinks.json`, and set `autoVerify`.
 - **Signing in** works with a password or app password. OAuth is only there on the web.
 - **iOS** still has Mu's IDs.

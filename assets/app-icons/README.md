@@ -1,6 +1,6 @@
-# Mu app icons
+# App icons
 
-The app icons in this directory use Mu branding and replace the Bluesky app icons inherited from
+The PNGs in this directory are drawn from the Waldmeister mark, see `docs/android.md`. The `.icon` files use Mu branding. All replace the Bluesky app icons inherited from
 the upstream repository. The upstream Bluesky+ icon variants have been removed.
 
 The repository's MIT software license does not itself grant rights to use Mu's name or branding

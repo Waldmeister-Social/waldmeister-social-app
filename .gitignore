@@ -103,6 +103,8 @@ stats.json
 
 # Android & iOS folders
 /android/
+# Generated for builds of pull requests, see scripts/gen-app-icons.mjs
+/assets/pr-icon/
 /ios/
 
 # Native symbols, built from assets/icons at prebuild

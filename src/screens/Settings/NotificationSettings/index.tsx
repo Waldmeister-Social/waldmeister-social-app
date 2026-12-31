@@ -1,5 +1,6 @@
 import {useEffect} from 'react'
 import {Linking, View} from 'react-native'
+import {applicationId} from 'expo-application'
 import * as Notification from 'expo-notifications'
 import {Trans, useLingui} from '@lingui/react/macro'
 import {useQuery, useQueryClient} from '@tanstack/react-query'
@@ -106,7 +107,7 @@ export function NotificationSettingsScreen({}: Props) {
             [
               {
                 key: 'android.provider.extra.APP_PACKAGE',
-                value: 'social.mu.app',
+                value: applicationId ?? '',
               },
             ],
           )

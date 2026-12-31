@@ -1,0 +1,127 @@
+---
+name: Build Android APK
+description: >-
+  Builds the Waldmeister app for Android on the runner. The APK is signed with
+  the public debug key of the Expo template, so sign it again before anyone
+  installs it. Needs no secrets. Does not check out the repo.
+
+inputs:
+  version-code:
+    description: Android version code
+    required: false
+    default: '1'
+  pr-number:
+    description: Builds the app of this pull request, with its own ID and icon
+    required: false
+    default: ''
+
+outputs:
+  apk:
+    description: Path of the APK
+    value: ${{ steps.build.outputs.apk }}
+  version:
+    description: Version name
+    value: ${{ steps.build.outputs.version }}
+
+runs:
+  using: composite
+  steps:
+    # React Native is compiled from source, which needs more than the 14 GB that
+    # are free on the runner
+    - name: Free disk space
+      shell: bash
+      run: |
+        sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL
+        sudo apt-get update -qq
+        sudo apt-get install -y -qq ccache
+        df -h /
+
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+    - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      with:
+        node-version-file: package.json
+        cache: pnpm
+
+    - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      with:
+        distribution: temurin
+        java-version: '17'
+
+    - name: Install dependencies
+      shell: bash
+      run: pnpm install --frozen-lockfile
+
+    - name: Compile translations
+      uses: ./.github/actions/compile-i18n
+
+    # Saved once per set of native dependencies, as each entry is large and the
+    # repo has room for a few only
+    - name: Cache compiled native code
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: |
+          ~/.cache/ccache
+          ~/.gradle/caches/modules-2
+          ~/.gradle/caches/build-cache-1
+          ~/.gradle/wrapper
+        key: android-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'patches/**', 'app.config.js', 'plugins/**', 'modules/**') }}
+        restore-keys: android-${{ runner.os }}-
+
+    # See .github/actions/eas-local-build for why this is not left to Gradle
+    - name: Install the Android NDK
+      shell: bash
+      run: |
+        ndk_version=$(sed -n 's/^ndkVersion = "\(.*\)"$/\1/p' node_modules/react-native/gradle/libs.versions.toml)
+        echo "Installing NDK $ndk_version"
+        if ! "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ndk_version" < <(yes) > "$RUNNER_TEMP/sdkmanager.log"; then
+          cat "$RUNNER_TEMP/sdkmanager.log"
+          exit 1
+        fi
+
+    - name: Build
+      id: build
+      shell: bash
+      env:
+        ANDROID_PR_NUMBER: ${{ inputs.pr-number }}
+        ANDROID_VERSION_CODE: ${{ inputs.version-code }}
+        EAS_BUILD_PLATFORM: android
+        EXPO_NO_GIT_STATUS: '1'
+        EXPO_NO_TELEMETRY: '1'
+        NODE_ENV: production
+        NODE_OPTIONS: --max-old-space-size=4096
+        CCACHE_COMPILERCHECK: content
+        CCACHE_MAXSIZE: 2G
+        CCACHE_SLOPPINESS: clang_index_store,file_stat_matches,include_file_ctime,include_file_mtime,ivfsoverlay,pch_defines,modules,system_headers,time_macros
+        # The same as for the website, see scripts/bunny_build.sh
+        EXPO_PUBLIC_ENV: production
+        EXPO_PUBLIC_ENABLE_TILES_NATIVE: 'true'
+        EXPO_PUBLIC_GEOLOCATION_URL: https://ip.waldmeister.eu
+        EXPO_PUBLIC_ENABLE_LIVE_EVENTS: 'false'
+        EXPO_PUBLIC_ENABLE_APP_CONFIG: 'false'
+      run: |
+        set -euo pipefail
+        set -a
+        . deploy/web-build.env
+        set +a
+        EXPO_PUBLIC_BUNDLE_IDENTIFIER=$(git rev-parse --short=12 HEAD)
+        export EXPO_PUBLIC_BUNDLE_IDENTIFIER
+
+        if [ -n "$ANDROID_PR_NUMBER" ]; then
+          node scripts/gen-app-icons.mjs --pr "$ANDROID_PR_NUMBER"
+        fi
+        pnpm expo prebuild --platform android --no-install
+
+        # Every phone of the last years is arm64. The other three would take
+        # four times as long and make the APK four times as large.
+        cd android
+        ./gradlew :app:assembleRelease --no-daemon --build-cache \
+          -PreactNativeArchitectures=arm64-v8a
+
+        apk="$PWD/app/build/outputs/apk/release/app-release.apk"
+        ls -lh "$apk"
+        ccache --show-stats
+        {
+          echo "apk=$apk"
+          echo "version=$(node -p 'require("../package.json").version')"
+        } >> "$GITHUB_OUTPUT"

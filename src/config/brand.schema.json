@@ -12,6 +12,10 @@
       "type": "string",
       "description": "Display name, used in titles and in-app brand text."
     },
+    "androidPackage": {
+      "type": "string",
+      "description": "Application ID of the Android app. Never change it once people have installed the app: Android would treat it as another one. Builds of pull requests add `.pr`."
+    },
     "hosts": {
       "type": "array",
       "items": {"type": "string"},

@@ -288,6 +288,10 @@ func serve(cctx *cli.Context) error {
 		e.GET("/.well-known/change-password", func(c echo.Context) error {
 			return c.Redirect(http.StatusFound, "/settings/account")
 		})
+	} else {
+		// Waldmeister fork: lets our Android app open our links. The rest of the
+		// directory is Bluesky's.
+		e.GET("/.well-known/assetlinks.json", echo.WrapHandler(staticHandler))
 	}
 
 	// default to permissive, but Disallow all if flag set

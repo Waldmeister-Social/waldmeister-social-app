@@ -1,0 +1,52 @@
+---
+name: Android PR cleanup
+
+# Removes the app of a pull request once that is merged or closed
+
+on:
+  pull_request:
+    types: [closed]
+
+# Shares the group of android-pr.yml, so that a build still running cannot
+# publish afterwards
+concurrency:
+  group: android-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  cleanup:
+    name: Remove the app
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - id: remove
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          TAG: android-pr-builds
+        run: |
+          set -euo pipefail
+          assets=$(gh release view "$TAG" --json assets --jq '.assets[].name' || true)
+          for name in "waldmeister-pr-$PR.apk" "qr-pr-$PR.png"; do
+            if grep -qxF "$name" <<< "$assets"; then
+              gh release delete-asset "$TAG" "$name" --yes
+              echo "removed=true" >> "$GITHUB_OUTPUT"
+            fi
+          done
+
+      - if: steps.remove.outputs.removed
+        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        with:
+          header: android-pr-build
+          number: ${{ github.event.pull_request.number }}
+          message: |
+            ### 📱 Android-App zu diesem Pull Request
+
+            Der Pull Request ist geschlossen, die Testversion wurde entfernt.

@@ -445,6 +445,11 @@ module.exports = function (_config) {
               enableMinifyInReleaseBuilds: true,
               // Compresses native code. The APK is downloaded by hand each time
               useLegacyPackaging: true,
+              /*
+               * Diawi takes 50 MB for free, and half of the APK is our own
+               * code. Uncompressed it starts faster, so only for pull requests.
+               */
+              enableBundleCompression: Boolean(PR_NUMBER),
             },
           },
         ],

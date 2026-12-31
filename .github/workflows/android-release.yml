@@ -29,7 +29,7 @@ jobs:
           persist-credentials: false
 
       - id: build
-        uses: ./.github/actions/build-android-apk
+        uses: $/.github/actions/build-android-apk
         with:
           version-code: ${{ github.run_number }}
 

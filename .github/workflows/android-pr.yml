@@ -32,7 +32,7 @@ jobs:
           persist-credentials: false
 
       - id: build
-        uses: ./.github/actions/build-android-apk
+        uses: $/.github/actions/build-android-apk
         with:
           pr-number: ${{ github.event.pull_request.number }}
 

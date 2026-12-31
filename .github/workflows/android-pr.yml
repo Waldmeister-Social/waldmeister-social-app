@@ -1,8 +1,8 @@
 ---
 name: Android PR build
 
-# Builds an app of every pull request that installs beside the real one, uploads
-# it to Diawi and posts the QR code. See docs/android.md.
+# Builds an app of every pull request that installs beside the real one, and posts
+# a QR code to install it. See docs/android.md.
 
 on:
   pull_request:
@@ -44,17 +44,22 @@ jobs:
           compression-level: 0
 
   publish:
-    name: Sign and upload to Diawi
+    name: Sign and publish
     needs: build
     # Pull requests from forks get no secrets and may not comment
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
+      # Writes the release that holds the APKs
+      contents: write
       pull-requests: write
     env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
       PR: ${{ github.event.pull_request.number }}
       SHA: ${{ github.event.pull_request.head.sha }}
+      TAG: android-pr-builds
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -79,92 +84,40 @@ jobs:
             echo "::warning::ANDROID_PR_KEYSTORE_BASE64 is not set, so the app keeps the public debug key"
           fi
 
-      - name: Keep on GitHub
-        id: artifact
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          path: waldmeister-pr-${{ github.event.pull_request.number }}.apk
-          archive: false
-          retention-days: 14
-
-      # Never fails the job: the app is on GitHub either way, and the comment says
-      # what went wrong
-      - name: Upload to Diawi
-        id: diawi
+      # One prerelease holds the APKs of all open pull requests, so that they do
+      # not crowd out the real releases. android-pr-cleanup.yml removes them.
+      - name: Publish
+        id: publish
         env:
-          DIAWI_TOKEN: ${{ secrets.DIAWI_TOKEN }}
+          BASE: ${{ github.event.repository.default_branch }}
         run: |
-          set -uo pipefail
-          apk="waldmeister-pr-$PR.apk"
-          size=$(( $(stat -c %s "$apk") / 1000 / 1000 ))
-          echo "size=$size" >> "$GITHUB_OUTPUT"
-          fail() {
-            echo "::warning::Diawi: $1"
-            echo "error=$1" >> "$GITHUB_OUTPUT"
-            exit 0
+          set -euo pipefail
+          sudo apt-get install -y -qq qrencode > /dev/null || {
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq qrencode > /dev/null
           }
-          one_line() { tr -d '\r\n`' | cut -c1-200; }
+          base="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$TAG"
+          qrencode --size 8 --margin 4 --level M --output "qr-pr-$PR.png" \
+            "$base/waldmeister-pr-$PR.apk"
 
-          [ -n "$DIAWI_TOKEN" ] || fail 'Das Secret DIAWI_TOKEN fehlt noch.'
+          if ! gh release view "$TAG" > /dev/null 2>&1; then
+            # Two pull requests may get here at once
+            gh release create "$TAG" --prerelease --target "$BASE" \
+              --title 'Testversionen offener Pull Requests' \
+              --notes 'Automatisch gebaut, nicht zum Verteilen gedacht. Verschwinden, sobald der Pull Request geschlossen ist.' ||
+              gh release view "$TAG" > /dev/null
+          fi
+          gh release upload "$TAG" --clobber "waldmeister-pr-$PR.apk" "qr-pr-$PR.png"
 
-          # The token goes in by file, so that it is in no list of processes
-          umask 077
-          printf 'form-string = "token=%s"\n' "$DIAWI_TOKEN" > "$RUNNER_TEMP/token"
-          printf 'url = "https://upload.diawi.com/status?token=%s&job=' "$DIAWI_TOKEN" > "$RUNNER_TEMP/status"
-          trap 'rm -f "$RUNNER_TEMP/token" "$RUNNER_TEMP/status" "$RUNNER_TEMP/poll"' EXIT
-
-          response=$(curl -sS --max-time 900 --config "$RUNNER_TEMP/token" \
-            --form "file=@$apk" --form-string 'wall_of_apps=0' --form-string 'find_by_udid=0' \
-            --form-string "comment=Pull Request #$PR, ${SHA:0:9}" \
-            https://upload.diawi.com/) || fail 'Hochladen fehlgeschlagen.'
-          job=$(jq -r '.job // empty' <<< "$response" 2>/dev/null || true)
-          [[ "$job" =~ ^[A-Za-z0-9_-]+$ ]] || fail "Hochladen abgelehnt ($size MB): $(one_line <<< "$response")"
-          { cat "$RUNNER_TEMP/status"; printf '%s"\n' "$job"; } > "$RUNNER_TEMP/poll"
-
-          for _ in $(seq 60); do
-            sleep 3
-            response=$(curl -sS --max-time 30 --config "$RUNNER_TEMP/poll") || continue
-            case "$(jq -r '.status // empty' <<< "$response" 2>/dev/null)" in
-              2001) ;;
-              2000)
-                link=$(jq -r '.link // empty' <<< "$response")
-                qrcode=$(jq -r '.qrcode // empty' <<< "$response")
-                [[ "$link" =~ ^https://[A-Za-z0-9./_-]+$ ]] || fail 'Antwort ohne Link.'
-                echo "link=$link" >> "$GITHUB_OUTPUT"
-                if [[ "$qrcode" =~ ^https://[A-Za-z0-9./_?=\&%-]+$ ]]; then
-                  echo "qrcode=$qrcode" >> "$GITHUB_OUTPUT"
-                fi
-                exit 0
-                ;;
-              *) fail "$(jq -r '.message // "Unbekannte Antwort."' <<< "$response" 2>/dev/null | one_line)" ;;
-            esac
-          done
-          fail 'Diawi wurde nicht rechtzeitig fertig.'
-
-      - name: Write the comment
-        env:
-          LINK: ${{ steps.diawi.outputs.link }}
-          QRCODE: ${{ steps.diawi.outputs.qrcode }}
-          ERROR: ${{ steps.diawi.outputs.error }}
-          SIZE: ${{ steps.diawi.outputs.size }}
-          ARTIFACT: ${{ steps.artifact.outputs.artifact-url }}
-        run: |
+          size=$(( $(stat -c %s "waldmeister-pr-$PR.apk") / 1000 / 1000 ))
           {
-            echo "### 📱 Android-App zu diesem Pull Request"
+            echo '### 📱 Android-App zu diesem Pull Request'
             echo
-            if [ -n "$LINK" ]; then
-              if [ -n "$QRCODE" ]; then
-                echo "[<img src=\"$QRCODE\" width=\"220\" alt=\"QR-Code zum Installieren\">]($LINK)"
-                echo
-              fi
-              echo "**[Installieren über Diawi]($LINK)** · [Download von GitHub]($ARTIFACT) (nur angemeldet)"
-            else
-              echo "**[Download von GitHub]($ARTIFACT)** (nur angemeldet)"
-              echo
-              echo "Kein QR-Code, denn der Upload zu Diawi hat nicht geklappt: $ERROR"
-            fi
+            echo "<img src=\"$base/qr-pr-$PR.png\" width=\"240\" alt=\"QR-Code zum Herunterladen der App\">"
             echo
-            echo "Stand ${SHA:0:9}, $SIZE MB. Installiert sich neben der normalen App und ersetzt den Build eines anderen Pull Requests."
+            echo "Mit dem Handy scannen oder **[die APK herunterladen]($base/waldmeister-pr-$PR.apk)** ($size MB)."
+            echo
+            echo "Stand ${SHA:0:9}. Installiert sich neben der normalen App und ersetzt die eines anderen Pull Requests. Der Code bleibt bei neuen Commits derselbe."
           } > comment.md
           cat comment.md >> "$GITHUB_STEP_SUMMARY"
 

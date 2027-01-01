@@ -10,13 +10,13 @@ on:
       from:
         description: Channel that has the version
         type: choice
-        options: [beta, alpha]
-        default: beta
+        options: [alpha, beta]
+        default: alpha
       to:
         description: Channel that gets it (latest is stable)
         type: choice
-        options: [latest, beta]
-        default: latest
+        options: [beta, latest]
+        default: beta
 
 concurrency:
   group: android-release
@@ -32,12 +32,14 @@ jobs:
     timeout-minutes: 10
     environment: android-release
     permissions:
-      contents: read
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          sparse-checkout: scripts
+          sparse-checkout: |
+            scripts
+            src/config
 
       - name: Promote
         env:
@@ -51,3 +53,17 @@ jobs:
           set -euo pipefail
           scripts/updates-server.sh promote android/arm64 "$FROM" "$TO" \
             < /dev/null | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish on GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TO: ${{ inputs.to }}
+        run: |
+          set -euo pipefail
+          url="$(jq -r .appUpdates src/config/brand.json)/android/arm64/$TO"
+          curl -fsS --retry 3 -o info.json "$url/info.json"
+          file=$(jq -r .file info.json)
+          [[ "$file" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*\.apk$ ]]
+          curl -fsS --retry 3 -o "$file" "$url/$file"
+          scripts/android-github-release.sh info.json .

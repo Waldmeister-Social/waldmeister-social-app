@@ -1,17 +1,17 @@
 ---
 name: Android release
 
-# Builds the app and puts it in an update channel. Beta versions also become a
-# prerelease on GitHub. See docs/android.md.
+# Builds the app and puts it in an update channel, from where "Android promote"
+# takes it on. Beta versions also become a prerelease on GitHub. See docs/android.md.
 
 on:
   workflow_dispatch:
     inputs:
       channel:
-        description: Who gets it. "Android promote" makes a beta version stable
+        description: Beta skips alpha, for urgent fixes
         type: choice
-        options: [beta, alpha]
-        default: beta
+        options: [alpha, beta]
+        default: alpha
       notes:
         description: What is new, shown in the app
         type: string
@@ -91,6 +91,15 @@ jobs:
           "$apksigner" verify --print-certs app-release.apk
           mv app-release.apk "waldmeister-$VERSION-$GITHUB_RUN_NUMBER.apk"
 
+      - name: Tag the commit
+        # Now, as a token of a workflow may not always tag older commits
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: android-${{ needs.build.outputs.version }}-${{ github.run_number }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/$TAG" -f "sha=$GITHUB_SHA" --silent ||
+            gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --silent
+
       - name: Publish in the channel
         env:
           SSH_KEY: ${{ secrets.UPDATES_SSH_KEY }}
@@ -114,13 +123,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          VERSION: ${{ needs.build.outputs.version }}
-          NOTES: ${{ inputs.notes }}
-        run: |
-          gh release create "android-$VERSION-$GITHUB_RUN_NUMBER" \
-            "waldmeister-$VERSION-$GITHUB_RUN_NUMBER.apk" \
-            --target "$GITHUB_SHA" --prerelease \
-            --title "Waldmeister für Android $VERSION ($GITHUB_RUN_NUMBER)" \
-            --notes "$NOTES
-
-          Testversion. Die App aktualisiert sich selbst, wenn unter Einstellungen > Über der Kanal Beta gewählt ist. Sonst die APK auf dem Handy herunterladen und öffnen. Die Anmeldung bleibt erhalten."
+        run: scripts/android-github-release.sh info.json .

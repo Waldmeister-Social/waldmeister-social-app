@@ -1,4 +1,4 @@
-import {checkForAppUpdate} from './api'
+import {checkAlphaAccess, checkForAppUpdate} from './api'
 
 jest.mock('expo-application', () => ({
   applicationId: 'eu.waldmeister.app',
@@ -74,5 +74,17 @@ describe('checkForAppUpdate', () => {
     expect(await checkForAppUpdate('latest', undefined)).toEqual({
       problem: 'network',
     })
+  })
+})
+
+describe('checkAlphaAccess', () => {
+  it.each([
+    ['a version', info(9), 'active'],
+    ['no version yet', 404, 'active'],
+    ['a wrong password', 401, 'login'],
+    ['a server error', 502, 'network'],
+  ])('understands %s', async (_, answer, expected) => {
+    serve({alpha: answer})
+    expect(await checkAlphaAccess(login)).toBe(expected)
   })
 })

@@ -32,11 +32,14 @@ is new. The version code is the number of the run, so later ones always update e
 
 | Channel in the app | On the server | How a version gets there |
 | --- | --- | --- |
-| Stable | `latest` | "Android promote", from beta |
-| Beta | `beta` | "Android release", also a prerelease on GitHub |
 | Alpha | `alpha` | "Android release", needs a name and password |
+| Beta | `beta` | "Android promote" from alpha, also a prerelease on GitHub |
+| Stable | `latest` | "Android promote" from beta |
 
-"Android promote" does not build again: people get the very file that was tried out in beta.
+Every version starts in alpha, so each channel is at least as new as the next more stable one.
+"Android release" can also put an urgent fix straight into beta.
+
+"Android promote" does not build again: people get the very file that was tried out before.
 
 Alpha keeps the finished app to invited people. It is no secret otherwise: the source is
 public, and so are the unsigned build and the log of the workflow.
@@ -54,6 +57,8 @@ once a day, and when asked to under Settings > About. Setup of the server:
 - After a change to a more stable channel, nothing comes until that one is ahead of the
   installed version. Android does not go back.
 - "Not now" puts a version off until the next one, unless it was released as urgent.
+- The choice of channels shows alpha only after a long press on "Update channel", or to those
+  who are on it. Below it, the app then shows whether the server accepts their name and password.
 - The alpha password is stored on the phone and sent to the alpha directory only.
 - Builds of pull requests have no updates.
 

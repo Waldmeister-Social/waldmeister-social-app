@@ -18775,3 +18775,21 @@ msgstr "Name für Alpha-Versionen"
 
 msgid "Password for alpha versions"
 msgstr "Passwort für Alpha-Versionen"
+
+msgid "Alpha access"
+msgstr "Alpha-Zugang"
+
+msgid "Alpha access: {text}"
+msgstr "Alpha-Zugang: {text}"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Name or password wrong"
+msgstr "Name oder Passwort falsch"
+
+msgid "Can’t be checked right now"
+msgstr "Gerade nicht prüfbar"
+
+msgid "Checking…"
+msgstr "Wird geprüft …"

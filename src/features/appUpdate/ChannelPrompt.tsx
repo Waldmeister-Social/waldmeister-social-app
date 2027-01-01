@@ -23,23 +23,32 @@ export function useChannelNames(): Record<AppUpdateChannel, string> {
 
 export function ChannelPrompt({
   control,
+  showAlpha,
   onSaved,
 }: {
   control: Prompt.PromptControlProps
+  /** Whether to offer alpha to someone who is not on it. */
+  showAlpha: boolean
   onSaved: () => void
 }) {
   return (
     <Prompt.Outer control={control} testID="appUpdateChannelPrompt">
-      <ChannelPromptInner control={control} onSaved={onSaved} />
+      <ChannelPromptInner
+        control={control}
+        showAlpha={showAlpha}
+        onSaved={onSaved}
+      />
     </Prompt.Outer>
   )
 }
 
 function ChannelPromptInner({
   control,
+  showAlpha,
   onSaved,
 }: {
   control: Prompt.PromptControlProps
+  showAlpha: boolean
   onSaved: () => void
 }) {
   const t = useTheme()
@@ -53,6 +62,9 @@ function ChannelPromptInner({
   const [name, setName] = useState(login?.name ?? '')
   const [password, setPassword] = useState(login?.password ?? '')
 
+  const options = APP_UPDATE_CHANNELS.filter(
+    id => id !== 'alpha' || showAlpha || channel === 'alpha',
+  )
   const descriptions = {
     latest: l`Versions that have been tried out`,
     beta: l`New versions first, sometimes with mistakes`,
@@ -89,7 +101,7 @@ function ChannelPromptInner({
           values={[selected]}
           onChange={values => setSelected(values[0] as AppUpdateChannel)}>
           <View style={[a.gap_lg, a.pb_lg]}>
-            {APP_UPDATE_CHANNELS.map(id => (
+            {options.map(id => (
               <Toggle.Item
                 key={id}
                 name={id}

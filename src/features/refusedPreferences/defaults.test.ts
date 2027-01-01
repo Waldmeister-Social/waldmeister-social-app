@@ -28,8 +28,8 @@ describe('getDefaultPreferences', () => {
   it('has feeds and the filters of a new account', async () => {
     const preferences = await getDefaultPreferences()
     expect(preferences.savedFeeds.map(feed => feed.type)).toEqual([
-      'timeline',
       'feed',
+      'timeline',
     ])
     expect(preferences.savedFeeds.every(feed => feed.pinned)).toBe(true)
     expect(preferences.moderationPrefs.adultContentEnabled).toBe(false)

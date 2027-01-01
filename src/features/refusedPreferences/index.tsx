@@ -54,8 +54,8 @@ export function RefusedPreferencesPrompt() {
   return (
     <Prompt.Basic
       control={control}
-      title={l`Your settings are missing`}
-      description={l`Your provider doesn’t share them with this kind of sign-in. Your muted words, filters and saved feeds don’t apply until you sign in with your password.`}
+      title={l`Please sign in with your password`}
+      description={l`Your provider doesn’t fully support the way you signed in. Your Following feed may not load, and your muted words, filters and saved feeds don’t apply. With your password, everything works as usual.`}
       confirmButtonCta={l`Sign in with password`}
       cancelButtonCta={l`Not now`}
       onConfirm={signInWithPassword}
@@ -82,9 +82,9 @@ export function RefusedPreferencesNotice({
         <Admonition.Content>
           <Admonition.Text>
             <Trans>
-              Your provider doesn’t share your settings with this kind of
-              sign-in. Muted words, filters and saved feeds don’t apply, and
-              changes can’t be saved.
+              Your provider doesn’t fully support the way you signed in. Your
+              Following feed may not load, muted words, filters and saved feeds
+              don’t apply, and changes to your settings can’t be saved.
             </Trans>
           </Admonition.Text>
         </Admonition.Content>

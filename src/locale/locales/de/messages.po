@@ -18712,3 +18712,66 @@ msgstr "Vertrauenswürdiger Verifizierer"
 
 msgid "Verified Account"
 msgstr "Verifizierter Account"
+
+msgid "Update available"
+msgstr "Update verfügbar"
+
+msgid "{0} {1} ({2}) is ready. The download is {size}."
+msgstr "{0} {1} ({2}) ist da. Der Download ist {size} groß."
+
+msgid "Downloading the update"
+msgstr "Update wird heruntergeladen"
+
+msgid "Downloading… {percent}"
+msgstr "Wird heruntergeladen … {percent}"
+
+msgid "The update didn’t work. Check your connection and free storage, then try again."
+msgstr "Das Update hat nicht geklappt. Prüfe deine Verbindung und den freien Speicher und versuche es noch einmal."
+
+msgid "Install the update"
+msgstr "Update installieren"
+
+msgid "Install"
+msgstr "Installieren"
+
+msgid "Not now"
+msgstr "Nicht jetzt"
+
+msgid "Update channel"
+msgstr "Update-Kanal"
+
+msgid "Update channel: {0}"
+msgstr "Update-Kanal: {0}"
+
+msgid "You have the newest version"
+msgstr "Du hast die neueste Version"
+
+msgid "Couldn’t check for updates"
+msgstr "Die Suche nach Updates hat nicht geklappt"
+
+msgid "The name or password for alpha versions is wrong"
+msgstr "Der Name oder das Passwort für Alpha-Versionen ist falsch"
+
+msgid "Stable"
+msgstr "Stabil"
+
+msgid "Alpha"
+msgstr "Alpha"
+
+msgid "Versions that have been tried out"
+msgstr "Erprobte Versionen"
+
+msgid "New versions first, sometimes with mistakes"
+msgstr "Neue Versionen zuerst, manchmal noch mit Fehlern"
+
+msgid "Unfinished versions, for invited people only"
+msgstr "Unfertige Versionen, nur für Eingeladene"
+
+msgid "After a change to a more stable channel, the next update comes once that channel is newer than your version."
+msgstr "Wechselst du zu einem stabileren Kanal, kommt das nächste Update erst, wenn er neuer ist als deine Version."
+
+msgid "Name for alpha versions"
+msgstr "Name für Alpha-Versionen"
+
+msgid "Password for alpha versions"
+msgstr "Passwort für Alpha-Versionen"

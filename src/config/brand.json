@@ -3,6 +3,7 @@
   "$comment": "Single source of truth for brand identity (everything a rebrand edits, except the logo SVGs in assets/brand/ and the OAuth signing keypair in oauth.public-jwks.json). Consumed by the app via the typed adapters src/config/brand.ts (identity/links/services), brand-theme.ts (colors) and oauth.ts (oauth), and directly by the Node build scripts, app.config.js and the Cloudflare Workers. Field docs live in brand.schema.json.",
   "name": "Waldmeister",
   "androidPackage": "eu.waldmeister.app",
+  "appUpdates": "https://updates.waldmeister.eu",
   "hosts": ["waldmeister.eu"],
   "socialHandle": "",
   "colors": {

@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Who may get alpha versions of the app:
+#   sudo waldmeister-alpha-user add <name>      asks for a password, or changes it
+#   sudo waldmeister-alpha-user remove <name>
+#   sudo waldmeister-alpha-user list
+set -euo pipefail
+
+FILE=${ALPHA_PASSWORDS:-/etc/nginx/waldmeister-alpha.htpasswd}
+action=${1:-}
+name=${2:-}
+
+[[ -w "$FILE" ]] || { echo "run with sudo, after setup-updates.sh" >&2; exit 1; }
+case "$action" in
+  list) cut -d: -f1 "$FILE"; exit ;;
+  add | remove) ;;
+  *) echo "usage: waldmeister-alpha-user add|remove <name> | list" >&2; exit 1 ;;
+esac
+[[ "$name" =~ ^[A-Za-z0-9._-]+$ ]] || { echo "a name has only letters, digits and . _ -" >&2; exit 1; }
+
+others=$(awk -F: -v name="$name" '$1 != name' "$FILE")
+entry=
+if [[ "$action" == add ]]; then
+  # openssl asks twice, and never shows or logs the password
+  entry="$name:$(openssl passwd -6)"
+fi
+# Written in place, as nginx reads the file through its group
+printf '%s\n' "$others" "$entry" | sed '/^$/d' >"$FILE"
+echo "ok: $action $name"

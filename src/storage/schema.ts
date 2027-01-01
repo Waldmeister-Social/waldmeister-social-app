@@ -2,6 +2,10 @@ import {type ListVerification} from '#/lib/verification/sources'
 import {type PolicyAgreement} from '#/components/PolicyUpdateBanner/config'
 import {type ID as PolicyUpdate202508} from '#/components/PolicyUpdateOverlay/updates/202508/config'
 import {type SessionRecord} from '#/analytics/identifiers/session'
+import {
+  type AppUpdateChannel,
+  type AppUpdateLogin,
+} from '#/features/appUpdate/info'
 import {type AppViewPreference} from '#/features/appView/types'
 import {type AppViewTransferCheckpoint} from '#/features/appViewTransfer/types'
 import {type Gif} from '#/features/gifPicker/types'
@@ -156,6 +160,14 @@ export type Device = {
    * logged when that changes.
    */
   trendingWidgetInstalled?: boolean
+  /** Which versions of the Android app to offer - see `#/features/appUpdate`. */
+  appUpdateChannel?: AppUpdateChannel
+  /** For the alpha channel only. */
+  appUpdateLogin?: AppUpdateLogin
+  /** When the app last looked for a new version, in milliseconds. */
+  appUpdateCheckedAt?: number
+  /** The version code that was put off. */
+  appUpdateDismissed?: number
   pendingOTAUpdate?: {
     attemptedAt: number
     channel: string

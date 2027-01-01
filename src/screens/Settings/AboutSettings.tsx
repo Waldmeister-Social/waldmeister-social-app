@@ -29,6 +29,7 @@ import {getDeviceId} from '#/analytics/identifiers'
 import {BRAND} from '#/config/brand'
 import * as env from '#/env'
 import {IS_ANDROID, IS_IOS, IS_NATIVE} from '#/env'
+import {AppUpdateSettings} from '#/features/appUpdate'
 import {useDemoMode} from '#/storage/hooks/demo-mode'
 import {useDevMode} from '#/storage/hooks/dev-mode'
 import {OTAInfo} from './components/OTAInfo'
@@ -142,6 +143,7 @@ export function AboutSettingsScreen({}: Props) {
               {isClearingImageCache && <SettingsList.ItemIcon icon={Loader} />}
             </SettingsList.PressableItem>
           )}
+          <AppUpdateSettings />
           <SettingsList.PressableItem
             label={_(msg`Version ${env.APP_VERSION}`)}
             accessibilityHint={_(msg`Copies build version to clipboard`)}

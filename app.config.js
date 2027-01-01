@@ -280,6 +280,12 @@ module.exports = function (_config) {
          */
         versionCode: Number(process.env.ANDROID_VERSION_CODE ?? 1),
         /*
+         * For src/features/appUpdate, which builds of pull requests do not have
+         */
+        permissions: PR_NUMBER
+          ? []
+          : ['android.permission.REQUEST_INSTALL_PACKAGES'],
+        /*
          * Uploads use the system picker; saves only write app-created media.
          * Block permissions also contributed by native libraries/config plugins.
          * Keep WRITE_EXTERNAL_STORAGE for saving on Android 10 and older.

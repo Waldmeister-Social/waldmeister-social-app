@@ -16,6 +16,11 @@
       "type": "string",
       "description": "Application ID of the Android app. Never change it once people have installed the app: Android would treat it as another one. Builds of pull requests add `.pr`."
     },
+    "appUpdates": {
+      "type": "string",
+      "format": "uri",
+      "description": "Server with the versions of the Android app, without a slash at the end. See docs/android.md."
+    },
     "hosts": {
       "type": "array",
       "items": {"type": "string"},

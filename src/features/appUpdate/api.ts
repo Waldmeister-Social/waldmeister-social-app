@@ -70,6 +70,14 @@ async function fetchOffer(
   }
 }
 
+/** Whether the server lets someone into the alpha channel at the moment. */
+export async function checkAlphaAccess(
+  login: AppUpdateLogin | undefined,
+): Promise<'active' | AppUpdateProblem> {
+  const result = await fetchOffer('alpha', login)
+  return typeof result === 'string' ? result : 'active'
+}
+
 /**
  * Looks for a newer version. A channel that does not answer does not hide what
  * the others have.

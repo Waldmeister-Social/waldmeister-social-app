@@ -2,6 +2,7 @@ import {createContext, useContext, useMemo} from 'react'
 import {
   type GestureResponderEvent,
   type StyleProp,
+  type TextStyle,
   View,
   type ViewStyle,
 } from 'react-native'
@@ -278,7 +279,7 @@ export function BadgeText({
   style,
 }: {
   children: React.ReactNode
-  style?: StyleProp<ViewStyle>
+  style?: StyleProp<TextStyle>
 }) {
   const t = useTheme()
   return (

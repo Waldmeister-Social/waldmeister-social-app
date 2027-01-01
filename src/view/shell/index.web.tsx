@@ -38,6 +38,7 @@ import {PassiveAnalytics} from '#/analytics/PassiveAnalytics'
 import {AppViewFailoverPrompt} from '#/features/appView/FailoverPrompt'
 import {EXPERIMENTAL_WEB_ENABLED} from '#/features/experimentalWeb/config'
 import {PetCompanion} from '#/features/petCompanion'
+import {RefusedPreferencesPrompt} from '#/features/refusedPreferences'
 import {MiniPlayer} from '#/features/tiles/components/MiniPlayer'
 import {FlatNavigator, RoutesContainer} from '#/Navigation'
 import {Composer} from './Composer'
@@ -81,6 +82,7 @@ function ShellInner() {
       <NuxDialogs />
       <GlobalReportDialog />
       <AppViewFailoverPrompt />
+      <RefusedPreferencesPrompt />
       <GlobalAtmosphereFirstActionWelcomeDialog />
 
       {welcomeModalControl.isOpen && (

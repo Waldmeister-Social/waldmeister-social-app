@@ -6,6 +6,7 @@ import {Trans} from '@lingui/react/macro'
 
 import {cleanError} from '#/lib/strings/errors'
 import {logger} from '#/logger'
+import {useSession} from '#/state/session'
 import {oauthCreateAccount, oauthSignIn} from '#/state/session/oauth-web-client'
 import {atoms as a} from '#/alf'
 import {Button, ButtonIcon, ButtonText} from '#/components/Button'
@@ -16,6 +17,7 @@ import {Loader} from '#/components/Loader'
 import {Text} from '#/components/Typography'
 import {BRAND} from '#/config/brand'
 import {type com} from '#/lexicons'
+import {account} from '#/storage'
 import {FormContainer} from './FormContainer'
 import {PasswordSignin} from './PasswordSignin'
 
@@ -45,7 +47,13 @@ type Props = {
 export function OAuthSignin(props: Props) {
   const {_} = useLingui()
   const {error, initialHandle, setError, onPressBack} = props
-  const [mode, setMode] = useState<'oauth' | 'password'>('oauth')
+  const {accounts} = useSession()
+  const [mode, setMode] = useState<'oauth' | 'password'>(() => {
+    const did = accounts.find(acc => acc.handle === initialHandle)?.did
+    return did && account.get([did, 'preferencesRefused'])
+      ? 'password'
+      : 'oauth'
+  })
   const [isProcessing, setIsProcessing] = useState(false)
   const [handle, setHandle] = useState(initialHandle)
 

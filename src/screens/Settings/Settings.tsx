@@ -79,6 +79,7 @@ import {useAnalytics} from '#/analytics'
 import {BRAND} from '#/config/brand'
 import {IS_INTERNAL, IS_IOS, IS_NATIVE, IS_WEB} from '#/env'
 import {useActorStatus} from '#/features/liveNow'
+import {RefusedPreferencesNotice} from '#/features/refusedPreferences'
 import {type app} from '#/lexicons'
 import {device, useStorage} from '#/storage'
 import {useActivitySubscriptionsNudged} from '#/storage/hooks/activity-subscriptions-nudged'
@@ -122,6 +123,7 @@ export function SettingsScreen({}: Props) {
       <Layout.Content>
         <SettingsList.Container>
           <AgeAssuranceDismissibleNotice style={[a.px_lg, a.pt_xs, a.pb_xl]} />
+          <RefusedPreferencesNotice style={[a.mx_lg, a.mb_md]} />
 
           <View
             style={[

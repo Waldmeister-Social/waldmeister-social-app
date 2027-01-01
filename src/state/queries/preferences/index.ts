@@ -38,11 +38,20 @@ import {
   type UsePreferencesQueryResponse,
 } from '#/state/queries/preferences/types'
 import {createQueryKey} from '#/state/queries/util'
-import {useAppviewClient, useChatClient, usePdsClient} from '#/state/session'
+import {
+  useAppviewClient,
+  useChatClient,
+  usePdsClient,
+  useSession,
+} from '#/state/session'
 import {applyLabelersToClient, saveLabelers} from '#/state/session/moderation'
 import {useAgeAssurance} from '#/ageAssurance'
 import {makeAgeRestrictedModerationPrefs} from '#/ageAssurance/util'
 import {useAnalytics} from '#/analytics'
+import {
+  getDefaultPreferences,
+  isPreferencesRefusal,
+} from '#/features/refusedPreferences/defaults'
 import {app} from '#/lexicons'
 
 export * from '#/state/queries/preferences/const'
@@ -59,6 +68,8 @@ export function usePreferencesQuery() {
   const client = usePdsClient()
   const appviewClient = useAppviewClient()
   const chatClient = useChatClient()
+  const queryClient = useQueryClient()
+  const {currentAccount} = useSession()
   const aa = useAgeAssurance()
 
   const query = useQuery({
@@ -71,7 +82,21 @@ export function usePreferencesQuery() {
       if (!client.did) {
         return DEFAULT_LOGGED_OUT_PREFERENCES
       } else {
-        const res = await client.call(getPreferences)
+        const received = await client.call(getPreferences).catch(e => {
+          if (currentAccount?.isOauthSession && isPreferencesRefusal(e)) {
+            return undefined
+          }
+          throw e
+        })
+        const isRefused = !received
+        if (isRefused) {
+          const known =
+            queryClient.getQueryData<UsePreferencesQueryResponse>(
+              preferencesQueryKey,
+            )
+          if (known) return {...known, isRefused}
+        }
+        const res = received ?? (await getDefaultPreferences())
 
         const labelerDids = res.moderationPrefs.labelers.map(l => l.did)
 
@@ -113,6 +138,7 @@ export function usePreferencesQuery() {
             ...(res.threadViewPrefs ?? {}),
           },
           userAge: res.birthDate ? getAge(res.birthDate) : undefined,
+          ...(isRefused && {isRefused}),
         }
         return preferences
       }

@@ -17,8 +17,10 @@ msgstr ""
 msgid "Your account may already be suspended or at risk of suspension. See your notices for details."
 msgstr "Your account may already be suspended or at risk of suspension. See your notices for details."
 
+#. placeholder {0}: describe(opinion)
 #. placeholder {0}: record.text
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/PostSubjectPreview.tsx:127
+#: src/screens/VerificationQueue/QueueCard.tsx:61
 msgid "“{0}”"
 msgstr "“{0}”"
 
@@ -197,6 +199,11 @@ msgstr ""
 msgid "{0, plural, one {# month} other {# months}}"
 msgstr ""
 
+#. placeholder {0}: data.length - shown.length
+#: src/screens/VerificationQueue/index.tsx:322
+msgid "{0, plural, one {# more account appears once you have confirmed some of these.} other {# more accounts appear once you have confirmed some of these.}}"
+msgstr "{0, plural, one {# more account appears once you have confirmed some of these.} other {# more accounts appear once you have confirmed some of these.}}"
+
 #. placeholder {0}: articles.length
 #: src/features/news/explore/components/StoryByline.tsx:181
 msgid "{0, plural, one {# more article on this} other {# more articles on this}}"
@@ -295,14 +302,19 @@ msgstr ""
 msgid "{0, plural, one {Add # more to continue} other {Add # more to continue}}"
 msgstr "{0, plural, one {Add # more to continue} other {Add # more to continue}}"
 
+#. placeholder {0}: confirmable.length
+#: src/screens/VerificationQueue/index.tsx:295
+msgid "{0, plural, one {Confirm # unchanged account} other {Confirm # unchanged accounts}}"
+msgstr "{0, plural, one {Confirm # unchanged account} other {Confirm # unchanged accounts}}"
+
 #. placeholder {0}: profile.followersCount || 0
-#: src/components/ProfileHoverCard/index.web.tsx:478
+#: src/components/ProfileHoverCard/index.web.tsx:481
 #: src/screens/Profile/Header/Metrics.tsx:22
 msgid "{0, plural, one {follower} other {followers}}"
 msgstr ""
 
 #. placeholder {0}: profile.followsCount || 0
-#: src/components/ProfileHoverCard/index.web.tsx:482
+#: src/components/ProfileHoverCard/index.web.tsx:485
 #: src/screens/Profile/Header/Metrics.tsx:26
 msgid "{0, plural, one {following} other {following}}"
 msgstr ""
@@ -338,6 +350,11 @@ msgstr "{0, plural, one {Shared by # person} other {Shared by # people}}"
 #: src/features/news/explore/components/StoryByline.tsx:249
 msgid "{0, plural, one {Shared by #+ people} other {Shared by #+ people}}"
 msgstr "{0, plural, one {Shared by #+ people} other {Shared by #+ people}}"
+
+#. placeholder {0}: data.failed.length
+#: src/screens/VerificationQueue/index.tsx:147
+msgid "{0, plural, one {The verifications of # verifier could not be loaded, so this list may be incomplete.} other {The verifications of # verifiers could not be loaded, so this list may be incomplete.}}"
+msgstr "{0, plural, one {The verifications of # verifier could not be loaded, so this list may be incomplete.} other {The verifications of # verifiers could not be loaded, so this list may be incomplete.}}"
 
 #. Number of users (always at least 25) who have joined Bluesky using a specific Starter Pack
 #. placeholder {0}: starterPack.joinedAllTimeCount || 0
@@ -491,15 +508,15 @@ msgstr "{0} more"
 #. placeholder {0}: BRAND.name
 #: src/features/frontpages/directory/index.tsx:125
 #: src/features/news/hub/NewsHubHeader.tsx:42
-#: src/Navigation.tsx:293
-#: src/Navigation.tsx:304
+#: src/Navigation.tsx:294
+#: src/Navigation.tsx:305
 msgid "{0} News"
 msgstr "{0} News"
 
 #. placeholder {0}: BRAND.name
 #: src/features/frontpages/legacy/NewsroomScreen.tsx:114
 #: src/features/newsFeed/legacy/NewsFeedRightRail.tsx:73
-#: src/Navigation.tsx:294
+#: src/Navigation.tsx:295
 msgid "{0} Newsrooms"
 msgstr "{0} Newsrooms"
 
@@ -551,6 +568,11 @@ msgstr "{0} unread items"
 #: src/features/liveSports/components/MatchCard.tsx:220
 msgid "{0} versus {1}, {kickoff}"
 msgstr "{0} versus {1}, {kickoff}"
+
+#. placeholder {0}: sentences[state.statement?.kind ?? 'person']
+#: src/components/verification/VerificationCheckButton.tsx:123
+msgid "{0} View details"
+msgstr "{0} View details"
 
 #. placeholder {0}: action.displayName
 #: src/components/dms/getSystemMessageInfo.ts:58
@@ -604,8 +626,8 @@ msgstr "{0}: add one to spot {spot}"
 
 #. placeholder {0}: sanitizeDisplayName( profile.displayName || sanitizeHandle(profile.handle), )
 #. placeholder {0}: sanitizeDisplayName( profile.displayName || sanitizeHandle(profile.handle), )
-#: src/view/com/util/UserAvatar.tsx:601
-#: src/view/com/util/UserAvatar.tsx:621
+#: src/view/com/util/UserAvatar.tsx:609
+#: src/view/com/util/UserAvatar.tsx:629
 msgid "{0}'s avatar"
 msgstr ""
 
@@ -783,6 +805,34 @@ msgstr "{appName} supporter"
 #: src/screens/Moderation/index.tsx:179
 msgid "{badge, plural, one {# update} other {# updates}}"
 msgstr "{badge, plural, one {# update} other {# updates}}"
+
+#: src/components/verification/VerifierDialog.tsx:111
+msgid "{brandName} has chosen this account to verify others. Its check mark has a scalloped edge."
+msgstr "{brandName} has chosen this account to verify others. Its check mark has a scalloped edge."
+
+#: src/components/verification/kinds.ts:35
+msgid "{brandName} has verified this account as a person in public office."
+msgstr "{brandName} has verified this account as a person in public office."
+
+#: src/components/verification/kinds.ts:34
+msgid "{brandName} has verified this account as a public body."
+msgstr "{brandName} has verified this account as a public body."
+
+#: src/components/verification/kinds.ts:33
+msgid "{brandName} has verified this account as an organization."
+msgstr "{brandName} has verified this account as an organization."
+
+#: src/components/verification/kinds.ts:32
+msgid "{brandName} has verified this account."
+msgstr "{brandName} has verified this account."
+
+#: src/components/verification/VerificationCreatePrompt.tsx:348
+msgid "{brandName} has withdrawn verification from this account. Only its official account can allow it again."
+msgstr "{brandName} has withdrawn verification from this account. Only its official account can allow it again."
+
+#: src/components/verification/VerifierDialog.tsx:105
+msgid "{brandName} itself runs this account and chooses who verifies others here. Only this account has a green check mark, and nobody else can verify it."
+msgstr "{brandName} itself runs this account and chooses who verifies others here. Only this account has a green check mark, and nobody else can verify it."
 
 #: src/features/frontpages/editorial/Article.tsx:74
 msgid "{commentCount, plural, one {Open conversation (# comment)} other {Open conversation (# comments)}}"
@@ -968,7 +1018,7 @@ msgstr "{foldedComments, plural, one {# earlier comment} other {# earlier commen
 msgid "{foldedMoments, plural, one {# earlier moment} other {# earlier moments}}"
 msgstr "{foldedMoments, plural, one {# earlier moment} other {# earlier moments}}"
 
-#: src/components/ProfileHoverCard/index.web.tsx:601
+#: src/components/ProfileHoverCard/index.web.tsx:606
 msgid "{following} following"
 msgstr ""
 
@@ -1117,11 +1167,11 @@ msgstr "{linked, plural, one {# comment along the video} other {# comments along
 msgid "{MAX_ALT_TEXT, plural, other {Alt text must be less than # characters.}}"
 msgstr ""
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:500
+#: src/screens/Profile/Header/EditProfileDialog.tsx:497
 msgid "{MAX_DESCRIPTION, plural, other {Bio is too long. The maximum number of characters is #.}}"
 msgstr "{MAX_DESCRIPTION, plural, other {Bio is too long. The maximum number of characters is #.}}"
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:449
+#: src/screens/Profile/Header/EditProfileDialog.tsx:446
 msgid "{MAX_DISPLAY_NAME, plural, other {Name is too long. The maximum number of characters is #.}}"
 msgstr "{MAX_DISPLAY_NAME, plural, other {Name is too long. The maximum number of characters is #.}}"
 
@@ -1450,6 +1500,10 @@ msgstr "{stories, plural, one {# current story} other {# current stories}}"
 msgid "{subscriberCount, plural, one {{0} subscriber} other {{1} subscribers}}"
 msgstr "{subscriberCount, plural, one {{0} subscriber} other {{1} subscribers}}"
 
+#: src/components/ProfileNote.tsx:105
+msgid "{team} · {title}"
+msgstr "{team} · {title}"
+
 #. A moment in a video: its time and how many comments it has, e.g. 0:41 · 3
 #: src/features/mediaTime/components/MomentChips.tsx:89
 msgid "{time} · {count}"
@@ -1460,6 +1514,10 @@ msgstr "{time} · {count}"
 msgid "{timeElapsed} on <0>{appName}</0>"
 msgstr "{timeElapsed} on <0>{appName}</0>"
 
+#: src/components/ProfileNote.tsx:115
+msgid "{title} · confirmed by {brandName}"
+msgstr "{title} · confirmed by {brandName}"
+
 #: src/features/newsFeed/components/interests/NewsInterestsSetup.tsx:299
 msgid "{title} is your default interest"
 msgstr "{title} is your default interest"
@@ -1467,6 +1525,10 @@ msgstr "{title} is your default interest"
 #: src/features/frontpages/editorial/SlotPicker.tsx:1087
 msgid "{title}, already pinned on the front page"
 msgstr "{title}, already pinned on the front page"
+
+#: src/components/ProfileNote.tsx:114
+msgid "{title}, confirmed by {brandName}"
+msgstr "{title}, confirmed by {brandName}"
 
 #: src/screens/SavedFeeds.tsx:759
 msgid "{title}. {description}"
@@ -1503,21 +1565,25 @@ msgstr "{unnamed, plural, one {{first} and # more covered this} other {{first} a
 msgid "{unnamed, plural, one {{first}, {second} and # more covered this} other {{first}, {second} and # more covered this}}"
 msgstr "{unnamed, plural, one {{first}, {second} and # more covered this} other {{first}, {second} and # more covered this}}"
 
-#: src/screens/Settings/Settings.tsx:206
+#: src/screens/Settings/Settings.tsx:211
 #: src/view/shell/Drawer.tsx:828
 msgid "{unreadCount, plural, one {# unread update} other {# unread updates}}"
 msgstr "{unreadCount, plural, one {# unread update} other {# unread updates}}"
 
-#: src/components/verification/VerifierDialog.tsx:58
+#: src/components/verification/VerifierDialog.tsx:72
 msgid "{userName} is a trusted verifier"
 msgstr ""
 
-#: src/components/verification/VerificationsDialog.tsx:70
+#: src/components/verification/VerifierDialog.tsx:75
+msgid "{userName} is a verifier elsewhere"
+msgstr "{userName} is a verifier elsewhere"
+
+#: src/components/verification/VerificationsDialog.tsx:69
 msgid "{userName} is verified"
 msgstr ""
 
 #. Possessive, meaning "the verifications of {userName}"
-#: src/components/verification/VerificationsDialog.tsx:72
+#: src/components/verification/VerificationsDialog.tsx:71
 msgid "{userName}'s verifications"
 msgstr ""
 
@@ -1531,7 +1597,7 @@ msgstr "{whenText} · your time"
 
 #. Prefilled subject line when sharing a profile to email or Reddit
 #. placeholder {0}: profile.handle
-#: src/view/com/profile/ProfileMenu.tsx:629
+#: src/view/com/profile/ProfileMenu.tsx:673
 msgid "@{0} on Bluesky"
 msgstr "@{0} on Bluesky"
 
@@ -1950,17 +2016,21 @@ msgstr "A starter pack's people, or its latest posts"
 msgid "A supplement gathers coverage of a temporary theme, such as an election. Once published, add it to your front page from the + between stories."
 msgstr "A supplement gathers coverage of a temporary theme, such as an election. Once published, add it to your front page from the + between stories."
 
-#: src/Navigation.tsx:777
+#: src/screens/VerificationQueue/index.tsx:139
+msgid "A verifier wanted to check these accounts again by now. They keep their check mark in the meantime."
+msgstr "A verifier wanted to check these accounts again by now. They keep their check mark in the meantime."
+
+#: src/Navigation.tsx:786
 #: src/screens/Settings/AboutSettings.tsx:87
-#: src/screens/Settings/Settings.tsx:305
-#: src/screens/Settings/Settings.tsx:308
+#: src/screens/Settings/Settings.tsx:323
+#: src/screens/Settings/Settings.tsx:326
 msgid "About"
 msgstr ""
 
 #: src/features/tiles/components/OfficialMinis.tsx:188
 #: src/features/tiles/components/OfficialMinis.tsx:297
-#: src/features/tiles/components/TileCatalogue.tsx:211
-#: src/features/tiles/components/TileCatalogue.tsx:397
+#: src/features/tiles/components/TileCatalogue.tsx:205
+#: src/features/tiles/components/TileCatalogue.tsx:391
 #: src/features/tiles/components/TileInfoDialog.tsx:112
 #: src/features/tiles/screens/AppsScreen.tsx:591
 msgid "About {name}"
@@ -2015,23 +2085,23 @@ msgid "Access requested! The group owner will review your request."
 msgstr "Access requested! The group owner will review your request."
 
 #: src/screens/Settings/AccessibilitySettings.tsx:46
-#: src/screens/Settings/Settings.tsx:283
-#: src/screens/Settings/Settings.tsx:286
+#: src/screens/Settings/Settings.tsx:301
+#: src/screens/Settings/Settings.tsx:304
 msgid "Accessibility"
 msgstr ""
 
-#: src/Navigation.tsx:639
+#: src/Navigation.tsx:640
 msgid "Accessibility Settings"
 msgstr ""
 
-#: src/Navigation.tsx:708
+#: src/Navigation.tsx:717
 #: src/screens/Login/PasswordSignin.tsx:186
 #: src/screens/ModerationInbox/components/hooks/useSubjectPreviewProfile.ts:22
 #: src/screens/ModerationInbox/components/hooks/useSubjectPreviewProfile.ts:23
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/AccountSubjectPreview.tsx:74
 #: src/screens/Settings/AccountSettings.tsx:71
-#: src/screens/Settings/Settings.tsx:187
-#: src/screens/Settings/Settings.tsx:190
+#: src/screens/Settings/Settings.tsx:192
+#: src/screens/Settings/Settings.tsx:195
 msgid "Account"
 msgstr ""
 
@@ -2042,10 +2112,14 @@ msgstr "Account {authorName}"
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:432
 #: src/screens/Messages/components/RequestButtons.tsx:104
 #: src/screens/Messages/ConversationSettings/MemberMenu.tsx:122
-#: src/view/com/profile/ProfileMenu.tsx:226
+#: src/view/com/profile/ProfileMenu.tsx:228
 msgctxt "toast"
 msgid "Account blocked"
 msgstr ""
+
+#: src/screens/VerificationQueue/QueueCard.tsx:71
+msgid "Account confirmed"
+msgstr "Account confirmed"
 
 #: src/screens/ModerationInbox/components/util/reportedSubjectStatus.ts:23
 msgid "Account deactivated"
@@ -2055,7 +2129,7 @@ msgstr "Account deactivated"
 msgid "Account deleted"
 msgstr "Account deleted"
 
-#: src/view/com/profile/ProfileMenu.tsx:242
+#: src/view/com/profile/ProfileMenu.tsx:244
 msgctxt "toast"
 msgid "Account followed"
 msgstr ""
@@ -2079,7 +2153,7 @@ msgid "Account labeling notifications"
 msgstr "Account labeling notifications"
 
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:475
-#: src/view/com/profile/ProfileMenu.tsx:162
+#: src/view/com/profile/ProfileMenu.tsx:164
 msgctxt "toast"
 msgid "Account muted"
 msgstr ""
@@ -2093,11 +2167,11 @@ msgstr ""
 msgid "Account Muted by List"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:680
+#: src/screens/Settings/Settings.tsx:698
 msgid "Account options"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:715
+#: src/screens/Settings/Settings.tsx:733
 msgid "Account removed from quick access"
 msgstr ""
 
@@ -2134,14 +2208,14 @@ msgid "Account unavailable"
 msgstr "Account unavailable"
 
 #: src/screens/Messages/ConversationSettings/MemberMenu.tsx:109
-#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:91
-#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:321
-#: src/view/com/profile/ProfileMenu.tsx:213
+#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:92
+#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:323
+#: src/view/com/profile/ProfileMenu.tsx:215
 msgctxt "toast"
 msgid "Account unblocked"
 msgstr ""
 
-#: src/view/com/profile/ProfileMenu.tsx:257
+#: src/view/com/profile/ProfileMenu.tsx:259
 msgctxt "toast"
 msgid "Account unfollowed"
 msgstr ""
@@ -2151,14 +2225,14 @@ msgid "Account unknown"
 msgstr "Account unknown"
 
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:455
-#: src/view/com/profile/ProfileMenu.tsx:149
+#: src/view/com/profile/ProfileMenu.tsx:151
 msgctxt "toast"
 msgid "Account unmuted"
 msgstr ""
 
-#: src/components/verification/VerifierDialog.tsx:85
-msgid "Accounts with a scalloped check mark <0><1/></0> are trusted verifiers. They can verify individual accounts."
-msgstr "Accounts with a scalloped check mark <0><1/></0> are trusted verifiers. They can verify individual accounts."
+#: src/screens/VerificationQueue/index.tsx:227
+msgid "Accounts confirmed"
+msgstr "Accounts confirmed"
 
 #: src/screens/ModerationInbox/components/AccountActionTimeline.tsx:107
 msgid "Action reversed"
@@ -2176,7 +2250,7 @@ msgstr "Action taken"
 msgid "Active index {0} (from {1}), {2} user navigation events"
 msgstr "Active index {0} (from {1}), {2} user navigation events"
 
-#: src/Navigation.tsx:249
+#: src/Navigation.tsx:250
 #: src/screens/Atmosphere/ActivityList/index.tsx:55
 #: src/screens/Atmosphere/index.tsx:57
 msgid "Activity"
@@ -2184,11 +2258,11 @@ msgstr "Activity"
 
 #: src/lib/hooks/useNotificationHandler.ts:292
 #: src/screens/Settings/NotificationSettings/ActivityNotificationSettings.tsx:105
-#: src/screens/Settings/NotificationSettings/index.tsx:228
+#: src/screens/Settings/NotificationSettings/index.tsx:229
 msgid "Activity from others"
 msgstr ""
 
-#: src/Navigation.tsx:753
+#: src/Navigation.tsx:762
 #: src/screens/Settings/NetworkServicesSettings/AppViewTransfer/index.tsx:744
 msgid "Activity notifications"
 msgstr "Activity notifications"
@@ -2330,8 +2404,8 @@ msgstr "Add an interest"
 msgid "Add an interest for each slice of the news you follow, like tech from anywhere, or everything from Belgian outlets."
 msgstr "Add an interest for each slice of the news you follow, like tech from anywhere, or everything from Belgian outlets."
 
-#: src/screens/Settings/Settings.tsx:618
-#: src/screens/Settings/Settings.tsx:621
+#: src/screens/Settings/Settings.tsx:636
+#: src/screens/Settings/Settings.tsx:639
 #: src/view/shell/desktop/LeftNav.tsx:402
 #: src/view/shell/desktop/LeftNav.tsx:405
 msgid "Add another account"
@@ -2373,7 +2447,7 @@ msgstr "Add articles"
 msgid "Add as first feed"
 msgstr "Add as first feed"
 
-#: src/screens/Settings/AutomationLabelSettings.tsx:175
+#: src/screens/Settings/AutomationLabelSettings.tsx:172
 msgid "Add automation label to account"
 msgstr "Add automation label to account"
 
@@ -2473,8 +2547,8 @@ msgstr "Add poll"
 msgid "Add poll option"
 msgstr "Add poll option"
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:522
-#: src/screens/Profile/Header/EditProfileDialog.tsx:563
+#: src/screens/Profile/Header/EditProfileDialog.tsx:519
+#: src/screens/Profile/Header/EditProfileDialog.tsx:560
 #: src/screens/Profile/Header/PronounsDialog.tsx:102
 #: src/screens/Profile/Header/PronounsDialog.tsx:125
 msgid "Add pronouns"
@@ -2502,7 +2576,7 @@ msgstr "Add some feeds to your Starter Pack!"
 msgid "Add the default feed of only people you follow"
 msgstr ""
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:536
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:537
 msgid "Add the following DNS record to your domain:"
 msgstr ""
 
@@ -2515,8 +2589,8 @@ msgstr ""
 msgid "Add to front page"
 msgstr "Add to front page"
 
-#: src/view/com/profile/ProfileMenu.tsx:403
-#: src/view/com/profile/ProfileMenu.tsx:406
+#: src/view/com/profile/ProfileMenu.tsx:413
+#: src/view/com/profile/ProfileMenu.tsx:416
 msgid "Add to lists"
 msgstr ""
 
@@ -2527,8 +2601,8 @@ msgid "Add to saved posts"
 msgstr ""
 
 #: src/components/dialogs/StarterPackDialog.tsx:178
-#: src/view/com/profile/ProfileMenu.tsx:394
-#: src/view/com/profile/ProfileMenu.tsx:397
+#: src/view/com/profile/ProfileMenu.tsx:404
+#: src/view/com/profile/ProfileMenu.tsx:407
 msgid "Add to Starter Packs"
 msgstr "Add to Starter Packs"
 
@@ -2774,6 +2848,10 @@ msgstr ""
 msgid "Allow access to your photos to save the image"
 msgstr "Allow access to your photos to save the image"
 
+#: src/components/verification/VerificationRevokePrompt.tsx:55
+msgid "Allow again"
+msgstr "Allow again"
+
 #: src/components/dialogs/PostInteractionSettingsDialog.tsx:464
 msgid "Allow anyone to reply"
 msgstr ""
@@ -2814,6 +2892,15 @@ msgstr ""
 #: src/components/dialogs/PostInteractionSettingsDialog.tsx:611
 msgid "Allow users in {0} to reply"
 msgstr ""
+
+#: src/view/com/profile/ProfileMenu.tsx:492
+#: src/view/com/profile/ProfileMenu.tsx:498
+msgid "Allow verification again"
+msgstr "Allow verification again"
+
+#: src/components/verification/VerificationRevokePrompt.tsx:46
+msgid "Allow verification again?"
+msgstr "Allow verification again?"
 
 #: src/components/dialogs/PostInteractionSettingsDialog.tsx:503
 msgid "Allow your followers to reply"
@@ -3003,8 +3090,8 @@ msgstr "An issue occurred starting the group chat, please try again."
 
 #: src/components/hooks/useFollowMethods.ts:39
 #: src/components/hooks/useFollowMethods.ts:56
-#: src/components/ProfileCard.tsx:510
-#: src/components/ProfileCard.tsx:535
+#: src/components/ProfileCard.tsx:513
+#: src/components/ProfileCard.tsx:538
 #: src/screens/Notifications/components/NotificationItem/Item/profile.tsx:218
 msgid "An issue occurred, please try again."
 msgstr ""
@@ -3108,7 +3195,7 @@ msgstr "Anyone who has it will no longer be able to join or request to join. You
 msgid "app data"
 msgstr "app data"
 
-#: src/Navigation.tsx:785
+#: src/Navigation.tsx:794
 #: src/screens/Settings/AppIconSettings/index.tsx:62
 #: src/screens/Settings/AppIconSettings/SettingsListItem.tsx:19
 #: src/screens/Settings/AppIconSettings/SettingsListItem.tsx:24
@@ -3146,7 +3233,7 @@ msgstr ""
 msgid "App passwords"
 msgstr ""
 
-#: src/Navigation.tsx:607
+#: src/Navigation.tsx:608
 #: src/screens/Settings/AppPasswords.tsx:52
 msgid "App Passwords"
 msgstr ""
@@ -3232,10 +3319,10 @@ msgstr "Appeal this label"
 msgid "Appeal under review"
 msgstr "Appeal under review"
 
-#: src/Navigation.tsx:647
+#: src/Navigation.tsx:648
 #: src/screens/Settings/AppearanceSettings.tsx:77
-#: src/screens/Settings/Settings.tsx:256
-#: src/screens/Settings/Settings.tsx:259
+#: src/screens/Settings/Settings.tsx:274
+#: src/screens/Settings/Settings.tsx:277
 msgid "Appearance"
 msgstr ""
 
@@ -3260,8 +3347,8 @@ msgstr "Apply"
 msgid "Apply default recommended feeds"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:549
-#: src/screens/Settings/Settings.tsx:551
+#: src/screens/Settings/Settings.tsx:567
+#: src/screens/Settings/Settings.tsx:569
 msgid "Apply Pull Request"
 msgstr ""
 
@@ -3376,7 +3463,7 @@ msgid "Art"
 msgstr ""
 
 #: src/features/news/article/NewsArticleScreen.tsx:112
-#: src/Navigation.tsx:348
+#: src/Navigation.tsx:349
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:44
 msgid "Article"
 msgstr "Article"
@@ -3442,7 +3529,7 @@ msgstr "AT Protocol FAQ"
 msgid "Atmochi"
 msgstr "Atmochi"
 
-#: src/Navigation.tsx:244
+#: src/Navigation.tsx:245
 #: src/screens/Atmosphere/index.tsx:84
 #: src/view/shell/desktop/LeftNav.tsx:846
 #: src/view/shell/Drawer.tsx:676
@@ -3483,7 +3570,7 @@ msgstr "Automatic on the front page – pick to pin it here"
 msgid "Automation label"
 msgstr "Automation label"
 
-#: src/Navigation.tsx:716
+#: src/Navigation.tsx:725
 #: src/screens/Settings/AutomationLabelSettings.tsx:107
 msgid "Automation Label"
 msgstr "Automation Label"
@@ -3537,7 +3624,7 @@ msgstr "B"
 #: src/screens/Messages/components/InviteLinkDialog.tsx:274
 #: src/screens/Messages/components/InviteLinkDialog.tsx:302
 #: src/screens/Messages/Inbox.tsx:233
-#: src/screens/Profile/Header/Shell.tsx:180
+#: src/screens/Profile/Header/Shell.tsx:182
 #: src/screens/Settings/components/ChangePasswordDialog.tsx:267
 #: src/screens/Settings/components/ChangePasswordDialog.tsx:276
 #: src/screens/Signup/BackNextButtons.tsx:42
@@ -3678,8 +3765,8 @@ msgstr ""
 msgid "Big (full width)"
 msgstr "Big (full width)"
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:480
-#: src/screens/Profile/Header/EditProfileDialog.tsx:487
+#: src/screens/Profile/Header/EditProfileDialog.tsx:477
+#: src/screens/Profile/Header/EditProfileDialog.tsx:484
 msgid "Bio"
 msgstr "Bio"
 
@@ -3706,7 +3793,7 @@ msgstr "Blacksky"
 #: src/components/moderation/BlockDialog.tsx:216
 #: src/components/moderation/BlockDialog.tsx:222
 #: src/screens/Messages/ConversationSettings/MemberMenu.tsx:227
-#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:208
+#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:210
 msgid "Block"
 msgstr ""
 
@@ -3720,8 +3807,8 @@ msgstr "Block {displayName}"
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:802
 #: src/screens/Messages/components/RequestButtons.tsx:154
 #: src/screens/Messages/components/RequestButtons.tsx:156
-#: src/view/com/profile/ProfileMenu.tsx:521
-#: src/view/com/profile/ProfileMenu.tsx:528
+#: src/view/com/profile/ProfileMenu.tsx:565
+#: src/view/com/profile/ProfileMenu.tsx:572
 msgid "Block account"
 msgstr ""
 
@@ -3779,7 +3866,7 @@ msgid "Block user and/or leave this conversation"
 msgstr "Block user and/or leave this conversation"
 
 #: src/components/Post/Embed/index.tsx:343
-#: src/features/postImage/components/StoryImage.tsx:1194
+#: src/features/postImage/components/StoryImage.tsx:1191
 msgid "Blocked"
 msgstr ""
 
@@ -3787,7 +3874,7 @@ msgstr ""
 msgid "Blocked accounts"
 msgstr ""
 
-#: src/Navigation.tsx:402
+#: src/Navigation.tsx:403
 #: src/view/screens/ModerationBlockedAccounts.tsx:94
 msgid "Blocked Accounts"
 msgstr ""
@@ -4192,8 +4279,8 @@ msgstr "Camera access needed"
 #: src/screens/Messages/ConversationSettings/prompts.tsx:148
 #: src/screens/Messages/ConversationSettings/prompts.tsx:172
 #: src/screens/ModerationInbox/Notice.tsx:423
-#: src/screens/Profile/Header/EditProfileDialog.tsx:350
-#: src/screens/Profile/Header/EditProfileDialog.tsx:358
+#: src/screens/Profile/Header/EditProfileDialog.tsx:347
+#: src/screens/Profile/Header/EditProfileDialog.tsx:355
 #: src/screens/Search/components/AdvancedSearchDialog/index.tsx:202
 #: src/screens/Search/components/AdvancedSearchDialog/index.tsx:209
 #: src/screens/Search/components/SearchHistory.tsx:151
@@ -4208,7 +4295,7 @@ msgstr "Camera access needed"
 #: src/screens/Settings/components/ChangePasswordDialog.tsx:242
 #: src/screens/Settings/components/ChangePasswordDialog.tsx:248
 #: src/screens/Settings/NetworkServicesSettings/AppViewTransfer/index.tsx:498
-#: src/screens/Settings/Settings.tsx:350
+#: src/screens/Settings/Settings.tsx:368
 #: src/screens/Takendown.tsx:109
 #: src/screens/Takendown.tsx:112
 #: src/view/com/composer/Composer.tsx:2093
@@ -4356,6 +4443,7 @@ msgstr "cats dogs"
 #: src/components/Post/Translated/index.tsx:436
 #: src/features/frontpages/editorial/SlotPicker.tsx:778
 #: src/screens/Settings/components/Email2FAToggle.tsx:31
+#: src/screens/VerificationQueue/QueueCard.tsx:143
 msgid "Change"
 msgstr ""
 
@@ -4424,6 +4512,17 @@ msgstr "Change the items from outside. Resizing, reordering, and revealing are n
 msgid "Change the source language"
 msgstr "Change the source language"
 
+#: src/components/verification/VerificationCreatePrompt.tsx:188
+#: src/view/com/profile/ProfileMenu.tsx:455
+#: src/view/com/profile/ProfileMenu.tsx:458
+msgid "Change verification"
+msgstr "Change verification"
+
+#. placeholder {0}: profile.handle
+#: src/screens/VerificationQueue/QueueCard.tsx:137
+msgid "Change verification of {0}"
+msgstr "Change verification of {0}"
+
 #. placeholder {0}: article.title
 #: src/features/frontpages/editorial/Editor.tsx:250
 msgid "Change what is in this spot instead of {0}"
@@ -4436,6 +4535,10 @@ msgstr "Change your content languages"
 #: src/screens/Settings/components/ChangePasswordDialog.tsx:68
 msgid "Change your password"
 msgstr ""
+
+#: src/components/verification/VerificationCreatePrompt.tsx:203
+msgid "Change your verification?"
+msgstr "Change your verification?"
 
 #: src/screens/Settings/AppIconSettings/index.tsx:183
 msgid "Changes app icon"
@@ -4469,7 +4572,7 @@ msgstr "Channel"
 
 #: src/features/keyboardShortcuts/KeyboardShortcutsDialog.tsx:73
 #: src/lib/hooks/useNotificationHandler.ts:211
-#: src/Navigation.tsx:808
+#: src/Navigation.tsx:817
 #: src/view/shell/bottom-bar/BottomBar.tsx:245
 #: src/view/shell/desktop/LeftNav.tsx:833
 #: src/view/shell/Drawer.tsx:620
@@ -4529,7 +4632,7 @@ msgstr "Chat owners cannot leave a group chat."
 msgid "Chat recipient is not followed by the sender."
 msgstr "Chat recipient is not followed by the sender."
 
-#: src/Navigation.tsx:828
+#: src/Navigation.tsx:837
 msgid "Chat request inbox"
 msgstr ""
 
@@ -4539,7 +4642,7 @@ msgid "Chat requests"
 msgstr ""
 
 #: src/components/dms/ConvoMenu.tsx:88
-#: src/Navigation.tsx:823
+#: src/Navigation.tsx:832
 #: src/screens/Messages/ChatList.tsx:97
 #: src/screens/Messages/ChatList.tsx:101
 #: src/screens/Messages/ChatList.tsx:671
@@ -4581,6 +4684,10 @@ msgstr ""
 msgid "Check <0>{currentEmail}</0> for an email with the confirmation code to enter below:"
 msgstr ""
 
+#: src/components/verification/VerificationCreatePrompt.tsx:334
+msgid "Check again on"
+msgstr "Check again on"
+
 #: src/components/OTAChannelNotice.tsx:120
 msgid "Check for OTA updates"
 msgstr "Check for OTA updates"
@@ -4593,6 +4700,13 @@ msgstr "Check for updates"
 #: src/screens/SignupQueued.tsx:88
 msgid "Check my status"
 msgstr ""
+
+#: src/Navigation.tsx:698
+#: src/screens/Settings/Settings.tsx:226
+#: src/screens/Settings/Settings.tsx:229
+#: src/screens/VerificationQueue/index.tsx:61
+msgid "Check verifications"
+msgstr "Check verifications"
 
 #: src/screens/Login/PasswordSignin.tsx:300
 msgid "Check your email for a sign in code and enter it here."
@@ -4625,6 +4739,10 @@ msgstr ""
 msgid "Choose {title}"
 msgstr "Choose {title}"
 
+#: src/components/verification/VerificationCreatePrompt.tsx:151
+msgid "Choose a day in the future to check this again."
+msgstr "Choose a day in the future to check this again."
+
 #: src/features/frontpages/editorial/SlotPicker.tsx:796
 msgid "Choose a feed to find posts in."
 msgstr "Choose a feed to find posts in."
@@ -4637,6 +4755,10 @@ msgstr "Choose a location"
 #: src/features/frontpages/editorial/SlotPicker.tsx:798
 msgid "Choose a starter pack to find its people's posts."
 msgstr "Choose a starter pack to find its people's posts."
+
+#: src/components/verification/VerificationCreatePrompt.tsx:147
+msgid "Choose an end date in the future."
+msgstr "Choose an end date in the future."
 
 #: src/features/news/explore/components/ExploreInterestPicker.tsx:65
 msgid "Choose an interest"
@@ -4677,7 +4799,7 @@ msgstr "Choose at least {MIN_ONBOARDING_INTERESTS} interests."
 msgid "Choose at least {MIN_ONBOARDING_INTERESTS} to help personalize your feed. You can change these anytime."
 msgstr "Choose at least {MIN_ONBOARDING_INTERESTS} to help personalize your feed. You can change these anytime."
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:518
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:519
 msgid "Choose domain verification method"
 msgstr ""
 
@@ -4805,11 +4927,11 @@ msgstr "Clear all recent searches"
 msgid "Clear all recent searches?"
 msgstr "Clear all recent searches?"
 
-#: src/screens/Settings/Settings.tsx:541
+#: src/screens/Settings/Settings.tsx:559
 msgid "Clear all storage data"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:543
+#: src/screens/Settings/Settings.tsx:561
 msgid "Clear all storage data (restart after this)"
 msgstr ""
 
@@ -4937,8 +5059,8 @@ msgstr "Climate"
 #: src/components/StarterPack/Wizard/WizardEditListDialog.tsx:119
 #: src/components/StarterPack/Wizard/WizardEditListDialog.tsx:125
 #: src/components/TrendingTopics.tsx:55
-#: src/components/verification/VerificationsDialog.tsx:148
-#: src/components/verification/VerifierDialog.tsx:110
+#: src/components/verification/VerificationsDialog.tsx:145
+#: src/components/verification/VerifierDialog.tsx:155
 #: src/components/WhoCanReply.tsx:258
 #: src/components/WhoCanReply.tsx:265
 #: src/features/gifPicker/components/GifPickerErrorBoundary.tsx:45
@@ -4977,8 +5099,8 @@ msgstr "Close banner"
 #: src/components/dialogs/LanguageSelectDialog.tsx:354
 #: src/components/dialogs/NotificationSettingsDialog.tsx:102
 #: src/components/moderation/BlockDialog.tsx:230
-#: src/components/verification/VerificationsDialog.tsx:140
-#: src/components/verification/VerifierDialog.tsx:103
+#: src/components/verification/VerificationsDialog.tsx:137
+#: src/components/verification/VerifierDialog.tsx:148
 #: src/features/gifPicker/components/GifPickerErrorBoundary.tsx:36
 msgid "Close dialog"
 msgstr ""
@@ -5119,16 +5241,16 @@ msgid "Communication sent"
 msgstr "Communication sent"
 
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:47
-#: src/Navigation.tsx:597
+#: src/Navigation.tsx:598
 #: src/view/screens/CommunityGuidelines.tsx:29
 msgid "Community Guidelines"
 msgstr ""
 
-#: src/Navigation.tsx:689
+#: src/Navigation.tsx:690
 #: src/screens/Settings/PetCompanionSettings.tsx:94
 #: src/screens/Settings/PetCompanionSettings.tsx:104
-#: src/screens/Settings/Settings.tsx:264
-#: src/screens/Settings/Settings.tsx:267
+#: src/screens/Settings/Settings.tsx:282
+#: src/screens/Settings/Settings.tsx:285
 msgid "Companion"
 msgstr "Companion"
 
@@ -5186,6 +5308,19 @@ msgstr ""
 msgid "Confirm"
 msgstr ""
 
+#. placeholder {0}: profile.handle
+#: src/screens/VerificationQueue/QueueCard.tsx:124
+msgid "Confirm {0}"
+msgstr "Confirm {0}"
+
+#: src/screens/VerificationQueue/QueueCard.tsx:130
+msgid "Confirm again"
+msgstr "Confirm again"
+
+#: src/screens/VerificationQueue/index.tsx:289
+msgid "Confirm all unchanged accounts shown"
+msgstr "Confirm all unchanged accounts shown"
+
 #: src/components/ageAssurance/MuAgeConfirmDialog.tsx:92
 msgid "Confirm that you are 18 or older"
 msgstr "Confirm that you are 18 or older"
@@ -5204,6 +5339,10 @@ msgstr "Confirm your age"
 #: src/screens/Settings/components/DisableEmail2FADialog.tsx:153
 msgid "Confirmation code"
 msgstr ""
+
+#: src/components/verification/StatementDetails.tsx:32
+msgid "Confirmed until {end}"
+msgstr "Confirmed until {end}"
 
 #: src/screens/Settings/SupporterSettings.tsx:152
 msgid "Confirming your payment…"
@@ -5271,12 +5410,12 @@ msgstr "Content"
 
 #: src/screens/PostThread/components/PostViewCount.tsx:118
 #: src/screens/Settings/ContentAndMediaSettings.tsx:82
-#: src/screens/Settings/Settings.tsx:228
-#: src/screens/Settings/Settings.tsx:231
+#: src/screens/Settings/Settings.tsx:246
+#: src/screens/Settings/Settings.tsx:249
 msgid "Content and media"
 msgstr ""
 
-#: src/Navigation.tsx:761
+#: src/Navigation.tsx:770
 msgid "Content and Media"
 msgstr ""
 
@@ -5317,7 +5456,7 @@ msgstr "Content removed"
 msgid "Content restored"
 msgstr "Content restored"
 
-#: src/Navigation.tsx:663
+#: src/Navigation.tsx:664
 #: src/screens/Settings/NetworkServicesSettings/ContentServiceSettings.tsx:129
 #: src/screens/Settings/NetworkServicesSettings/ContentServiceSettings.tsx:139
 #: src/screens/Settings/NetworkServicesSettings/ContentServiceSettings.tsx:179
@@ -5455,7 +5594,7 @@ msgstr "Copied link to clipboard"
 #: src/features/news/article/ArticleHeader.tsx:115
 #: src/lib/sharing.ts:42
 #: src/lib/sharing.ts:74
-#: src/view/com/profile/ProfileMenu.tsx:138
+#: src/view/com/profile/ProfileMenu.tsx:140
 msgid "Copied to clipboard"
 msgstr ""
 
@@ -5490,8 +5629,8 @@ msgstr ""
 msgid "Copy article AT URI"
 msgstr "Copy article AT URI"
 
-#: src/view/com/profile/ProfileMenu.tsx:571
-#: src/view/com/profile/ProfileMenu.tsx:574
+#: src/view/com/profile/ProfileMenu.tsx:615
+#: src/view/com/profile/ProfileMenu.tsx:618
 msgid "Copy at:// URI"
 msgstr ""
 
@@ -5505,9 +5644,9 @@ msgstr ""
 msgid "Copy code"
 msgstr ""
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:621
-#: src/view/com/profile/ProfileMenu.tsx:580
-#: src/view/com/profile/ProfileMenu.tsx:583
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:622
+#: src/view/com/profile/ProfileMenu.tsx:624
+#: src/view/com/profile/ProfileMenu.tsx:627
 msgid "Copy DID"
 msgstr ""
 
@@ -5515,7 +5654,7 @@ msgstr ""
 msgid "Copy gallery AT URI"
 msgstr "Copy gallery AT URI"
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:553
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:554
 msgid "Copy host"
 msgstr ""
 
@@ -5556,8 +5695,8 @@ msgstr ""
 msgid "Copy link to post"
 msgstr ""
 
-#: src/view/com/profile/ProfileMenu.tsx:319
-#: src/view/com/profile/ProfileMenu.tsx:332
+#: src/view/com/profile/ProfileMenu.tsx:329
+#: src/view/com/profile/ProfileMenu.tsx:342
 msgid "Copy link to profile"
 msgstr ""
 
@@ -5607,12 +5746,12 @@ msgstr "Copy the link to {name}"
 msgid "Copy the selected data from {0} to {1}? Existing items at the destination will be kept. Notification preferences at the destination will be replaced."
 msgstr "Copy the selected data from {0} to {1}? Existing items at the destination will be kept. Notification preferences at the destination will be replaced."
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:574
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:575
 msgid "Copy TXT record value"
 msgstr ""
 
-#: src/view/com/profile/ProfileMenu.tsx:343
-#: src/view/com/profile/ProfileMenu.tsx:346
+#: src/view/com/profile/ProfileMenu.tsx:353
+#: src/view/com/profile/ProfileMenu.tsx:356
 msgid "Copy username"
 msgstr "Copy username"
 
@@ -5622,7 +5761,7 @@ msgstr "Copying…"
 
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:42
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:109
-#: src/Navigation.tsx:602
+#: src/Navigation.tsx:603
 #: src/view/screens/CopyrightPolicy.tsx:26
 msgid "Copyright Policy"
 msgstr ""
@@ -5717,11 +5856,19 @@ msgstr ""
 msgid "Could not load profile"
 msgstr "Could not load profile"
 
+#: src/screens/VerificationQueue/index.tsx:122
+msgid "Could not load the list. Please try again later."
+msgstr "Could not load the list. Please try again later."
+
 #: src/features/tiles/components/MiniPlayer/MiniBody.tsx:105
 #: src/features/tiles/play.ts:173
 #: src/features/tiles/screens/TileAppScreen.tsx:176
 msgid "Could not load this mini."
 msgstr "Could not load this mini."
+
+#: src/screens/VerificationQueue/index.tsx:266
+msgid "Could not load what this account verified. Check the handle."
+msgstr "Could not load what this account verified. Check the handle."
 
 #: src/screens/Settings/SupporterSettings.tsx:134
 msgid "Could not load your subscription status."
@@ -5853,11 +6000,11 @@ msgstr "Couldn't load this snippet."
 msgid "Couldn’t load this supplement."
 msgstr "Couldn’t load this supplement."
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:198
+#: src/screens/Profile/Header/EditProfileDialog.tsx:195
 msgid "Couldn’t load your links. Please try again."
 msgstr "Couldn’t load your links. Please try again."
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:586
+#: src/screens/Profile/Header/EditProfileDialog.tsx:583
 msgid "Couldn’t load your links. Retry"
 msgstr "Couldn’t load your links. Retry"
 
@@ -5897,7 +6044,7 @@ msgstr "Couldn’t save the image"
 msgid "Couldn’t save your links. Please try again."
 msgstr "Couldn’t save your links. Please try again."
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:333
+#: src/screens/Profile/Header/EditProfileDialog.tsx:330
 msgid "Couldn’t save your profile. Please try again."
 msgstr "Couldn’t save your profile. Please try again."
 
@@ -5991,7 +6138,7 @@ msgstr "Create a QR code for a Starter Pack"
 
 #: src/components/StarterPack/ProfileStarterPacks.tsx:206
 #: src/components/StarterPack/ProfileStarterPacks.tsx:315
-#: src/Navigation.tsx:859
+#: src/Navigation.tsx:868
 #: src/view/screens/Profile.tsx:629
 #: src/view/screens/Profile.tsx:630
 msgid "Create a Starter Pack"
@@ -6273,9 +6420,13 @@ msgstr "Deactivate on {0}"
 msgid "Deactivate your account"
 msgstr "Deactivate your account"
 
-#: src/screens/Settings/Settings.tsx:506
+#: src/screens/Settings/Settings.tsx:524
 msgid "Debug Moderation"
 msgstr ""
+
+#: src/screens/VerificationQueue/QueueCard.tsx:143
+msgid "Decide"
+msgstr "Decide"
 
 #: src/view/com/composer/select-language/SuggestedLanguage.tsx:472
 msgid "Decline this language suggestion"
@@ -6338,8 +6489,8 @@ msgstr ""
 msgid "Delete chat"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:511
-#: src/screens/Settings/Settings.tsx:513
+#: src/screens/Settings/Settings.tsx:529
+#: src/screens/Settings/Settings.tsx:531
 msgid "Delete chat declaration record"
 msgstr ""
 
@@ -6423,7 +6574,7 @@ msgid "Delete your account"
 msgstr "Delete your account"
 
 #: src/components/Post/Embed/index.tsx:336
-#: src/features/postImage/components/StoryImage.tsx:1192
+#: src/features/postImage/components/StoryImage.tsx:1189
 msgid "Deleted"
 msgstr ""
 
@@ -6501,8 +6652,8 @@ msgctxt "toast"
 msgid "Developer mode enabled"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:332
-#: src/screens/Settings/Settings.tsx:335
+#: src/screens/Settings/Settings.tsx:350
+#: src/screens/Settings/Settings.tsx:353
 msgid "Developer options"
 msgstr ""
 
@@ -6702,8 +6853,8 @@ msgstr ""
 msgid "Ditch the trolls and clickbait. Find real people and conversations that matter to you."
 msgstr ""
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:522
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:524
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:523
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:525
 msgid "DNS Panel"
 msgstr ""
 
@@ -6723,7 +6874,7 @@ msgstr "Dog"
 msgid "Dogo Argentino"
 msgstr "Dogo Argentino"
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:642
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:643
 msgid "Domain verified!"
 msgstr ""
 
@@ -6914,6 +7065,10 @@ msgstr "Drop stories here, add one with +, or choose what fills it."
 msgid "Drop to add images"
 msgstr ""
 
+#: src/screens/VerificationQueue/index.tsx:138
+msgid "Due for another look"
+msgstr "Due for another look"
+
 #: src/components/ageAssurance/useAgeAssuranceCopy.ts:20
 msgid "Due to laws in your region, certain features on Bluesky are currently restricted until you're able to verify you're an adult."
 msgstr ""
@@ -6926,15 +7081,15 @@ msgstr ""
 msgid "Dusk"
 msgstr "Dusk"
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:343
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:342
 msgid "e.g. alice"
 msgstr ""
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:437
+#: src/screens/Profile/Header/EditProfileDialog.tsx:434
 msgid "e.g. Alice Lastname"
 msgstr ""
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:505
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:506
 msgid "e.g. alice.com"
 msgstr ""
 
@@ -6942,9 +7097,17 @@ msgstr ""
 msgid "E.g. artistic nudes."
 msgstr ""
 
+#: src/components/verification/VerificationCreatePrompt.tsx:275
+msgid "e.g. Candidate for the Bundestag"
+msgstr "e.g. Candidate for the Bundestag"
+
 #: src/components/dialogs/lists/CreateOrEditListDialog.tsx:380
 msgid "e.g. Great Posters"
 msgstr ""
+
+#: src/components/verification/VerificationCreatePrompt.tsx:274
+msgid "e.g. Member of the Bundestag"
+msgstr "e.g. Member of the Bundestag"
 
 #: src/features/frontpages/editorial/Section.tsx:631
 msgid "e.g. Politics"
@@ -7019,7 +7182,7 @@ msgstr "Edit {title}"
 msgid "Edit alt text"
 msgstr "Edit alt text"
 
-#: src/view/com/util/UserAvatar.tsx:465
+#: src/view/com/util/UserAvatar.tsx:469
 #: src/view/com/util/UserBanner.tsx:132
 msgid "Edit avatar"
 msgstr ""
@@ -7090,8 +7253,8 @@ msgstr "Edit link settings"
 msgid "Edit list details"
 msgstr ""
 
-#: src/view/com/profile/ProfileMenu.tsx:417
-#: src/view/com/profile/ProfileMenu.tsx:431
+#: src/view/com/profile/ProfileMenu.tsx:427
+#: src/view/com/profile/ProfileMenu.tsx:441
 msgid "Edit live status"
 msgstr ""
 
@@ -7099,7 +7262,7 @@ msgstr ""
 msgid "Edit moderation list"
 msgstr ""
 
-#: src/Navigation.tsx:612
+#: src/Navigation.tsx:613
 #: src/view/screens/Feeds.tsx:512
 msgid "Edit My Feeds"
 msgstr ""
@@ -7146,15 +7309,15 @@ msgstr "Edit post, {0} left"
 msgid "Edit Posts"
 msgstr "Edit Posts"
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:384
-#: src/screens/Profile/Header/EditProfileDialog.tsx:391
+#: src/screens/Profile/Header/EditProfileDialog.tsx:381
+#: src/screens/Profile/Header/EditProfileDialog.tsx:388
 #: src/screens/Profile/Header/ProfileHeaderLabeler.tsx:323
-#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:374
+#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:376
 msgid "Edit profile"
 msgstr ""
 
 #: src/screens/Profile/Header/ProfileHeaderLabeler.tsx:326
-#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:376
+#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:378
 msgid "Edit Profile"
 msgstr ""
 
@@ -7163,7 +7326,7 @@ msgstr ""
 msgid "Edit pronouns"
 msgstr "Edit pronouns"
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:521
+#: src/screens/Profile/Header/EditProfileDialog.tsx:518
 msgid "Edit pronouns: {pronouns}"
 msgstr "Edit pronouns: {pronouns}"
 
@@ -7196,7 +7359,7 @@ msgstr ""
 msgid "Edit who can reply"
 msgstr ""
 
-#: src/Navigation.tsx:864
+#: src/Navigation.tsx:873
 msgid "Edit your Starter Pack"
 msgstr "Edit your Starter Pack"
 
@@ -7336,8 +7499,8 @@ msgstr ""
 msgid "Enable notifications for an account by visiting their profile and pressing the <0>bell icon</0> <1/>."
 msgstr ""
 
-#: src/screens/Settings/NotificationSettings/index.tsx:138
-#: src/screens/Settings/NotificationSettings/index.tsx:142
+#: src/screens/Settings/NotificationSettings/index.tsx:139
+#: src/screens/Settings/NotificationSettings/index.tsx:143
 msgid "Enable push notifications"
 msgstr ""
 
@@ -7384,6 +7547,11 @@ msgstr ""
 #: src/screens/Atmosphere/activity/components/LivestreamCard.tsx:170
 msgid "ENDED"
 msgstr "ENDED"
+
+#: src/components/verification/VerificationCreatePrompt.tsx:293
+#: src/components/verification/VerificationCreatePrompt.tsx:299
+msgid "Ends on a certain date"
+msgstr "Ends on a certain date"
 
 #: src/features/polls/PollCard.tsx:176
 msgid "Ends voting now and shows the final results"
@@ -7446,7 +7614,7 @@ msgstr "Enter the CDN’s base URL, without a query or fragment."
 msgid "Enter the code from your email or authenticator app"
 msgstr "Enter the code from your email or authenticator app"
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:499
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:500
 msgid "Enter the domain you want to use"
 msgstr ""
 
@@ -7465,6 +7633,10 @@ msgstr "Enter the sign in code from your email or authenticator app."
 #: src/screens/Login/LoginForm.tsx:333
 msgid "Enter the username or email address you used when you created your account"
 msgstr ""
+
+#: src/components/verification/VerificationCreatePrompt.tsx:137
+msgid "Enter which office the person holds."
+msgstr "Enter which office the person holds."
 
 #: src/components/dialogs/BirthDateSettings.tsx:196
 msgid "Enter your birthdate"
@@ -7603,8 +7775,8 @@ msgctxt "allow messages from"
 msgid "Everyone"
 msgstr "Everyone"
 
-#: src/screens/Settings/NotificationSettings/index.tsx:301
-#: src/screens/Settings/NotificationSettings/index.tsx:390
+#: src/screens/Settings/NotificationSettings/index.tsx:302
+#: src/screens/Settings/NotificationSettings/index.tsx:391
 msgid "Everything else"
 msgstr ""
 
@@ -7714,7 +7886,7 @@ msgid "Explicit sexual images."
 msgstr ""
 
 #: src/features/keyboardShortcuts/KeyboardShortcutsDialog.tsx:71
-#: src/Navigation.tsx:1186
+#: src/Navigation.tsx:1195
 #: src/screens/Search/Shell.tsx:573
 #: src/view/shell/desktop/LeftNav.tsx:813
 #: src/view/shell/Drawer.tsx:568
@@ -7760,7 +7932,7 @@ msgstr ""
 msgid "External media may allow websites to collect information about you and your device. No information is sent or requested until you press the \"play\" button."
 msgstr ""
 
-#: src/Navigation.tsx:631
+#: src/Navigation.tsx:632
 #: src/screens/Settings/ExternalMediaPreferences.tsx:35
 msgid "External Media Preferences"
 msgstr ""
@@ -7795,7 +7967,7 @@ msgstr "Failed to add to list"
 msgid "Failed to add to Starter Pack"
 msgstr "Failed to add to Starter Pack"
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:722
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:723
 msgid "Failed to change handle. Please try again."
 msgstr ""
 
@@ -7912,9 +8084,9 @@ msgstr ""
 #: src/screens/Messages/Settings.tsx:369
 #: src/screens/ModerationInbox/Settings.tsx:53
 #: src/screens/Settings/NotificationSettings/ActivityNotificationSettings.tsx:112
-#: src/screens/Settings/NotificationSettings/index.tsx:151
-#: src/screens/Settings/NotificationSettings/index.tsx:270
-#: src/screens/Settings/NotificationSettings/index.tsx:287
+#: src/screens/Settings/NotificationSettings/index.tsx:152
+#: src/screens/Settings/NotificationSettings/index.tsx:271
+#: src/screens/Settings/NotificationSettings/index.tsx:288
 msgid "Failed to load notification settings."
 msgstr ""
 
@@ -8157,7 +8329,7 @@ msgstr "Featured outlets"
 #: src/features/frontpages/editorial/index.tsx:229
 #: src/features/frontpages/editorial/SlotPicker.tsx:262
 #: src/features/frontpages/editorial/SlotPicker.tsx:315
-#: src/Navigation.tsx:542
+#: src/Navigation.tsx:543
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/FeedSubjectPreview.tsx:51
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/FeedSubjectPreview.tsx:86
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:52
@@ -8225,7 +8397,7 @@ msgid "Feedback sent to feed operator"
 msgstr ""
 
 #: src/features/keyboardShortcuts/KeyboardShortcutsDialog.tsx:74
-#: src/Navigation.tsx:844
+#: src/Navigation.tsx:853
 #: src/screens/Atmosphere/components/AppCard/appCategories.ts:13
 #: src/screens/SavedFeeds.tsx:116
 #: src/screens/SavedFeeds.tsx:314
@@ -8393,13 +8565,13 @@ msgstr ""
 
 #: src/features/inviteFriends/components/FollowersPromoBanner.tsx:52
 #: src/screens/Settings/FindContactsSettings.tsx:87
-#: src/screens/Settings/Settings.tsx:247
-#: src/screens/Settings/Settings.tsx:250
+#: src/screens/Settings/Settings.tsx:265
+#: src/screens/Settings/Settings.tsx:268
 msgid "Find and invite friends"
 msgstr "Find and invite friends"
 
-#: src/Navigation.tsx:740
-#: src/Navigation.tsx:886
+#: src/Navigation.tsx:749
+#: src/Navigation.tsx:895
 msgid "Find Contacts"
 msgstr ""
 
@@ -8490,20 +8662,20 @@ msgstr "Focused {focusCount} times"
 
 #. User is not following this account, click to follow
 #. User is not following this account, click to follow
-#: src/components/ProfileCard.tsx:551
-#: src/components/ProfileHoverCard/index.web.tsx:529
-#: src/components/ProfileHoverCard/index.web.tsx:540
+#: src/components/ProfileCard.tsx:554
+#: src/components/ProfileHoverCard/index.web.tsx:533
+#: src/components/ProfileHoverCard/index.web.tsx:544
 #: src/screens/Messages/ConversationSettings/Member.tsx:170
 #: src/screens/Notifications/components/NotificationItem/Item/profile.tsx:233
 #: src/screens/PostThread/components/ThreadItemAnchorFollowButton.tsx:170
-#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:453
+#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:455
 #: src/screens/VideoFeed/index.tsx:1068
 msgid "Follow"
 msgstr ""
 
 #. placeholder {0}: profile.handle
 #: src/screens/PostThread/components/ThreadItemAnchorFollowButton.tsx:157
-#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:441
+#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:443
 msgid "Follow {0}"
 msgstr ""
 
@@ -8527,8 +8699,8 @@ msgstr ""
 msgid "Follow 7 accounts"
 msgstr ""
 
-#: src/view/com/profile/ProfileMenu.tsx:371
-#: src/view/com/profile/ProfileMenu.tsx:382
+#: src/view/com/profile/ProfileMenu.tsx:381
+#: src/view/com/profile/ProfileMenu.tsx:392
 msgid "Follow account"
 msgstr ""
 
@@ -8552,10 +8724,10 @@ msgstr ""
 
 #. User is not following this account, click to follow back
 #. User is not following this account, click to follow back
-#: src/components/ProfileCard.tsx:547
+#: src/components/ProfileCard.tsx:550
 #: src/screens/Notifications/components/NotificationItem/Item/profile.tsx:229
 #: src/screens/PostThread/components/ThreadItemAnchorFollowButton.tsx:168
-#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:451
+#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:453
 msgid "Follow back"
 msgstr ""
 
@@ -8611,7 +8783,7 @@ msgid "Followers can join"
 msgstr "Followers can join"
 
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:455
+#: src/Navigation.tsx:456
 msgid "Followers of @{0} that you know"
 msgstr ""
 
@@ -8622,12 +8794,12 @@ msgstr ""
 
 #. User is following this account, click to unfollow
 #. User is following this account, click to unfollow
-#: src/components/ProfileCard.tsx:542
-#: src/components/ProfileHoverCard/index.web.tsx:528
-#: src/components/ProfileHoverCard/index.web.tsx:539
+#: src/components/ProfileCard.tsx:545
+#: src/components/ProfileHoverCard/index.web.tsx:532
+#: src/components/ProfileHoverCard/index.web.tsx:543
 #: src/screens/Notifications/components/NotificationItem/Item/profile.tsx:224
 #: src/screens/PostThread/components/ThreadItemAnchorFollowButton.tsx:173
-#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:449
+#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:451
 #: src/screens/VideoFeed/index.tsx:1066
 msgid "Following"
 msgstr ""
@@ -8641,8 +8813,8 @@ msgstr ""
 
 #. placeholder {0}: sanitizeDisplayName( displayNameOrHandle, moderation.ui('displayName'), )
 #. placeholder {0}: sanitizeDisplayName( displayNameOrHandle, moderation.ui('displayName'), )
-#: src/components/ProfileCard.tsx:496
-#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:270
+#: src/components/ProfileCard.tsx:499
+#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:272
 msgid "Following {0}"
 msgstr ""
 
@@ -8663,7 +8835,7 @@ msgstr "Following {name}"
 msgid "Following feed preferences"
 msgstr ""
 
-#: src/Navigation.tsx:618
+#: src/Navigation.tsx:619
 #: src/screens/Settings/FollowingFeedPreferences.tsx:57
 msgid "Following Feed Preferences"
 msgstr ""
@@ -8832,7 +9004,7 @@ msgid "Front page published"
 msgstr "Front page published"
 
 #: src/features/frontpages/components/FrontpageLinkChip.tsx:84
-#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:360
+#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:362
 msgid "Frontpage"
 msgstr "Frontpage"
 
@@ -8929,39 +9101,39 @@ msgstr "Get an account from Eurosky"
 msgid "Get an account from Eurosky, in a new tab"
 msgstr "Get an account from Eurosky, in a new tab"
 
-#: src/screens/Settings/NotificationSettings/index.tsx:392
+#: src/screens/Settings/NotificationSettings/index.tsx:393
 msgid "Get notifications for Starter Pack joins, verification, and other activity."
 msgstr "Get notifications for Starter Pack joins, verification, and other activity."
 
-#: src/screens/Settings/NotificationSettings/index.tsx:327
+#: src/screens/Settings/NotificationSettings/index.tsx:328
 msgid "Get notifications when people follow you."
 msgstr ""
 
-#: src/screens/Settings/NotificationSettings/index.tsx:319
+#: src/screens/Settings/NotificationSettings/index.tsx:320
 msgid "Get notifications when people like your posts."
 msgstr ""
 
-#: src/screens/Settings/NotificationSettings/index.tsx:369
+#: src/screens/Settings/NotificationSettings/index.tsx:370
 msgid "Get notifications when people like your reposts."
 msgstr "Get notifications when people like your reposts."
 
-#: src/screens/Settings/NotificationSettings/index.tsx:343
+#: src/screens/Settings/NotificationSettings/index.tsx:344
 msgid "Get notifications when people mention you."
 msgstr ""
 
-#: src/screens/Settings/NotificationSettings/index.tsx:351
+#: src/screens/Settings/NotificationSettings/index.tsx:352
 msgid "Get notifications when people quote your posts."
 msgstr ""
 
-#: src/screens/Settings/NotificationSettings/index.tsx:335
+#: src/screens/Settings/NotificationSettings/index.tsx:336
 msgid "Get notifications when people reply to your posts."
 msgstr ""
 
-#: src/screens/Settings/NotificationSettings/index.tsx:360
+#: src/screens/Settings/NotificationSettings/index.tsx:361
 msgid "Get notifications when people repost your posts."
 msgstr ""
 
-#: src/screens/Settings/NotificationSettings/index.tsx:378
+#: src/screens/Settings/NotificationSettings/index.tsx:379
 msgid "Get notifications when people repost your reposts."
 msgstr "Get notifications when people repost your reposts."
 
@@ -9027,7 +9199,7 @@ msgstr "Get the {0} app"
 
 #: src/components/MediaPreview.tsx:188
 #: src/components/Post/Embed/VideoEmbed/GifPresentationControls.tsx:93
-#: src/features/postImage/components/StoryImage.tsx:905
+#: src/features/postImage/components/StoryImage.tsx:902
 msgid "GIF"
 msgstr ""
 
@@ -9089,8 +9261,8 @@ msgstr ""
 msgid "Go home"
 msgstr ""
 
-#: src/view/com/profile/ProfileMenu.tsx:418
-#: src/view/com/profile/ProfileMenu.tsx:433
+#: src/view/com/profile/ProfileMenu.tsx:428
+#: src/view/com/profile/ProfileMenu.tsx:443
 msgid "Go live"
 msgstr ""
 
@@ -9101,8 +9273,8 @@ msgstr ""
 msgid "Go Live"
 msgstr ""
 
-#: src/view/com/profile/ProfileMenu.tsx:415
-#: src/view/com/profile/ProfileMenu.tsx:429
+#: src/view/com/profile/ProfileMenu.tsx:425
+#: src/view/com/profile/ProfileMenu.tsx:439
 msgid "Go live (disabled)"
 msgstr ""
 
@@ -9255,7 +9427,7 @@ msgctxt "toast"
 msgid "Group chat name updated"
 msgstr "Group chat name updated"
 
-#: src/Navigation.tsx:813
+#: src/Navigation.tsx:822
 #: src/screens/Messages/ConversationSettings/index.tsx:111
 msgid "Group chat settings"
 msgstr "Group chat settings"
@@ -9315,16 +9487,20 @@ msgstr ""
 msgid "Handle"
 msgstr ""
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:726
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:727
 msgid "Handle already taken. Please try a different one."
 msgstr ""
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:303
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:300
 #: src/screens/Settings/components/ChangeHandleDialog.tsx:473
 msgid "Handle changed!"
 msgstr ""
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:730
+#: src/screens/VerificationQueue/index.tsx:241
+msgid "Handle of the verifier"
+msgstr "Handle of the verifier"
+
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:731
 msgid "Handle too long. Please try a shorter one."
 msgstr ""
 
@@ -9354,7 +9530,7 @@ msgstr ""
 msgid "Harming or endangering minors"
 msgstr ""
 
-#: src/Navigation.tsx:792
+#: src/Navigation.tsx:801
 msgid "Hashtag"
 msgstr ""
 
@@ -9397,8 +9573,8 @@ msgstr "Headline"
 msgid "Held by Bluesky for 7 days to prevent abuse, then deleted"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:297
-#: src/screens/Settings/Settings.tsx:301
+#: src/screens/Settings/Settings.tsx:315
+#: src/screens/Settings/Settings.tsx:319
 msgid "Help"
 msgstr ""
 
@@ -9505,8 +9681,8 @@ msgstr ""
 msgid "Hide reply for me"
 msgstr ""
 
-#: src/view/com/profile/ProfileMenu.tsx:473
-#: src/view/com/profile/ProfileMenu.tsx:480
+#: src/view/com/profile/ProfileMenu.tsx:517
+#: src/view/com/profile/ProfileMenu.tsx:524
 msgid "Hide reposts in feeds"
 msgstr "Hide reposts in feeds"
 
@@ -9623,8 +9799,8 @@ msgid "Hold up! We’re gradually giving access to video, and you’re still wai
 msgstr ""
 
 #: src/features/keyboardShortcuts/KeyboardShortcutsDialog.tsx:69
-#: src/Navigation.tsx:1181
-#: src/Navigation.tsx:1202
+#: src/Navigation.tsx:1190
+#: src/Navigation.tsx:1211
 #: src/view/shell/bottom-bar/BottomBar.tsx:199
 #: src/view/shell/desktop/LeftNav.tsx:773
 #: src/view/shell/Drawer.tsx:594
@@ -9636,7 +9812,7 @@ msgstr ""
 msgid "Host"
 msgstr "Host"
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:547
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:548
 msgid "Host:"
 msgstr ""
 
@@ -9699,8 +9875,8 @@ msgstr ""
 msgid "I have a code"
 msgstr ""
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:398
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:404
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:397
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:403
 msgid "I have my own domain"
 msgstr ""
 
@@ -9724,6 +9900,10 @@ msgstr ""
 #: src/screens/Settings/LanguageSettings.tsx:311
 msgid "If none are selected, all languages will be shown in your feeds."
 msgstr ""
+
+#: src/screens/VerificationQueue/index.tsx:234
+msgid "If someone stops verifying, the accounts they verified lose their check mark. Enter their handle to see which ones nobody else has confirmed. This also works after they have left."
+msgstr "If someone stops verifying, the accounts they verified lose their check mark. Enter their handle to see which ones nobody else has confirmed. This also works after they have left."
 
 #: src/ageAssurance/components/NoAccessScreen.tsx:106
 msgid "If this is wrong, you can <0>update it here</0>."
@@ -9757,7 +9937,7 @@ msgstr ""
 msgid "If you have a Bluesky or Eurosky account, just log in. If you don't, get an account from Eurosky and come back here!"
 msgstr "If you have a Bluesky or Eurosky account, just log in. If you don't, get an account from Eurosky and come back here!"
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:380
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:379
 msgid "If you have your own domain, you can use that as your handle. This lets you self-verify your identity. <0>Learn more here.</0>"
 msgstr ""
 
@@ -9822,7 +10002,7 @@ msgstr ""
 msgid "Image cache cleared, freed {0}"
 msgstr ""
 
-#: src/Navigation.tsx:672
+#: src/Navigation.tsx:673
 #: src/screens/Settings/NetworkServicesSettings/ImageCdnSettings.tsx:149
 #: src/screens/Settings/NetworkServicesSettings/ImageCdnSettings.tsx:159
 #: src/screens/Settings/NetworkServicesSettings/ImageCdnSettings.tsx:184
@@ -10067,13 +10247,13 @@ msgid "Instagram Story"
 msgstr "Instagram Story"
 
 #: src/features/tiles/components/TileActions.tsx:82
-#: src/features/tiles/components/TileCatalogue.tsx:165
+#: src/features/tiles/components/TileCatalogue.tsx:159
 msgctxt "action: keep a mini at hand"
 msgid "Install"
 msgstr "Install"
 
 #: src/features/tiles/components/TileActions.tsx:70
-#: src/features/tiles/components/TileCatalogue.tsx:158
+#: src/features/tiles/components/TileCatalogue.tsx:152
 msgid "Install {name}"
 msgstr "Install {name}"
 
@@ -10081,7 +10261,7 @@ msgstr "Install {name}"
 msgid "Install this mini"
 msgstr "Install this mini"
 
-#: src/features/tiles/components/TileCatalogue.tsx:148
+#: src/features/tiles/components/TileCatalogue.tsx:142
 msgctxt "state: this mini is among the user's own"
 msgid "Installed"
 msgstr "Installed"
@@ -10158,7 +10338,7 @@ msgstr ""
 msgid "Invalid group chat code."
 msgstr "Invalid group chat code."
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:732
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:733
 msgid "Invalid handle. Please try a different one."
 msgstr ""
 
@@ -10214,7 +10394,7 @@ msgid "Invite code not accepted. Check that you input it correctly and try again
 msgstr ""
 
 #: src/screens/Profile/Header/ProfileHeaderLabeler.tsx:346
-#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:396
+#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:398
 #: src/view/shell/Drawer.tsx:150
 msgid "Invite friends"
 msgstr "Invite friends"
@@ -10284,6 +10464,10 @@ msgstr ""
 #: src/ageAssurance/components/NoAccessScreen.tsx:421
 msgid "Is your location wrong? <0>Update it with GPS.</0>"
 msgstr "Is your location wrong? <0>Update it with GPS.</0>"
+
+#: src/components/verification/VerificationsDialog.tsx:113
+msgid "It is also a verifier elsewhere."
+msgstr "It is also a verifier elsewhere."
 
 #: src/components/contacts/components/InviteInfo.tsx:47
 msgid "It looks like some of your contacts have not tried to find you here yet. You can personally invite them by customizing a draft message we will provide."
@@ -10482,7 +10666,7 @@ msgstr "Language"
 msgid "Language changed"
 msgstr "Language changed"
 
-#: src/Navigation.tsx:428
+#: src/Navigation.tsx:429
 msgid "Language Settings"
 msgstr ""
 
@@ -10490,14 +10674,18 @@ msgstr ""
 #: src/features/newsFeed/components/SetupTopics.tsx:139
 #: src/features/newsFeed/components/SetupTopics.tsx:143
 #: src/screens/Settings/LanguageSettings.tsx:125
-#: src/screens/Settings/Settings.tsx:289
-#: src/screens/Settings/Settings.tsx:292
+#: src/screens/Settings/Settings.tsx:307
+#: src/screens/Settings/Settings.tsx:310
 msgid "Languages"
 msgstr ""
 
 #: src/screens/Settings/AppearanceSettings.tsx:189
 msgid "Larger"
 msgstr ""
+
+#: src/components/verification/VerificationCreatePrompt.tsx:305
+msgid "Last day"
+msgstr "Last day"
 
 #: src/ageAssurance/components/NoAccessScreen.tsx:376
 #: src/components/ageAssurance/AgeAssuranceAccountCard.tsx:180
@@ -10534,11 +10722,11 @@ msgctxt "category of minis"
 msgid "Learn"
 msgstr "Learn"
 
-#: src/components/verification/VerificationsDialog.tsx:170
+#: src/components/verification/VerificationsDialog.tsx:167
 #: src/screens/Moderation/VerificationSettings.tsx:50
-#: src/screens/Profile/Header/EditProfileDialog.tsx:466
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:321
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:385
+#: src/screens/Profile/Header/EditProfileDialog.tsx:462
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:319
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:384
 msgctxt "english-only-resource"
 msgid "Learn more"
 msgstr ""
@@ -10590,7 +10778,7 @@ msgstr ""
 msgid "Learn more about this warning"
 msgstr ""
 
-#: src/components/verification/VerificationsDialog.tsx:155
+#: src/components/verification/VerificationsDialog.tsx:152
 msgctxt "english-only-resource"
 msgid "Learn more about verification on Bluesky"
 msgstr ""
@@ -10766,8 +10954,8 @@ msgstr ""
 msgid "Like, {likesLabel}"
 msgstr "Like, {likesLabel}"
 
-#: src/Navigation.tsx:547
-#: src/Navigation.tsx:552
+#: src/Navigation.tsx:548
+#: src/Navigation.tsx:553
 msgid "Liked by"
 msgstr ""
 
@@ -10811,15 +10999,15 @@ msgstr ""
 
 #: src/lib/hooks/useNotificationHandler.ts:236
 #: src/screens/Settings/components/AccountFootprintDialog/labels.ts:11
-#: src/screens/Settings/NotificationSettings/index.tsx:162
-#: src/screens/Settings/NotificationSettings/index.tsx:317
+#: src/screens/Settings/NotificationSettings/index.tsx:163
+#: src/screens/Settings/NotificationSettings/index.tsx:318
 #: src/view/screens/Profile.tsx:273
 msgid "Likes"
 msgstr ""
 
 #: src/lib/hooks/useNotificationHandler.ts:278
-#: src/screens/Settings/NotificationSettings/index.tsx:241
-#: src/screens/Settings/NotificationSettings/index.tsx:367
+#: src/screens/Settings/NotificationSettings/index.tsx:242
+#: src/screens/Settings/NotificationSettings/index.tsx:368
 msgid "Likes of your reposts"
 msgstr ""
 
@@ -10876,7 +11064,7 @@ msgid "Linked to {time} in the video"
 msgstr "Linked to {time} in the video"
 
 #: src/features/profileLinks/components/ProfileLinksEditor.tsx:128
-#: src/screens/Profile/Header/EditProfileDialog.tsx:579
+#: src/screens/Profile/Header/EditProfileDialog.tsx:576
 msgid "Links"
 msgstr "Links"
 
@@ -10888,7 +11076,7 @@ msgstr "Links show as buttons under your bio. Links to support sites like Ko-fi 
 msgid "Links to these sites show as a green support button."
 msgstr "Links to these sites show as a green support button."
 
-#: src/Navigation.tsx:461
+#: src/Navigation.tsx:462
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/ListSubjectPreview.tsx:50
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/ListSubjectPreview.tsx:91
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:50
@@ -10997,7 +11185,7 @@ msgid "List unmuted"
 msgstr ""
 
 #: src/features/keyboardShortcuts/KeyboardShortcutsDialog.tsx:75
-#: src/Navigation.tsx:254
+#: src/Navigation.tsx:255
 #: src/screens/Settings/components/AccountFootprintDialog/labels.ts:19
 #: src/view/screens/Lists.tsx:60
 #: src/view/screens/Profile.tsx:268
@@ -11200,7 +11388,7 @@ msgstr "Lock this group chat"
 msgid "Locked"
 msgstr "Locked"
 
-#: src/Navigation.tsx:577
+#: src/Navigation.tsx:578
 msgid "Log"
 msgstr ""
 
@@ -11229,6 +11417,10 @@ msgstr "Logs out so you can sign in with your password"
 #: src/components/RichTextTag.tsx:59
 msgid "Long press to open tag menu for {0}"
 msgstr ""
+
+#: src/screens/VerificationQueue/index.tsx:282
+msgid "Look through the list first. You vouch for every account you confirm."
+msgstr "Look through the list first. You vouch for every account you confirm."
 
 #: src/screens/Feeds/NoSavedFeedsOfAnyType.tsx:44
 msgid "Looks like you haven't saved any feeds! Use our recommendations or browse more below."
@@ -11369,6 +11561,10 @@ msgstr "Marked all chats as read"
 msgid "Marked all requests as read"
 msgstr "Marked all requests as read"
 
+#: src/components/verification/VerifierDialog.tsx:127
+msgid "May verify: {rightsList}"
+msgstr "May verify: {rightsList}"
+
 #: src/components/dialogs/EmailDialog/screens/VerificationReminder.tsx:85
 #: src/components/dialogs/EmailDialog/screens/VerificationReminder.tsx:92
 msgid "Maybe later"
@@ -11435,8 +11631,8 @@ msgid "mentioned users"
 msgstr ""
 
 #: src/lib/hooks/useNotificationHandler.ts:257
-#: src/screens/Settings/NotificationSettings/index.tsx:195
-#: src/screens/Settings/NotificationSettings/index.tsx:342
+#: src/screens/Settings/NotificationSettings/index.tsx:196
+#: src/screens/Settings/NotificationSettings/index.tsx:343
 msgid "Mentions"
 msgstr ""
 
@@ -11510,7 +11706,7 @@ msgstr ""
 
 #. Share target that opens the iPhone’s Messages app
 #: src/components/ShareDialog/SharePlatformIcon.tsx:185
-#: src/Navigation.tsx:1196
+#: src/Navigation.tsx:1205
 msgid "Messages"
 msgstr ""
 
@@ -11531,7 +11727,7 @@ msgstr "Messages from this person are hidden while you are blocking them."
 #: src/features/tiles/components/TileInfoDialog.tsx:68
 #: src/features/tiles/screens/AppsScreen.tsx:525
 #: src/features/tiles/screens/TileAppScreen.tsx:56
-#: src/Navigation.tsx:272
+#: src/Navigation.tsx:273
 msgid "Mini"
 msgstr "Mini"
 
@@ -11540,7 +11736,7 @@ msgstr "Mini"
 msgid "Mini address"
 msgstr "Mini address"
 
-#: src/Navigation.tsx:267
+#: src/Navigation.tsx:268
 msgid "Minis"
 msgstr "Minis"
 
@@ -11604,11 +11800,11 @@ msgstr ""
 msgid "Mixed content and sizes"
 msgstr "Mixed content and sizes"
 
-#: src/Navigation.tsx:369
+#: src/Navigation.tsx:370
 msgid "Mod inbox settings"
 msgstr "Mod inbox settings"
 
-#: src/Navigation.tsx:353
+#: src/Navigation.tsx:354
 #: src/screens/Moderation/index.tsx:103
 msgid "Moderation"
 msgstr ""
@@ -11617,7 +11813,7 @@ msgstr ""
 msgid "Moderation details"
 msgstr ""
 
-#: src/Navigation.tsx:360
+#: src/Navigation.tsx:361
 #: src/screens/Moderation/index.tsx:297
 #: src/screens/ModerationInbox/index.tsx:109
 msgid "Moderation inbox"
@@ -11658,7 +11854,7 @@ msgstr ""
 msgid "Moderation lists"
 msgstr ""
 
-#: src/Navigation.tsx:392
+#: src/Navigation.tsx:393
 #: src/view/screens/ModerationModlists.tsx:60
 msgid "Moderation Lists"
 msgstr ""
@@ -11672,13 +11868,13 @@ msgstr "Moderation notice"
 msgid "moderation settings"
 msgstr ""
 
-#: src/Navigation.tsx:562
+#: src/Navigation.tsx:563
 msgid "Moderation states"
 msgstr ""
 
 #: src/screens/Moderation/index.tsx:315
-#: src/screens/Settings/Settings.tsx:203
-#: src/screens/Settings/Settings.tsx:214
+#: src/screens/Settings/Settings.tsx:208
+#: src/screens/Settings/Settings.tsx:219
 msgid "Moderation tools"
 msgstr ""
 
@@ -11710,7 +11906,7 @@ msgid "Moment at {time}: {0}, {meta}"
 msgstr "Moment at {time}: {0}, {meta}"
 
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:488
+#: src/Navigation.tsx:489
 msgid "Moment in a video by @{0}"
 msgstr "Moment in a video by @{0}"
 
@@ -11758,8 +11954,8 @@ msgstr ""
 #: src/features/news/article/ArticleHeader.tsx:234
 #: src/screens/ProfileList/components/MoreOptionsMenu.tsx:179
 #: src/view/com/composer/drafts/DraftItem.tsx:191
-#: src/view/com/profile/ProfileMenu.tsx:294
-#: src/view/com/profile/ProfileMenu.tsx:300
+#: src/view/com/profile/ProfileMenu.tsx:304
+#: src/view/com/profile/ProfileMenu.tsx:310
 msgid "More options"
 msgstr ""
 
@@ -11894,8 +12090,8 @@ msgstr "Mute {0}"
 
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:783
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:789
-#: src/view/com/profile/ProfileMenu.tsx:497
-#: src/view/com/profile/ProfileMenu.tsx:504
+#: src/view/com/profile/ProfileMenu.tsx:541
+#: src/view/com/profile/ProfileMenu.tsx:548
 msgid "Mute account"
 msgstr ""
 
@@ -11972,7 +12168,7 @@ msgstr "Muted"
 msgid "Muted accounts"
 msgstr ""
 
-#: src/Navigation.tsx:397
+#: src/Navigation.tsx:398
 #: src/view/screens/ModerationMutedAccounts.tsx:107
 msgid "Muted Accounts"
 msgstr ""
@@ -12021,10 +12217,14 @@ msgid "My Starter Pack"
 msgstr "My Starter Pack"
 
 #: src/components/dialogs/lists/CreateOrEditListDialog.tsx:426
-#: src/screens/Profile/Header/EditProfileDialog.tsx:430
-#: src/screens/Profile/Header/EditProfileDialog.tsx:436
+#: src/screens/Profile/Header/EditProfileDialog.tsx:427
+#: src/screens/Profile/Header/EditProfileDialog.tsx:433
 msgid "Name"
 msgstr ""
+
+#: src/screens/VerificationQueue/index.tsx:130
+msgid "Name changed"
+msgstr "Name changed"
 
 #. Under the composer's empty topic field while it is focused: what choosing a topic does
 #: src/features/topics/components/ComposerTopic.tsx:246
@@ -12065,14 +12265,14 @@ msgstr ""
 msgid "Need to report a copyright violation, legal request, or regulatory compliance issue?"
 msgstr ""
 
-#: src/Navigation.tsx:655
+#: src/Navigation.tsx:656
 #: src/screens/Settings/NetworkServicesSettings/index.tsx:26
-#: src/screens/Settings/Settings.tsx:236
-#: src/screens/Settings/Settings.tsx:239
+#: src/screens/Settings/Settings.tsx:254
+#: src/screens/Settings/Settings.tsx:257
 msgid "Network services"
 msgstr "Network services"
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:702
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:703
 msgid "Nevermind, create a handle for me"
 msgstr ""
 
@@ -12146,8 +12346,8 @@ msgid "New Feature"
 msgstr ""
 
 #: src/lib/hooks/useNotificationHandler.ts:271
-#: src/screens/Settings/NotificationSettings/index.tsx:173
-#: src/screens/Settings/NotificationSettings/index.tsx:326
+#: src/screens/Settings/NotificationSettings/index.tsx:174
+#: src/screens/Settings/NotificationSettings/index.tsx:327
 msgid "New followers"
 msgstr ""
 
@@ -12168,9 +12368,9 @@ msgstr "New group chat"
 msgid "New group chat with:"
 msgstr "New group chat with:"
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:334
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:342
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:504
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:333
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:341
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:505
 msgid "New handle"
 msgstr ""
 
@@ -12185,13 +12385,13 @@ msgstr ""
 
 #: src/screens/Messages/Settings.tsx:289
 #: src/screens/Settings/NotificationSettings/components/ChatNotificationDialogs.tsx:31
-#: src/screens/Settings/NotificationSettings/index.tsx:284
+#: src/screens/Settings/NotificationSettings/index.tsx:285
 msgid "New message requests"
 msgstr "New message requests"
 
 #: src/screens/Messages/Settings.tsx:268
 #: src/screens/Settings/NotificationSettings/components/ChatNotificationDialogs.tsx:21
-#: src/screens/Settings/NotificationSettings/index.tsx:267
+#: src/screens/Settings/NotificationSettings/index.tsx:268
 msgid "New messages"
 msgstr "New messages"
 
@@ -12257,7 +12457,7 @@ msgstr "New Starter Pack"
 #: src/features/frontpages/editorial/SlotPicker.tsx:642
 #: src/features/frontpages/editorial/SlotPicker.tsx:651
 #: src/features/supplements/SupplementsScreen.tsx:51
-#: src/Navigation.tsx:327
+#: src/Navigation.tsx:328
 msgid "New supplement"
 msgstr "New supplement"
 
@@ -12288,7 +12488,7 @@ msgstr ""
 #: src/features/newsFeed/legacy/NewsFeedTab.tsx:38
 #: src/features/newsFeed/legacy/SetupHeader.tsx:30
 #: src/lib/interests.ts:74
-#: src/Navigation.tsx:261
+#: src/Navigation.tsx:262
 #: src/screens/Search/modules/ExploreTrendingTopics.tsx:269
 #: src/view/shell/desktop/LeftNav.tsx:785
 #: src/view/shell/Drawer.tsx:730
@@ -12301,7 +12501,7 @@ msgid "News feed settings"
 msgstr "News feed settings"
 
 #: src/features/newsFeed/components/interests/NewsInterestsSetup.tsx:129
-#: src/Navigation.tsx:284
+#: src/Navigation.tsx:285
 msgid "News preferences"
 msgstr "News preferences"
 
@@ -12419,8 +12619,8 @@ msgstr "No current stories on these topics"
 msgid "No custom feeds yet"
 msgstr ""
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:527
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:529
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:528
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:530
 msgid "No DNS Panel"
 msgstr ""
 
@@ -12492,8 +12692,8 @@ msgstr ""
 
 #. placeholder {0}: sanitizeDisplayName( displayNameOrHandle, moderation.ui('displayName'), )
 #. placeholder {0}: sanitizeDisplayName( displayNameOrHandle, moderation.ui('displayName'), )
-#: src/components/ProfileCard.tsx:524
-#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:299
+#: src/components/ProfileCard.tsx:527
+#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:301
 msgid "No longer following {0}"
 msgstr ""
 
@@ -12523,7 +12723,7 @@ msgid "No messages yet"
 msgstr ""
 
 #. placeholder {0}: query.trim()
-#: src/features/tiles/components/TileCatalogue.tsx:367
+#: src/features/tiles/components/TileCatalogue.tsx:361
 msgid "No minis found for “{0}”."
 msgstr "No minis found for “{0}”."
 
@@ -12852,7 +13052,7 @@ msgstr "Not every content service supports every feature. When needed, the app m
 msgid "Not followed by anyone you’re following"
 msgstr "Not followed by anyone you’re following"
 
-#: src/Navigation.tsx:239
+#: src/Navigation.tsx:240
 #: src/view/screens/Profile.tsx:154
 msgid "Not Found"
 msgstr ""
@@ -12869,7 +13069,7 @@ msgstr ""
 msgid "Not sure what this is? Then there is nothing you need to do here."
 msgstr "Not sure what this is? Then there is nothing you need to do here."
 
-#: src/view/com/profile/ProfileMenu.tsx:642
+#: src/view/com/profile/ProfileMenu.tsx:686
 msgid "Note about sharing"
 msgstr ""
 
@@ -12885,7 +13085,7 @@ msgstr ""
 msgid "Nothing here yet. Check back soon."
 msgstr "Nothing here yet. Check back soon."
 
-#: src/features/tiles/components/TileCatalogue.tsx:469
+#: src/features/tiles/components/TileCatalogue.tsx:463
 msgid "Nothing is trending right now."
 msgstr "Nothing is trending right now."
 
@@ -12897,7 +13097,15 @@ msgstr "Nothing matches this interest right now."
 msgid "Nothing saved yet"
 msgstr ""
 
-#: src/Navigation.tsx:387
+#: src/screens/VerificationQueue/index.tsx:156
+msgid "Nothing to check right now."
+msgstr "Nothing to check right now."
+
+#: src/screens/VerificationQueue/index.tsx:273
+msgid "Nothing to take over: no account you may verify depends on this verifier."
+msgstr "Nothing to take over: no account you may verify depends on this verifier."
+
+#: src/Navigation.tsx:388
 #: src/screens/ModerationInbox/Notice.tsx:130
 msgid "Notice"
 msgstr "Notice"
@@ -12911,14 +13119,14 @@ msgid "Notification preferences from the source replace notification preferences
 msgstr "Notification preferences from the source replace notification preferences at the destination. Other selected data is added without removing destination-only items."
 
 #: src/components/dialogs/NotificationSettingsDialog.tsx:72
-#: src/Navigation.tsx:747
-#: src/Navigation.tsx:839
+#: src/Navigation.tsx:756
+#: src/Navigation.tsx:848
 #: src/screens/Notifications/index.tsx:674
 #: src/screens/Settings/components/AccountFootprintDialog/labels.ts:27
 msgid "Notification settings"
 msgstr ""
 
-#: src/screens/Settings/NotificationSettings/index.tsx:128
+#: src/screens/Settings/NotificationSettings/index.tsx:129
 msgid "Notification Settings"
 msgstr "Notification Settings"
 
@@ -12928,14 +13136,14 @@ msgid "Notification sounds"
 msgstr ""
 
 #: src/features/keyboardShortcuts/KeyboardShortcutsDialog.tsx:72
-#: src/Navigation.tsx:834
-#: src/Navigation.tsx:1191
+#: src/Navigation.tsx:843
+#: src/Navigation.tsx:1200
 #: src/screens/Messages/Settings.tsx:255
 #: src/screens/Notifications/ActivityList.tsx:29
 #: src/screens/Notifications/index.tsx:668
 #: src/screens/Settings/NotificationSettings/ActivityNotificationSettings.tsx:93
-#: src/screens/Settings/Settings.tsx:220
-#: src/screens/Settings/Settings.tsx:223
+#: src/screens/Settings/Settings.tsx:238
+#: src/screens/Settings/Settings.tsx:241
 #: src/view/shell/bottom-bar/BottomBar.tsx:282
 #: src/view/shell/desktop/LeftNav.tsx:824
 #: src/view/shell/Drawer.tsx:647
@@ -12969,6 +13177,19 @@ msgstr ""
 #: src/screens/Settings/NotificationSettings/components/SettingPreview.tsx:34
 msgid "Off"
 msgstr ""
+
+#: src/components/verification/VerificationCreatePrompt.tsx:264
+msgid "Office"
+msgstr "Office"
+
+#: src/components/ProfileNote.tsx:90
+#: src/components/verification/VerifierDialog.tsx:68
+msgid "Official account of {brandName}"
+msgstr "Official account of {brandName}"
+
+#: src/components/verification/VerificationCheckButton.tsx:117
+msgid "Official account of {brandName}. View details"
+msgstr "Official account of {brandName}. View details"
 
 #. Title of the error screen shown when the GIF picker crashes unexpectedly.
 #: src/components/dialogs/LanguageSelectDialog.tsx:347
@@ -13039,7 +13260,7 @@ msgstr "On Bluesky, this means your posts will only appear in the Discover feed 
 msgid "on<0><1><2/></1></0>"
 msgstr "on<0><1><2/></1></0>"
 
-#: src/screens/Settings/Settings.tsx:439
+#: src/screens/Settings/Settings.tsx:457
 msgid "Onboarding reset"
 msgstr ""
 
@@ -13201,6 +13422,10 @@ msgstr "Only show these outlets"
 msgid "Only stories in {languageNames} show, as set for the rest of the app."
 msgstr "Only stories in {languageNames} show, as set for the rest of the app."
 
+#: src/components/verification/VerificationCreatePrompt.tsx:142
+msgid "Only the team list of {brandName} says who is on the team. Enter the role alone."
+msgstr "Only the team list of {brandName} says who is on the team. Enter the role alone."
+
 #: src/screens/PostInsights/index.tsx:94
 msgid "Only the video's author can see its insights."
 msgstr "Only the video's author can see its insights."
@@ -13213,6 +13438,10 @@ msgstr "Only these dates"
 #: src/screens/Settings/NetworkServicesSettings/ContentServiceSettings.tsx:169
 msgid "Only use a content service you trust. Different services may return different content and apply different moderation policies."
 msgstr "Only use a content service you trust. Different services may return different content and apply different moderation policies."
+
+#: src/screens/VerificationQueue/index.tsx:75
+msgid "Only verifiers for {brandName} can use this page."
+msgstr "Only verifiers for {brandName} can use this page."
 
 #: src/view/com/composer/videos/SubtitleFilePicker.tsx:39
 msgid "Only WebVTT (.vtt) files are supported"
@@ -13443,7 +13672,7 @@ msgstr "Open livestream: {title}, live on Streamplace"
 msgid "Open message options"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:504
+#: src/screens/Settings/Settings.tsx:522
 msgid "Open moderation debug page"
 msgstr ""
 
@@ -13528,11 +13757,11 @@ msgstr "Open starter pack"
 msgid "Open Starter Pack menu"
 msgstr "Open Starter Pack menu"
 
-#: src/screens/Settings/Settings.tsx:497
+#: src/screens/Settings/Settings.tsx:515
 msgid "Open storybook page"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:490
+#: src/screens/Settings/Settings.tsx:508
 msgid "Open system log"
 msgstr ""
 
@@ -13688,7 +13917,7 @@ msgstr ""
 msgid "Opens full image"
 msgstr "Opens full image"
 
-#: src/screens/Settings/Settings.tsx:298
+#: src/screens/Settings/Settings.tsx:316
 msgid "Opens helpdesk in browser"
 msgstr ""
 
@@ -13705,7 +13934,7 @@ msgstr ""
 msgid "Opens link {0}"
 msgstr ""
 
-#: src/view/com/util/UserAvatar.tsx:605
+#: src/view/com/util/UserAvatar.tsx:613
 msgid "Opens live status dialog"
 msgstr ""
 
@@ -13754,7 +13983,7 @@ msgstr "Opens the video with all its moments"
 msgid "Opens this draft in the composer"
 msgstr ""
 
-#: src/view/com/util/UserAvatar.tsx:625
+#: src/view/com/util/UserAvatar.tsx:633
 msgid "Opens this profile"
 msgstr ""
 
@@ -13818,6 +14047,15 @@ msgstr ""
 #: src/screens/Settings/AppearanceSettings.tsx:275
 msgid "Orange"
 msgstr "Orange"
+
+#. What a verified account is
+#: src/components/verification/kinds.ts:17
+msgid "Organization, company or association"
+msgstr "Organization, company or association"
+
+#: src/components/verification/kinds.ts:42
+msgid "Organizations"
+msgstr "Organizations"
 
 #: src/screens/Post/PostEditHistory.tsx:87
 msgid "Original"
@@ -13886,6 +14124,14 @@ msgstr ""
 msgid "Other violent content"
 msgstr ""
 
+#: src/components/verification/VerificationCreatePrompt.tsx:228
+msgid "Others have already said what this account is. If you disagree, it is shown as a person until that is settled, unless you manage the verifiers."
+msgstr "Others have already said what this account is. If you disagree, it is shown as a person until that is settled, unless you manage the verifiers."
+
+#: src/components/verification/VerificationsDialog.tsx:93
+msgid "Others, such as Bluesky, have verified this account, but {brandName} has not."
+msgstr "Others, such as Bluesky, have verified this account, but {brandName} has not."
+
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:52
 msgid "Our blog post"
 msgstr ""
@@ -13902,8 +14148,8 @@ msgid "Our moderators have reviewed reports and decided to disable your access t
 msgstr ""
 
 #: src/features/newsFeed/components/interests/InterestEditor.tsx:548
-#: src/Navigation.tsx:313
-#: src/Navigation.tsx:341
+#: src/Navigation.tsx:314
+#: src/Navigation.tsx:342
 msgid "Outlets"
 msgstr "Outlets"
 
@@ -14009,6 +14255,7 @@ msgstr "Payment not completed."
 msgid "PEN"
 msgstr "PEN"
 
+#: src/components/verification/kinds.ts:41
 #: src/features/frontpages/editorial/Editor.tsx:351
 #: src/screens/ProfileList/index.tsx:164
 #: src/screens/Search/SearchResults.tsx:102
@@ -14025,12 +14272,12 @@ msgid "People {ownerName} follows can request to join"
 msgstr "People {ownerName} follows can request to join"
 
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:448
+#: src/Navigation.tsx:449
 msgid "People followed by @{0}"
 msgstr ""
 
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:441
+#: src/Navigation.tsx:442
 msgid "People following @{0}"
 msgstr ""
 
@@ -14083,6 +14330,16 @@ msgstr ""
 #: src/lib/media/save-image.ios.ts:25
 msgid "Permission to access your photo library was denied. Please enable it in your system settings."
 msgstr ""
+
+#. What a verified account is
+#: src/components/verification/kinds.ts:16
+msgid "Person"
+msgstr "Person"
+
+#. What a verified account is
+#: src/components/verification/kinds.ts:25
+msgid "Person in public office"
+msgstr "Person in public office"
 
 #: src/components/StarterPack/Wizard/WizardListCard.tsx:58
 msgid "Person toggle"
@@ -14618,11 +14875,11 @@ msgstr "Post by {authorName}"
 #. placeholder {0}: author.handle
 #. placeholder {0}: route.params.name
 #: src/lib/hooks/useSetPostTitle.ts:15
-#: src/Navigation.tsx:474
-#: src/Navigation.tsx:515
-#: src/Navigation.tsx:522
-#: src/Navigation.tsx:529
-#: src/Navigation.tsx:536
+#: src/Navigation.tsx:475
+#: src/Navigation.tsx:516
+#: src/Navigation.tsx:523
+#: src/Navigation.tsx:530
+#: src/Navigation.tsx:537
 msgid "Post by @{0}"
 msgstr ""
 
@@ -14641,7 +14898,7 @@ msgstr ""
 msgid "Post failed to upload. Please check your Internet connection and try again."
 msgstr ""
 
-#: src/screens/PostThread/components/ThreadItemAnchor.tsx:150
+#: src/screens/PostThread/components/ThreadItemAnchor.tsx:151
 #: src/screens/PostThread/components/ThreadItemPost.tsx:129
 #: src/screens/PostThread/components/ThreadItemReaderSegment.tsx:85
 #: src/screens/PostThread/components/ThreadItemTreePost.tsx:114
@@ -14663,7 +14920,7 @@ msgstr ""
 msgid "Post interaction settings"
 msgstr ""
 
-#: src/Navigation.tsx:408
+#: src/Navigation.tsx:409
 #: src/screens/ModerationInteractionSettings/index.tsx:36
 msgid "Post Interaction Settings"
 msgstr ""
@@ -14883,13 +15140,13 @@ msgstr ""
 msgid "Privacy"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:195
-#: src/screens/Settings/Settings.tsx:198
+#: src/screens/Settings/Settings.tsx:200
+#: src/screens/Settings/Settings.tsx:203
 msgid "Privacy and security"
 msgstr ""
 
-#: src/Navigation.tsx:724
-#: src/Navigation.tsx:732
+#: src/Navigation.tsx:733
+#: src/Navigation.tsx:741
 #: src/screens/Settings/ActivityPrivacySettings.tsx:41
 #: src/screens/Settings/PrivacyAndSecuritySettings.tsx:48
 msgid "Privacy and Security"
@@ -14902,7 +15159,7 @@ msgstr ""
 
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:37
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:104
-#: src/Navigation.tsx:587
+#: src/Navigation.tsx:588
 #: src/screens/Settings/AboutSettings.tsx:104
 #: src/screens/Settings/AboutSettings.tsx:107
 #: src/view/com/auth/SplashScreen.web.tsx:161
@@ -14947,7 +15204,7 @@ msgstr ""
 msgid "Profile"
 msgstr ""
 
-#: src/screens/Profile/Header/Shell.tsx:170
+#: src/screens/Profile/Header/Shell.tsx:172
 msgid "Profile banner placeholder"
 msgstr "Profile banner placeholder"
 
@@ -14960,7 +15217,7 @@ msgstr "Profile link copied"
 msgid "Profile not found"
 msgstr ""
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:318
+#: src/screens/Profile/Header/EditProfileDialog.tsx:315
 msgctxt "toast"
 msgid "Profile updated"
 msgstr ""
@@ -14969,7 +15226,7 @@ msgstr ""
 msgid "Promoting or selling prohibited items or services"
 msgstr ""
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:510
+#: src/screens/Profile/Header/EditProfileDialog.tsx:507
 #: src/screens/Profile/Header/PronounsDialog.tsx:140
 #: src/screens/Profile/Header/PronounsDialog.tsx:170
 msgid "Pronouns"
@@ -14988,6 +15245,15 @@ msgstr ""
 #: src/features/liveSports/components/StandingsTable.tsx:141
 msgid "PTS"
 msgstr "PTS"
+
+#: src/components/verification/kinds.ts:43
+msgid "Public bodies and offices"
+msgstr "Public bodies and offices"
+
+#. What a verified account is
+#: src/components/verification/kinds.ts:21
+msgid "Public body or authority"
+msgstr "Public body or authority"
 
 #: src/view/com/lists/MyLists.tsx:80
 msgid "Public, sharable lists of users to mute or block in bulk."
@@ -15135,8 +15401,8 @@ msgstr "Quote settings"
 
 #: src/lib/hooks/useNotificationHandler.ts:264
 #: src/screens/Post/PostQuotes.tsx:33
-#: src/screens/Settings/NotificationSettings/index.tsx:206
-#: src/screens/Settings/NotificationSettings/index.tsx:349
+#: src/screens/Settings/NotificationSettings/index.tsx:207
+#: src/screens/Settings/NotificationSettings/index.tsx:350
 msgid "Quotes"
 msgstr ""
 
@@ -15156,7 +15422,7 @@ msgstr "Rake the Sand"
 msgid "Rankings"
 msgstr "Rankings"
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:735
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:736
 msgid "Rate limit exceeded – you've tried to change your handle too many times in a short period. Please wait a minute before trying again."
 msgstr ""
 
@@ -15411,8 +15677,8 @@ msgstr "Reload {name}"
 msgid "Reload conversations"
 msgstr ""
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:600
-#: src/screens/Profile/Header/EditProfileDialog.tsx:604
+#: src/screens/Profile/Header/EditProfileDialog.tsx:597
+#: src/screens/Profile/Header/EditProfileDialog.tsx:601
 msgid "Reload links and discard link changes"
 msgstr "Reload links and discard link changes"
 
@@ -15435,6 +15701,11 @@ msgstr "Reload the page"
 msgid "Reloading the page should bring it back."
 msgstr "Reloading the page should bring it back."
 
+#: src/components/verification/VerificationCreatePrompt.tsx:322
+#: src/components/verification/VerificationCreatePrompt.tsx:328
+msgid "Remind verifiers to check again"
+msgstr "Remind verifiers to check again"
+
 #: src/components/dialogs/lists/ListAddRemoveUsersDialog.tsx:194
 #: src/components/dialogs/lists/UserAddRemoveListsDialog.tsx:319
 #: src/components/dialogs/lists/UserAddRemoveListsDialog.tsx:326
@@ -15451,7 +15722,7 @@ msgstr "Reloading the page should bring it back."
 #: src/screens/Messages/ConversationSettings/Member.tsx:162
 #: src/screens/Messages/ConversationSettings/prompts.tsx:170
 #: src/screens/Moderation/index.tsx:535
-#: src/screens/Settings/Settings.tsx:717
+#: src/screens/Settings/Settings.tsx:735
 #: src/view/com/posts/PostFeedErrorMessage.tsx:219
 msgid "Remove"
 msgstr ""
@@ -15496,8 +15767,8 @@ msgstr "Remove {name} from your minis"
 msgid "Remove {q}"
 msgstr "Remove {q}"
 
-#: src/screens/Settings/Settings.tsx:698
-#: src/screens/Settings/Settings.tsx:701
+#: src/screens/Settings/Settings.tsx:716
+#: src/screens/Settings/Settings.tsx:719
 msgid "Remove account"
 msgstr ""
 
@@ -15510,8 +15781,8 @@ msgstr ""
 msgid "Remove attachment"
 msgstr ""
 
-#: src/view/com/util/UserAvatar.tsx:524
-#: src/view/com/util/UserAvatar.tsx:527
+#: src/view/com/util/UserAvatar.tsx:528
+#: src/view/com/util/UserAvatar.tsx:531
 msgid "Remove Avatar"
 msgstr ""
 
@@ -15571,7 +15842,7 @@ msgstr "Remove from chat"
 msgid "Remove from my feeds"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:711
+#: src/screens/Settings/Settings.tsx:729
 msgid "Remove from quick access?"
 msgstr ""
 
@@ -15679,9 +15950,9 @@ msgid "Remove user from Starter Pack"
 msgstr "Remove user from Starter Pack"
 
 #: src/components/verification/VerificationRemovePrompt.tsx:48
-#: src/components/verification/VerificationsDialog.tsx:270
-#: src/view/com/profile/ProfileMenu.tsx:444
-#: src/view/com/profile/ProfileMenu.tsx:447
+#: src/components/verification/VerificationSources.tsx:175
+#: src/view/com/profile/ProfileMenu.tsx:469
+#: src/view/com/profile/ProfileMenu.tsx:472
 msgid "Remove verification"
 msgstr ""
 
@@ -15709,7 +15980,7 @@ msgid "Remove: {0}"
 msgstr "Remove: {0}"
 
 #: src/components/Post/Embed/index.tsx:371
-#: src/features/postImage/components/StoryImage.tsx:1196
+#: src/features/postImage/components/StoryImage.tsx:1193
 msgid "Removed by author"
 msgstr ""
 
@@ -15830,8 +16101,8 @@ msgstr "Replied-to message, tap to scroll to it"
 #: src/components/activity-notifications/SubscribeProfileDialog.tsx:283
 #: src/lib/hooks/useNotificationHandler.ts:250
 #: src/screens/Settings/NotificationSettings/ActivityNotificationSettings.tsx:218
-#: src/screens/Settings/NotificationSettings/index.tsx:184
-#: src/screens/Settings/NotificationSettings/index.tsx:333
+#: src/screens/Settings/NotificationSettings/index.tsx:185
+#: src/screens/Settings/NotificationSettings/index.tsx:334
 #: src/view/screens/Profile.tsx:270
 msgid "Replies"
 msgstr ""
@@ -15933,13 +16204,13 @@ msgstr "Report {label}"
 
 #: src/features/profileLinks/components/ReportLinkDialog.tsx:95
 #: src/features/profileLinks/components/ReportLinkDialog.tsx:98
-#: src/view/com/profile/ProfileMenu.tsx:552
-#: src/view/com/profile/ProfileMenu.tsx:555
+#: src/view/com/profile/ProfileMenu.tsx:596
+#: src/view/com/profile/ProfileMenu.tsx:599
 msgid "Report a link"
 msgstr "Report a link"
 
-#: src/view/com/profile/ProfileMenu.tsx:542
-#: src/view/com/profile/ProfileMenu.tsx:545
+#: src/view/com/profile/ProfileMenu.tsx:586
+#: src/view/com/profile/ProfileMenu.tsx:589
 msgid "Report account"
 msgstr ""
 
@@ -16138,8 +16409,8 @@ msgid "Reposted by you"
 msgstr ""
 
 #: src/lib/hooks/useNotificationHandler.ts:243
-#: src/screens/Settings/NotificationSettings/index.tsx:217
-#: src/screens/Settings/NotificationSettings/index.tsx:358
+#: src/screens/Settings/NotificationSettings/index.tsx:218
+#: src/screens/Settings/NotificationSettings/index.tsx:359
 msgid "Reposts"
 msgstr ""
 
@@ -16157,17 +16428,17 @@ msgid "Reposts of this post"
 msgstr ""
 
 #: src/lib/hooks/useNotificationHandler.ts:285
-#: src/screens/Settings/NotificationSettings/index.tsx:254
-#: src/screens/Settings/NotificationSettings/index.tsx:376
+#: src/screens/Settings/NotificationSettings/index.tsx:255
+#: src/screens/Settings/NotificationSettings/index.tsx:377
 msgid "Reposts of your reposts"
 msgstr ""
 
-#: src/view/com/profile/ProfileMenu.tsx:195
+#: src/view/com/profile/ProfileMenu.tsx:197
 msgctxt "toast"
 msgid "Reposts will be hidden in feeds"
 msgstr "Reposts will be hidden in feeds"
 
-#: src/view/com/profile/ProfileMenu.tsx:180
+#: src/view/com/profile/ProfileMenu.tsx:182
 msgctxt "toast"
 msgid "Reposts will be shown in feeds"
 msgstr "Reposts will be shown in feeds"
@@ -16203,7 +16474,7 @@ msgstr "Requested"
 msgid "Requests"
 msgstr "Requests"
 
-#: src/Navigation.tsx:818
+#: src/Navigation.tsx:827
 #: src/screens/Messages/JoinRequests.tsx:57
 #: src/screens/Messages/JoinRequests.tsx:429
 msgid "Requests to join"
@@ -16270,8 +16541,8 @@ msgstr ""
 msgid "Reset"
 msgstr "Reset"
 
-#: src/screens/Settings/Settings.tsx:533
-#: src/screens/Settings/Settings.tsx:535
+#: src/screens/Settings/Settings.tsx:551
+#: src/screens/Settings/Settings.tsx:553
 msgid "Reset activity subscription nudge"
 msgstr ""
 
@@ -16279,8 +16550,8 @@ msgstr ""
 msgid "Reset code"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:518
-#: src/screens/Settings/Settings.tsx:520
+#: src/screens/Settings/Settings.tsx:536
+#: src/screens/Settings/Settings.tsx:538
 msgid "Reset onboarding state"
 msgstr ""
 
@@ -16388,7 +16659,7 @@ msgstr "Retry incomplete items"
 msgid "Retry loading drafts"
 msgstr "Retry loading drafts"
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:583
+#: src/screens/Profile/Header/EditProfileDialog.tsx:580
 msgid "Retry loading links"
 msgstr "Retry loading links"
 
@@ -16435,7 +16706,7 @@ msgid "Returns to home page"
 msgstr ""
 
 #: src/screens/ProfileList/components/ErrorScreen.tsx:39
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:694
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:695
 #: src/screens/VideoFeed/index.tsx:1363
 #: src/view/screens/NotFound.tsx:55
 msgid "Returns to previous page"
@@ -16474,6 +16745,10 @@ msgstr "Review your sources"
 msgid "Reviewed, no action taken"
 msgstr "Reviewed, no action taken"
 
+#: src/components/verification/VerificationCreatePrompt.tsx:266
+msgid "Role or candidacy (optional)"
+msgstr "Role or candidacy (optional)"
+
 #: src/features/petCompanion/species/dogs/catalog.ts:245
 msgid "Rottweiler"
 msgstr "Rottweiler"
@@ -16502,11 +16777,11 @@ msgstr "Saturation and brightness"
 #: src/features/liveNow/components/EditLiveDialog.tsx:199
 #: src/features/liveNow/components/EditLiveDialog.tsx:206
 #: src/screens/Messages/ConversationSettings/prompts.tsx:74
-#: src/screens/Profile/Header/EditProfileDialog.tsx:367
-#: src/screens/Profile/Header/EditProfileDialog.tsx:376
+#: src/screens/Profile/Header/EditProfileDialog.tsx:364
+#: src/screens/Profile/Header/EditProfileDialog.tsx:373
 #: src/screens/SavedFeeds.tsx:130
 #: src/screens/SavedFeeds.tsx:328
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:375
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:374
 #: src/screens/Settings/NetworkServicesSettings/ContentServiceSettings.tsx:280
 #: src/screens/Settings/NetworkServicesSettings/ImageCdnSettings.tsx:285
 #: src/view/com/composer/GifAltText.tsx:235
@@ -16580,7 +16855,7 @@ msgstr ""
 msgid "Save image CDN"
 msgstr "Save image CDN"
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:361
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:360
 msgid "Save new handle"
 msgstr ""
 
@@ -16624,7 +16899,7 @@ msgid "Saved Feeds"
 msgstr ""
 
 #: src/components/dialogs/nuxs/BookmarksAnnouncement.tsx:145
-#: src/Navigation.tsx:878
+#: src/Navigation.tsx:887
 #: src/screens/Bookmarks.tsx:61
 msgid "Saved Posts"
 msgstr ""
@@ -16659,7 +16934,7 @@ msgstr "Scan"
 
 #: src/features/inviteFriends/InviteScannerScreen.tsx:86
 #: src/features/inviteFriends/InviteScannerScreen.web.tsx:23
-#: src/Navigation.tsx:567
+#: src/Navigation.tsx:568
 msgid "Scan QR code"
 msgstr "Scan QR code"
 
@@ -16714,7 +16989,7 @@ msgstr ""
 
 #. placeholder {0}: profile.handle
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:467
+#: src/Navigation.tsx:468
 #: src/screens/Profile/ProfileSearch.tsx:37
 msgid "Search @{0}'s posts"
 msgstr ""
@@ -16804,8 +17079,8 @@ msgstr "Search minis"
 msgid "Search my posts"
 msgstr ""
 
-#: src/view/com/profile/ProfileMenu.tsx:352
-#: src/view/com/profile/ProfileMenu.tsx:355
+#: src/view/com/profile/ProfileMenu.tsx:362
+#: src/view/com/profile/ProfileMenu.tsx:365
 msgid "Search posts"
 msgstr ""
 
@@ -17348,14 +17623,14 @@ msgid "Sets the app accent color"
 msgstr "Sets the app accent color"
 
 #: src/features/keyboardShortcuts/KeyboardShortcutsDialog.tsx:78
-#: src/Navigation.tsx:423
-#: src/screens/Settings/Settings.tsx:112
+#: src/Navigation.tsx:424
+#: src/screens/Settings/Settings.tsx:117
 #: src/view/shell/desktop/LeftNav.tsx:891
 #: src/view/shell/Drawer.tsx:824
 msgid "Settings"
 msgstr ""
 
-#: src/screens/Settings/NotificationSettings/index.tsx:223
+#: src/screens/Settings/NotificationSettings/index.tsx:224
 msgid "Settings for activity from others"
 msgstr ""
 
@@ -17363,49 +17638,49 @@ msgstr ""
 msgid "Settings for allowing others to be notified of your posts"
 msgstr ""
 
-#: src/screens/Settings/NotificationSettings/index.tsx:157
+#: src/screens/Settings/NotificationSettings/index.tsx:158
 msgid "Settings for like notifications"
 msgstr ""
 
-#: src/screens/Settings/NotificationSettings/index.tsx:190
+#: src/screens/Settings/NotificationSettings/index.tsx:191
 msgid "Settings for mention notifications"
 msgstr ""
 
-#: src/screens/Settings/NotificationSettings/index.tsx:168
+#: src/screens/Settings/NotificationSettings/index.tsx:169
 msgid "Settings for new follower notifications"
 msgstr ""
 
-#: src/screens/Settings/NotificationSettings/index.tsx:296
+#: src/screens/Settings/NotificationSettings/index.tsx:297
 msgid "Settings for notifications for everything else"
 msgstr ""
 
-#: src/screens/Settings/NotificationSettings/index.tsx:236
+#: src/screens/Settings/NotificationSettings/index.tsx:237
 msgid "Settings for notifications for likes of your reposts"
 msgstr ""
 
 #: src/screens/Messages/Settings.tsx:280
-#: src/screens/Settings/NotificationSettings/index.tsx:279
+#: src/screens/Settings/NotificationSettings/index.tsx:280
 msgid "Settings for notifications for new message requests"
 msgstr "Settings for notifications for new message requests"
 
 #: src/screens/Messages/Settings.tsx:259
-#: src/screens/Settings/NotificationSettings/index.tsx:262
+#: src/screens/Settings/NotificationSettings/index.tsx:263
 msgid "Settings for notifications for new messages"
 msgstr "Settings for notifications for new messages"
 
-#: src/screens/Settings/NotificationSettings/index.tsx:249
+#: src/screens/Settings/NotificationSettings/index.tsx:250
 msgid "Settings for notifications for reposts of your reposts"
 msgstr ""
 
-#: src/screens/Settings/NotificationSettings/index.tsx:201
+#: src/screens/Settings/NotificationSettings/index.tsx:202
 msgid "Settings for quote notifications"
 msgstr ""
 
-#: src/screens/Settings/NotificationSettings/index.tsx:179
+#: src/screens/Settings/NotificationSettings/index.tsx:180
 msgid "Settings for reply notifications"
 msgstr ""
 
-#: src/screens/Settings/NotificationSettings/index.tsx:212
+#: src/screens/Settings/NotificationSettings/index.tsx:213
 msgid "Settings for repost notifications"
 msgstr ""
 
@@ -17466,13 +17741,13 @@ msgstr "Share {name}"
 msgid "Share age range"
 msgstr "Share age range"
 
-#: src/view/com/profile/ProfileMenu.tsx:645
+#: src/view/com/profile/ProfileMenu.tsx:689
 msgid "Share anyway"
 msgstr ""
 
 #: src/components/PostControls/ShareMenu/ShareSheetItems.tsx:128
 #: src/features/postImage/PostImageScreen.tsx:317
-#: src/Navigation.tsx:500
+#: src/Navigation.tsx:501
 msgid "Share as image"
 msgstr "Share as image"
 
@@ -17580,8 +17855,8 @@ msgstr "Share to your Instagram Story"
 #: src/screens/ProfileList/components/MoreOptionsMenu.tsx:201
 #: src/screens/StarterPack/StarterPackScreen.tsx:644
 #: src/screens/StarterPack/StarterPackScreen.tsx:652
-#: src/view/com/profile/ProfileMenu.tsx:319
-#: src/view/com/profile/ProfileMenu.tsx:334
+#: src/view/com/profile/ProfileMenu.tsx:329
+#: src/view/com/profile/ProfileMenu.tsx:344
 msgid "Share via..."
 msgstr ""
 
@@ -17602,7 +17877,7 @@ msgstr "Share your pet’s sprite in Atmochi to use it here."
 msgid "Share your thoughts…"
 msgstr "Share your thoughts…"
 
-#: src/Navigation.tsx:572
+#: src/Navigation.tsx:573
 msgid "Shared Preferences Tester"
 msgstr ""
 
@@ -17631,6 +17906,7 @@ msgstr "Short links can’t be added. Use the full link instead."
 #: src/features/mediaTime/components/MomentsTimeline.tsx:499
 #: src/features/mediaTime/components/MomentsTimeline.tsx:635
 #: src/screens/Atmosphere/activity/components/ActivityContentHider.tsx:74
+#: src/screens/VerificationQueue/index.tsx:258
 msgid "Show"
 msgstr ""
 
@@ -17642,6 +17918,10 @@ msgstr "Show {0} more record types"
 #: src/screens/ModerationInbox/components/AccountStatus.tsx:160
 msgid "Show account status"
 msgstr "Show account status"
+
+#: src/screens/VerificationQueue/index.tsx:252
+msgid "Show accounts"
+msgstr "Show accounts"
 
 #: src/features/newsFeed/components/NewsFeedRightRail.tsx:115
 msgid "Show all"
@@ -17675,8 +17955,8 @@ msgstr ""
 msgid "Show anyway"
 msgstr ""
 
-#: src/screens/Settings/AutomationLabelSettings.tsx:190
-#: src/screens/Settings/AutomationLabelSettings.tsx:203
+#: src/screens/Settings/AutomationLabelSettings.tsx:187
+#: src/screens/Settings/AutomationLabelSettings.tsx:200
 msgid "Show automation label"
 msgstr "Show automation label"
 
@@ -17763,7 +18043,7 @@ msgstr ""
 #: src/features/frontpages/editorial/LatestPosts.tsx:96
 #: src/features/frontpages/editorial/LatestPosts.tsx:100
 #: src/features/frontpages/editorial/StarterPackPeople.tsx:116
-#: src/features/tiles/components/TileCatalogue.tsx:327
+#: src/features/tiles/components/TileCatalogue.tsx:321
 #: src/screens/Notifications/components/NotificationItem/Item/profile.tsx:553
 #: src/screens/Notifications/components/NotificationItem/Item/profile.tsx:579
 msgid "Show more"
@@ -17776,7 +18056,7 @@ msgstr "Show more"
 msgid "Show more like this"
 msgstr ""
 
-#: src/features/tiles/components/TileCatalogue.tsx:322
+#: src/features/tiles/components/TileCatalogue.tsx:316
 msgid "Show more minis"
 msgstr "Show more minis"
 
@@ -17842,8 +18122,8 @@ msgstr ""
 msgid "Show reposts"
 msgstr ""
 
-#: src/view/com/profile/ProfileMenu.tsx:472
-#: src/view/com/profile/ProfileMenu.tsx:478
+#: src/view/com/profile/ProfileMenu.tsx:516
+#: src/view/com/profile/ProfileMenu.tsx:522
 msgid "Show reposts in feeds"
 msgstr "Show reposts in feeds"
 
@@ -17934,7 +18214,7 @@ msgstr "Shows its posts to pick from"
 msgid "Shows only this interest’s posts in the feed"
 msgstr "Shows only this interest’s posts in the feed"
 
-#: src/screens/Settings/Settings.tsx:137
+#: src/screens/Settings/Settings.tsx:142
 msgid "Shows other accounts you can switch to"
 msgstr ""
 
@@ -18045,9 +18325,9 @@ msgid "Sign in with your password to manage email 2FA"
 msgstr "Sign in with your password to manage email 2FA"
 
 #: src/ageAssurance/components/DataUnavailableScreen.tsx:22
-#: src/screens/Settings/Settings.tsx:315
-#: src/screens/Settings/Settings.tsx:317
-#: src/screens/Settings/Settings.tsx:349
+#: src/screens/Settings/Settings.tsx:333
+#: src/screens/Settings/Settings.tsx:335
+#: src/screens/Settings/Settings.tsx:367
 #: src/screens/SignupQueued.tsx:99
 #: src/screens/SignupQueued.tsx:102
 #: src/screens/Takendown.tsx:95
@@ -18061,7 +18341,7 @@ msgstr ""
 msgid "Sign Out"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:346
+#: src/screens/Settings/Settings.tsx:364
 #: src/view/shell/desktop/LeftNav.tsx:277
 msgid "Sign out?"
 msgstr ""
@@ -18189,6 +18469,10 @@ msgstr "Some account features may be restricted."
 msgid "Some account features may be restricted. Strikes come off your record over time."
 msgstr "Some account features may be restricted. Strikes come off your record over time."
 
+#: src/screens/VerificationQueue/index.tsx:223
+msgid "Some accounts could not be confirmed, please try again."
+msgstr "Some accounts could not be confirmed, please try again."
+
 #: src/components/WhoCanReply.tsx:88
 msgid "Some can reply"
 msgstr "Some can reply"
@@ -18201,7 +18485,7 @@ msgstr "Some data couldn’t be transferred. See the results below."
 msgid "Some moderation services in your list are no longer available."
 msgstr ""
 
-#: src/components/verification/VerificationsDialog.tsx:124
+#: src/components/verification/VerificationSources.tsx:71
 msgid "Some of your verifications are invalid."
 msgstr ""
 
@@ -18281,6 +18565,7 @@ msgstr ""
 msgid "Something went wrong, please try again"
 msgstr ""
 
+#: src/components/verification/VerificationRevokePrompt.tsx:36
 #: src/screens/Moderation/index.tsx:115
 #: src/screens/Profile/Sections/Labels.tsx:185
 #: src/screens/Settings/components/BetaFeaturesFeedbackDialog.tsx:108
@@ -18458,8 +18743,8 @@ msgstr "Start transfer"
 msgid "Starter pack"
 msgstr "Starter pack"
 
-#: src/Navigation.tsx:849
-#: src/Navigation.tsx:854
+#: src/Navigation.tsx:858
+#: src/Navigation.tsx:863
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/StarterPackSubjectPreview.tsx:64
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/StarterPackSubjectPreview.tsx:122
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:56
@@ -18565,7 +18850,7 @@ msgstr ""
 msgid "Stop {name}"
 msgstr "Stop {name}"
 
-#: src/screens/Settings/Settings.tsx:444
+#: src/screens/Settings/Settings.tsx:462
 msgid "Storage cleared, you need to restart the app now."
 msgstr ""
 
@@ -18594,8 +18879,8 @@ msgstr "Stories in every language show, as set for the rest of the app."
 msgid "Story"
 msgstr "Story"
 
-#: src/Navigation.tsx:557
-#: src/screens/Settings/Settings.tsx:499
+#: src/Navigation.tsx:558
+#: src/screens/Settings/Settings.tsx:517
 msgid "Storybook"
 msgstr ""
 
@@ -18716,7 +19001,7 @@ msgstr ""
 msgid "Successfully joined the group chat!"
 msgstr "Successfully joined the group chat!"
 
-#: src/components/verification/VerificationCreatePrompt.tsx:37
+#: src/components/verification/VerificationCreatePrompt.tsx:178
 msgid "Successfully verified"
 msgstr ""
 
@@ -18749,7 +19034,7 @@ msgstr "Sunlight"
 #: src/features/frontpages/editorial/SlotPicker.tsx:338
 #: src/features/supplements/SupplementScreen.tsx:144
 #: src/features/supplements/SupplementScreen.tsx:291
-#: src/Navigation.tsx:334
+#: src/Navigation.tsx:335
 msgid "Supplement"
 msgstr "Supplement"
 
@@ -18766,16 +19051,16 @@ msgctxt "Temporary news themes an editor curates"
 msgid "Supplements"
 msgstr "Supplements"
 
-#: src/Navigation.tsx:582
+#: src/Navigation.tsx:583
 #: src/view/screens/Support.tsx:25
 #: src/view/screens/Support.tsx:28
 msgid "Support"
 msgstr ""
 
 #. placeholder {0}: BRAND.name
-#: src/Navigation.tsx:699
-#: src/screens/Settings/Settings.tsx:274
-#: src/screens/Settings/Settings.tsx:277
+#: src/Navigation.tsx:708
+#: src/screens/Settings/Settings.tsx:292
+#: src/screens/Settings/Settings.tsx:295
 msgid "Support {0}"
 msgstr "Support {0}"
 
@@ -18824,9 +19109,9 @@ msgstr "Switch"
 
 #: src/components/dialogs/SwitchAccount.tsx:47
 #: src/components/dialogs/SwitchAccount.tsx:50
-#: src/screens/Settings/Settings.tsx:136
-#: src/screens/Settings/Settings.tsx:148
-#: src/screens/Settings/Settings.tsx:658
+#: src/screens/Settings/Settings.tsx:141
+#: src/screens/Settings/Settings.tsx:153
+#: src/screens/Settings/Settings.tsx:676
 #: src/view/shell/desktop/LeftNav.tsx:365
 msgid "Switch account"
 msgstr ""
@@ -18871,7 +19156,7 @@ msgstr ""
 #: src/screens/Log.tsx:49
 #: src/screens/Settings/AboutSettings.tsx:119
 #: src/screens/Settings/AboutSettings.tsx:122
-#: src/screens/Settings/Settings.tsx:492
+#: src/screens/Settings/Settings.tsx:510
 msgid "System log"
 msgstr ""
 
@@ -18891,6 +19176,10 @@ msgstr "Tagged by the Eurosky news labeler"
 #: src/components/dialogs/MutedWords.tsx:293
 msgid "Tags only"
 msgstr ""
+
+#: src/screens/VerificationQueue/index.tsx:233
+msgid "Take over verifications"
+msgstr "Take over verifications"
 
 #: src/components/dialogs/nuxs/GroupChatsAnnouncement.tsx:145
 msgid "Take the conversation private."
@@ -19019,6 +19308,11 @@ msgstr "Teal"
 msgid "Team"
 msgstr "Team"
 
+#. Said of a person: is on the team behind the app
+#: src/components/ProfileNote.tsx:101
+msgid "Team {brandName}"
+msgstr "Team {brandName}"
+
 #: src/lib/interests.ts:80
 msgid "Tech"
 msgstr ""
@@ -19027,7 +19321,7 @@ msgstr ""
 msgid "Technology"
 msgstr "Technology"
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:488
+#: src/screens/Profile/Header/EditProfileDialog.tsx:485
 msgid "Tell us a bit about yourself"
 msgstr ""
 
@@ -19051,7 +19345,7 @@ msgstr ""
 #: src/components/dialogs/BirthDateSettings.tsx:213
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:32
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:99
-#: src/Navigation.tsx:592
+#: src/Navigation.tsx:593
 #: src/screens/Settings/AboutSettings.tsx:96
 #: src/screens/Settings/AboutSettings.tsx:99
 #: src/view/com/auth/SplashScreen.web.tsx:158
@@ -19113,7 +19407,7 @@ msgstr ""
 msgid "Thanks! You're all set."
 msgstr ""
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:617
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:618
 msgid "That contains the following:"
 msgstr ""
 
@@ -19151,9 +19445,13 @@ msgstr ""
 msgid "That's pretty neat"
 msgstr "That's pretty neat"
 
+#: src/components/verification/VerificationRevokePrompt.tsx:52
+msgid "The account loses its check mark from {brandName}, whoever gave it, and verifiers cannot verify it again. You can undo this at any time. Verifications from elsewhere stay."
+msgstr "The account loses its check mark from {brandName}, whoever gave it, and verifiers cannot verify it again. You can undo this at any time. Verifications from elsewhere stay."
+
 #: src/components/moderation/BlockDialog.tsx:152
-#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:202
-#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:466
+#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:204
+#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:468
 msgid "The account will be able to interact with you after unblocking."
 msgstr ""
 
@@ -19331,7 +19629,7 @@ msgstr "The processed video is too large. Please try again with a smaller file."
 msgid "The registered service endpoint doesn’t match this URL."
 msgstr "The registered service endpoint doesn’t match this URL."
 
-#: src/features/tiles/components/TileCatalogue.tsx:360
+#: src/features/tiles/components/TileCatalogue.tsx:354
 msgid "The search could not be run. Try again in a moment."
 msgstr "The search could not be run. Try again in a moment."
 
@@ -19406,7 +19704,7 @@ msgstr "The topic or community this post is about. People find it on the topic's
 msgid "The transfer has finished."
 msgstr "The transfer has finished."
 
-#: src/features/tiles/components/TileCatalogue.tsx:461
+#: src/features/tiles/components/TileCatalogue.tsx:455
 msgid "The trending minis could not be loaded."
 msgstr "The trending minis could not be loaded."
 
@@ -19460,7 +19758,7 @@ msgstr "There is no invite link for this group chat."
 msgid "There is no time limit for account deactivation, come back any time."
 msgstr ""
 
-#: src/features/tiles/components/TileCatalogue.tsx:537
+#: src/features/tiles/components/TileCatalogue.tsx:531
 msgid "There is nothing here right now."
 msgstr "There is nothing here right now."
 
@@ -19540,18 +19838,18 @@ msgstr ""
 #: src/screens/Messages/ConversationSettings/MemberMenu.tsx:127
 #: src/screens/PostThread/components/ThreadItemAnchorFollowButton.tsx:122
 #: src/screens/PostThread/components/ThreadItemAnchorFollowButton.tsx:135
-#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:96
-#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:280
-#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:310
-#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:326
-#: src/view/com/profile/ProfileMenu.tsx:154
-#: src/view/com/profile/ProfileMenu.tsx:167
-#: src/view/com/profile/ProfileMenu.tsx:186
-#: src/view/com/profile/ProfileMenu.tsx:201
-#: src/view/com/profile/ProfileMenu.tsx:218
-#: src/view/com/profile/ProfileMenu.tsx:231
-#: src/view/com/profile/ProfileMenu.tsx:247
-#: src/view/com/profile/ProfileMenu.tsx:262
+#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:97
+#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:282
+#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:312
+#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:328
+#: src/view/com/profile/ProfileMenu.tsx:156
+#: src/view/com/profile/ProfileMenu.tsx:169
+#: src/view/com/profile/ProfileMenu.tsx:188
+#: src/view/com/profile/ProfileMenu.tsx:203
+#: src/view/com/profile/ProfileMenu.tsx:220
+#: src/view/com/profile/ProfileMenu.tsx:233
+#: src/view/com/profile/ProfileMenu.tsx:249
+#: src/view/com/profile/ProfileMenu.tsx:264
 msgid "There was an issue! {0}"
 msgstr ""
 
@@ -19583,6 +19881,14 @@ msgstr ""
 msgid "There's plenty more on {brand}, and tons of other great features!"
 msgstr "There's plenty more on {brand}, and tons of other great features!"
 
+#: src/screens/VerificationQueue/index.tsx:135
+msgid "These accounts are shown as a plain person until all verifiers say the same or the official account decides."
+msgstr "These accounts are shown as a plain person until all verifiers say the same or the official account decides."
+
+#: src/screens/VerificationQueue/index.tsx:131
+msgid "These accounts have a new name or handle, so their check mark is paused. Confirm them if it is still the same person or organization."
+msgstr "These accounts have a new name or handle, so their check mark is paused. Confirm them if it is still the same person or organization."
+
 #: src/features/newsFeed/components/SetupSources.tsx:71
 #: src/features/newsFeed/legacy/SetupSources.tsx:72
 msgid "These accounts match your topics. Tap to remove any you do not want."
@@ -19602,7 +19908,7 @@ msgstr "These domains"
 msgid "These hashtags"
 msgstr "These hashtags"
 
-#: src/features/tiles/components/TileCatalogue.tsx:528
+#: src/features/tiles/components/TileCatalogue.tsx:522
 msgid "These minis could not be loaded."
 msgstr "These minis could not be loaded."
 
@@ -19632,10 +19938,6 @@ msgstr "they/them"
 msgid "This {screenDescription} has been flagged:"
 msgstr ""
 
-#: src/components/verification/VerificationsDialog.tsx:91
-msgid "This account has a checkmark because it's been verified by trusted sources."
-msgstr ""
-
 #: src/components/BotAccountAlert.tsx:27
 msgid "This account has been marked as automated by its owner."
 msgstr "This account has been marked as automated by its owner."
@@ -19645,7 +19947,7 @@ msgstr "This account has been marked as automated by its owner."
 msgid "This account has blocked you and can’t be added."
 msgstr "This account has blocked you and can’t be added."
 
-#: src/components/verification/VerificationsDialog.tsx:96
+#: src/components/verification/VerificationsDialog.tsx:105
 msgid "This account has one or more attempted verifications, but it is not currently verified."
 msgstr ""
 
@@ -19657,7 +19959,11 @@ msgstr ""
 msgid "This account is blocked by one or more of your moderation lists. To unblock, please visit the lists directly and remove this user."
 msgstr ""
 
-#: src/components/verification/VerificationCreatePrompt.tsx:56
+#: src/components/verification/VerifierDialog.tsx:116
+msgid "This account verifies others, for example on Bluesky. {brandName} has not chosen it as a verifier, so its check mark is only an outline."
+msgstr "This account verifies others, for example on Bluesky. {brandName} has not chosen it as a verifier, so its check mark is only an outline."
+
+#: src/components/verification/VerificationCreatePrompt.tsx:208
 msgid "This action can be undone at any time."
 msgstr ""
 
@@ -19841,7 +20147,7 @@ msgstr "This front page changed in another editor. Reload the published version 
 msgid "This group is locked by a moderation action on the owner"
 msgstr "This group is locked by a moderation action on the owner"
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:728
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:729
 msgid "This handle is reserved. Please try a different one."
 msgstr ""
 
@@ -19878,7 +20184,7 @@ msgstr "This is just a one-time security check, since we haven't seen this accou
 msgid "This is not a valid link"
 msgstr ""
 
-#: src/screens/Settings/AutomationLabelSettings.tsx:178
+#: src/screens/Settings/AutomationLabelSettings.tsx:175
 msgid "This label lets the world know that this account is automated. If turned on, this label appears next to the account's name on their profile and posts. It can be turned on or off at any time."
 msgstr "This label lets the world know that this account is automated. If turned on, this label appears next to the account's name on their profile and posts. It can be turned on or off at any time."
 
@@ -20009,11 +20315,11 @@ msgstr ""
 msgid "This post's author has disabled quote posts."
 msgstr ""
 
-#: src/view/com/profile/ProfileMenu.tsx:635
+#: src/view/com/profile/ProfileMenu.tsx:679
 msgid "This profile is only visible to logged-in users."
 msgstr "This profile is only visible to logged-in users."
 
-#: src/view/com/profile/ProfileMenu.tsx:643
+#: src/view/com/profile/ProfileMenu.tsx:687
 msgid "This profile is only visible to logged-in users. It won't be visible to people who aren't signed in."
 msgstr ""
 
@@ -20043,7 +20349,7 @@ msgstr ""
 msgid "This service isn’t configured as a compatible content service."
 msgstr "This service isn’t configured as a compatible content service."
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:586
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:587
 msgid "This should create a domain record at:"
 msgstr ""
 
@@ -20084,7 +20390,7 @@ msgstr "This topic's posts couldn't be loaded."
 msgid "This URL doesn’t publish valid matching identity information."
 msgstr "This URL doesn’t publish valid matching identity information."
 
-#: src/components/verification/VerificationCreatePrompt.tsx:94
+#: src/components/verification/VerificationCreatePrompt.tsx:380
 msgid "This user does not have a display name, and therefore cannot be verified."
 msgstr ""
 
@@ -20170,7 +20476,7 @@ msgid "This will irreversibly delete your Bluesky account <0>{currentHandle}</0>
 msgstr ""
 
 #. placeholder {0}: account.handle
-#: src/screens/Settings/Settings.tsx:712
+#: src/screens/Settings/Settings.tsx:730
 msgid "This will remove @{0} from the quick access list."
 msgstr ""
 
@@ -20201,7 +20507,7 @@ msgstr ""
 msgid "Threaded"
 msgstr ""
 
-#: src/Navigation.tsx:625
+#: src/Navigation.tsx:626
 msgid "Threads Preferences"
 msgstr ""
 
@@ -20337,8 +20643,8 @@ msgid "Top replies first"
 msgstr ""
 
 #: src/features/topics/components/ComposerTopic.tsx:163
-#: src/Navigation.tsx:797
-#: src/Navigation.tsx:802
+#: src/Navigation.tsx:806
+#: src/Navigation.tsx:811
 msgid "Topic"
 msgstr ""
 
@@ -20364,7 +20670,7 @@ msgstr "Topics"
 msgid "Topics aren't available yet"
 msgstr "Topics aren't available yet"
 
-#: src/Navigation.tsx:681
+#: src/Navigation.tsx:682
 #: src/screens/Settings/NetworkServicesSettings/AppViewTransfer/index.tsx:287
 #: src/screens/Settings/NetworkServicesSettings/AppViewTransfer/index.tsx:299
 #: src/screens/Settings/NetworkServicesSettings/index.tsx:53
@@ -20469,7 +20775,7 @@ msgstr ""
 msgid "Trust emerges from relationships, communities, and shared context, so we’re also enabling <0>trusted verifiers</0>: organizations that can directly issue verification."
 msgstr ""
 
-#: src/components/verification/VerificationAnnouncementIllustration.tsx:56
+#: src/components/verification/VerificationAnnouncementIllustration.tsx:55
 msgid "Trusted Verifier"
 msgstr "Trusted Verifier"
 
@@ -20576,7 +20882,7 @@ msgstr ""
 msgid "Type a number and leave the box to resize the section"
 msgstr "Type a number and leave the box to resize the section"
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:562
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:563
 msgid "Type:"
 msgstr ""
 
@@ -20633,11 +20939,11 @@ msgstr "Unable to load your account"
 msgid "Unable to resolve handle"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:558
+#: src/screens/Settings/Settings.tsx:576
 msgid "Unapply Pull Request"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:560
+#: src/screens/Settings/Settings.tsx:578
 msgid "Unapply Pull Request {currentChannel}"
 msgstr ""
 
@@ -20665,15 +20971,15 @@ msgstr "Unavailable on {sourceName}"
 #: src/components/moderation/BlockDialog.tsx:216
 #: src/components/moderation/BlockDialog.tsx:220
 #: src/screens/Messages/ConversationSettings/MemberMenu.tsx:227
-#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:208
-#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:409
-#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:471
+#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:210
+#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:411
+#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:473
 #: src/screens/ProfileList/components/Header.tsx:171
 #: src/screens/ProfileList/components/Header.tsx:178
 msgid "Unblock"
 msgstr ""
 
-#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:413
+#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:415
 msgctxt "action"
 msgid "Unblock"
 msgstr ""
@@ -20684,8 +20990,8 @@ msgstr "Unblock {displayName}"
 
 #: src/components/dms/ConvoMenu.tsx:284
 #: src/components/dms/ConvoMenu.tsx:288
-#: src/view/com/profile/ProfileMenu.tsx:520
-#: src/view/com/profile/ProfileMenu.tsx:526
+#: src/view/com/profile/ProfileMenu.tsx:564
+#: src/view/com/profile/ProfileMenu.tsx:570
 msgid "Unblock account"
 msgstr ""
 
@@ -20693,8 +20999,8 @@ msgstr ""
 msgid "Unblock account?"
 msgstr "Unblock account?"
 
-#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:200
-#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:464
+#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:202
+#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:466
 msgid "Unblock Account?"
 msgstr ""
 
@@ -20754,12 +21060,12 @@ msgid "Undo repost ({0, plural, one {# repost} other {# reposts}})"
 msgstr ""
 
 #. placeholder {0}: profile.handle
-#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:440
+#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:442
 msgid "Unfollow {0}"
 msgstr ""
 
-#: src/view/com/profile/ProfileMenu.tsx:371
-#: src/view/com/profile/ProfileMenu.tsx:380
+#: src/view/com/profile/ProfileMenu.tsx:381
+#: src/view/com/profile/ProfileMenu.tsx:390
 msgid "Unfollow account"
 msgstr ""
 
@@ -20792,7 +21098,7 @@ msgstr "Uninstalled."
 msgid "Unknown report reason"
 msgstr "Unknown report reason"
 
-#: src/components/verification/VerificationsDialog.tsx:227
+#: src/components/verification/VerificationSources.tsx:132
 msgid "Unknown verifier"
 msgstr ""
 
@@ -20848,8 +21154,8 @@ msgstr "Unmute {0}"
 
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:782
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:788
-#: src/view/com/profile/ProfileMenu.tsx:496
-#: src/view/com/profile/ProfileMenu.tsx:502
+#: src/view/com/profile/ProfileMenu.tsx:540
+#: src/view/com/profile/ProfileMenu.tsx:546
 msgid "Unmute account"
 msgstr ""
 
@@ -20935,8 +21241,8 @@ msgctxt "moderation-report-filter"
 msgid "Unread"
 msgstr "Unread"
 
-#: src/screens/Settings/Settings.tsx:525
-#: src/screens/Settings/Settings.tsx:527
+#: src/screens/Settings/Settings.tsx:543
+#: src/screens/Settings/Settings.tsx:545
 msgid "Unsnooze email reminder"
 msgstr ""
 
@@ -21030,8 +21336,8 @@ msgstr "Update in Lists"
 msgid "Update invite link"
 msgstr "Update invite link"
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:661
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:682
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:662
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:683
 msgid "Update to {domain}"
 msgstr ""
 
@@ -21068,24 +21374,24 @@ msgstr ""
 msgid "Upload a photo instead"
 msgstr ""
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:602
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:603
 msgid "Upload a text file to:"
 msgstr ""
 
-#: src/view/com/util/UserAvatar.tsx:495
-#: src/view/com/util/UserAvatar.tsx:498
+#: src/view/com/util/UserAvatar.tsx:499
+#: src/view/com/util/UserAvatar.tsx:502
 #: src/view/com/util/UserBanner.tsx:171
 #: src/view/com/util/UserBanner.tsx:174
 msgid "Upload from Camera"
 msgstr ""
 
-#: src/view/com/util/UserAvatar.tsx:512
+#: src/view/com/util/UserAvatar.tsx:516
 #: src/view/com/util/UserBanner.tsx:188
 msgid "Upload from Files"
 msgstr ""
 
-#: src/view/com/util/UserAvatar.tsx:506
 #: src/view/com/util/UserAvatar.tsx:510
+#: src/view/com/util/UserAvatar.tsx:514
 #: src/view/com/util/UserBanner.tsx:182
 #: src/view/com/util/UserBanner.tsx:186
 msgid "Upload from Library"
@@ -21121,7 +21427,7 @@ msgstr "Use another compatible image CDN"
 msgid "Use app passwords to sign in to other Bluesky clients without giving full access to your account or password."
 msgstr ""
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:693
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:694
 msgid "Use default provider"
 msgstr ""
 
@@ -21262,11 +21568,20 @@ msgstr ""
 msgid "Utils"
 msgstr "Utils"
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:568
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:569
 msgid "Value:"
 msgstr ""
 
-#: src/components/verification/VerificationCreatePrompt.tsx:40
+#: src/components/verification/VerificationRevokePrompt.tsx:33
+msgid "Verification allowed again"
+msgstr "Verification allowed again"
+
+#: src/components/verification/VerificationCreatePrompt.tsx:178
+msgid "Verification changed"
+msgstr "Verification changed"
+
+#: src/components/verification/VerificationCreatePrompt.tsx:182
+#: src/screens/VerificationQueue/QueueCard.tsx:73
 msgid "Verification failed, please try again."
 msgstr ""
 
@@ -21274,7 +21589,7 @@ msgstr ""
 msgid "Verification settings"
 msgstr ""
 
-#: src/Navigation.tsx:416
+#: src/Navigation.tsx:417
 #: src/screens/Moderation/VerificationSettings.tsx:34
 msgid "Verification Settings"
 msgstr ""
@@ -21287,18 +21602,57 @@ msgstr "Verifications"
 msgid "Verifications on Bluesky work differently than on other platforms. <0>Learn more here.</0>"
 msgstr ""
 
-#: src/components/verification/VerificationAnnouncementIllustration.tsx:62
+#: src/components/verification/VerificationRevokePrompt.tsx:33
+msgid "Verifications withdrawn"
+msgstr "Verifications withdrawn"
+
+#: src/components/verification/VerificationAnnouncementIllustration.tsx:64
 msgid "Verified Account"
 msgstr "Verified Account"
 
-#: src/components/verification/VerificationsDialog.tsx:107
+#: src/screens/VerificationQueue/QueueCard.tsx:116
+msgid "Verified as {verifiedAs}"
+msgstr "Verified as {verifiedAs}"
+
+#: src/components/verification/VerificationSources.tsx:41
 msgid "Verified by:"
 msgstr ""
 
-#: src/components/verification/VerificationCreatePrompt.tsx:85
-#: src/components/verification/VerificationCreatePrompt.tsx:87
-#: src/view/com/profile/ProfileMenu.tsx:454
-#: src/view/com/profile/ProfileMenu.tsx:457
+#: src/components/verification/VerificationSources.tsx:46
+msgid "Verified elsewhere by:"
+msgstr "Verified elsewhere by:"
+
+#: src/components/verification/VerificationCheckButton.tsx:125
+msgid "Verified elsewhere. View details"
+msgstr "Verified elsewhere. View details"
+
+#: src/screens/VerificationQueue/QueueCard.tsx:105
+msgid "Verified under the name {previously}"
+msgstr "Verified under the name {previously}"
+
+#: src/components/verification/VerificationCheckButton.tsx:121
+msgid "Verifier elsewhere. View details"
+msgstr "Verifier elsewhere. View details"
+
+#: src/components/verification/VerificationCheckButton.tsx:120
+msgid "Verifier for {brandName}. View details"
+msgstr "Verifier for {brandName}. View details"
+
+#: src/screens/VerificationQueue/index.tsx:134
+msgid "Verifiers disagree"
+msgstr "Verifiers disagree"
+
+#: src/screens/VerificationQueue/QueueCard.tsx:113
+msgid "Verifiers say different things about this account."
+msgstr "Verifiers say different things about this account."
+
+#: src/screens/VerificationQueue/QueueCard.tsx:111
+msgid "Verifiers say: {contradictions}"
+msgstr "Verifiers say: {contradictions}"
+
+#: src/components/verification/VerificationCreatePrompt.tsx:188
+#: src/view/com/profile/ProfileMenu.tsx:479
+#: src/view/com/profile/ProfileMenu.tsx:482
 msgid "Verify account"
 msgstr ""
 
@@ -21314,8 +21668,8 @@ msgctxt "action"
 msgid "Verify code"
 msgstr ""
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:663
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:684
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:664
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:685
 msgid "Verify DNS Record"
 msgstr ""
 
@@ -21348,12 +21702,12 @@ msgstr "Verify on {0}"
 msgid "Verify phone number"
 msgstr ""
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:664
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:686
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:665
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:687
 msgid "Verify Text File"
 msgstr ""
 
-#: src/components/verification/VerificationCreatePrompt.tsx:52
+#: src/components/verification/VerificationCreatePrompt.tsx:204
 msgid "Verify this account?"
 msgstr ""
 
@@ -21410,7 +21764,7 @@ msgid "Video by {authorName}"
 msgstr "Video by {authorName}"
 
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:481
+#: src/Navigation.tsx:482
 msgid "Video by @{0}"
 msgstr "Video by @{0}"
 
@@ -21418,7 +21772,7 @@ msgstr "Video by @{0}"
 msgid "Video failed to process"
 msgstr ""
 
-#: src/Navigation.tsx:870
+#: src/Navigation.tsx:879
 msgid "Video Feed"
 msgstr ""
 
@@ -21437,7 +21791,7 @@ msgstr ""
 msgid "Video Games"
 msgstr ""
 
-#: src/Navigation.tsx:494
+#: src/Navigation.tsx:495
 #: src/screens/PostInsights/index.tsx:72
 msgid "Video insights"
 msgstr "Video insights"
@@ -21498,7 +21852,7 @@ msgid "View {0}"
 msgstr "View {0}"
 
 #. placeholder {0}: profile.handle
-#: src/screens/Profile/Header/Shell.tsx:263
+#: src/screens/Profile/Header/Shell.tsx:265
 msgid "View {0}'s avatar"
 msgstr ""
 
@@ -21512,7 +21866,7 @@ msgid "View {0}'s profile"
 msgstr ""
 
 #. placeholder {0}: profile.displayName || sanitizeHandle(profile.handle)
-#: src/components/ProfileCard.tsx:146
+#: src/components/ProfileCard.tsx:147
 msgid "View {0}’s profile"
 msgstr "View {0}’s profile"
 
@@ -21532,7 +21886,7 @@ msgstr "View {name}'s profile"
 #: src/features/frontpages/components/FrontpageMasthead.tsx:46
 #: src/features/frontpages/legacy/NewsroomMasthead.tsx:60
 #: src/features/frontpages/legacy/NewsroomMasthead.tsx:76
-#: src/features/tiles/components/TileAuthor.tsx:168
+#: src/features/tiles/components/TileAuthor.tsx:164
 msgid "View {name}’s profile"
 msgstr "View {name}’s profile"
 
@@ -21597,7 +21951,7 @@ msgstr "View article"
 msgid "View author profile"
 msgstr "View author profile"
 
-#: src/components/ProfileHoverCard/index.web.tsx:513
+#: src/components/ProfileHoverCard/index.web.tsx:517
 msgid "View blocked user's profile"
 msgstr ""
 
@@ -21684,18 +22038,18 @@ msgstr "View photo"
 msgid "View post"
 msgstr ""
 
-#: src/components/ProfileHoverCard/index.web.tsx:499
-#: src/components/ProfileHoverCard/index.web.tsx:519
-#: src/components/ProfileHoverCard/index.web.tsx:546
+#: src/components/ProfileHoverCard/index.web.tsx:502
+#: src/components/ProfileHoverCard/index.web.tsx:523
+#: src/components/ProfileHoverCard/index.web.tsx:550
 #: src/features/frontpages/editorial/index.tsx:600
 #: src/screens/Atmosphere/components/AppCard/index.tsx:96
 #: src/view/com/posts/PostFeedErrorMessage.tsx:181
-#: src/view/com/util/PostMeta.tsx:98
-#: src/view/com/util/PostMeta.tsx:126
+#: src/view/com/util/PostMeta.tsx:100
+#: src/view/com/util/PostMeta.tsx:128
 msgid "View profile"
 msgstr ""
 
-#: src/screens/Profile/Header/Shell.tsx:169
+#: src/screens/Profile/Header/Shell.tsx:171
 msgid "View profile banner"
 msgstr "View profile banner"
 
@@ -21748,7 +22102,7 @@ msgstr "View the invite link for this group chat"
 msgid "View the labeling service provided by @{0}"
 msgstr ""
 
-#: src/components/verification/VerificationCheckButton.tsx:103
+#: src/components/verification/VerificationCheckButton.tsx:126
 msgid "View this user's verifications"
 msgstr ""
 
@@ -21787,7 +22141,7 @@ msgstr ""
 msgid "View your muted accounts"
 msgstr ""
 
-#: src/components/verification/VerificationCheckButton.tsx:102
+#: src/components/verification/VerificationCheckButton.tsx:115
 msgid "View your verifications"
 msgstr ""
 
@@ -21834,7 +22188,7 @@ msgid "Visit site on {0}"
 msgstr "Visit site on {0}"
 
 #. placeholder {0}: sanitizeDisplayName( profile.displayName || profile.handle, moderation.ui('displayName'), )
-#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:351
+#: src/screens/Profile/Header/ProfileHeaderStandard.tsx:353
 msgid "Visit the {0} frontpage"
 msgstr "Visit the {0} frontpage"
 
@@ -22237,6 +22591,10 @@ msgstr "What do you want to call your Starter Pack?"
 msgid "What is the Atmosphere?"
 msgstr "What is the Atmosphere?"
 
+#: src/components/verification/VerificationCreatePrompt.tsx:239
+msgid "What is this account?"
+msgstr "What is this account?"
+
 #: src/features/newsFeed/components/SetupTopics.tsx:165
 #: src/features/newsFeed/legacy/SetupTopics.tsx:96
 msgid "What kinds of stories"
@@ -22250,6 +22608,10 @@ msgstr "What should your news feed cover?"
 #: src/features/frontpages/editorial/Section.tsx:647
 msgid "What this section covers"
 msgstr "What this section covers"
+
+#: src/components/verification/VerificationRevokePrompt.tsx:51
+msgid "What verifiers for {brandName} said about this account counts again."
+msgstr "What verifiers for {brandName} said about this account counts again."
 
 #: src/screens/Settings/components/AccountFootprintDialog/index.tsx:98
 #: src/screens/Settings/components/AccountFootprintDialog/index.tsx:104
@@ -22430,6 +22792,19 @@ msgstr "With no outlets ticked, this interest shows nothing."
 msgid "With you"
 msgstr "With you"
 
+#: src/components/verification/VerificationRevokePrompt.tsx:55
+msgid "Withdraw"
+msgstr "Withdraw"
+
+#: src/view/com/profile/ProfileMenu.tsx:493
+#: src/view/com/profile/ProfileMenu.tsx:500
+msgid "Withdraw all verifications"
+msgstr "Withdraw all verifications"
+
+#: src/components/verification/VerificationRevokePrompt.tsx:47
+msgid "Withdraw all verifications of this account?"
+msgstr "Withdraw all verifications of this account?"
+
 #: src/features/news/explore/components/ExploreLocationPicker.tsx:39
 #: src/features/news/explore/components/ExploreLocationPicker.tsx:56
 #: src/features/news/explore/sections.ts:155
@@ -22534,9 +22909,13 @@ msgstr ""
 msgid "Yesterday"
 msgstr ""
 
-#: src/components/verification/VerifierDialog.tsx:57
+#: src/components/verification/VerifierDialog.tsx:71
 msgid "You are a trusted verifier"
 msgstr ""
+
+#: src/components/verification/VerifierDialog.tsx:74
+msgid "You are a verifier elsewhere"
+msgstr "You are a verifier elsewhere"
 
 #. placeholder {0}: BRAND.name
 #: src/ageAssurance/components/NoAccessScreen.tsx:200
@@ -22594,15 +22973,19 @@ msgstr ""
 msgid "You are now live!"
 msgstr ""
 
-#: src/components/verification/VerificationsDialog.tsx:67
+#: src/components/verification/VerificationsDialog.tsx:66
 msgid "You are verified"
 msgstr ""
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:461
+#: src/components/verification/RenameWarning.tsx:38
+msgid "You are verified. If you change your name or handle, your check mark is paused until a verifier for {brandName} confirms your account again. Emoji, spaces and capitalization in your name do not matter."
+msgstr "You are verified. If you change your name or handle, your check mark is paused until a verifier for {brandName} confirms your account again. Emoji, spaces and capitalization in your name do not matter."
+
+#: src/screens/Profile/Header/EditProfileDialog.tsx:457
 msgid "You are verified. You will lose your verification status if you change your display name. <0>Learn more.</0>"
 msgstr ""
 
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:316
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:314
 msgid "You are verified. You will lose your verification status if you change your handle. <0>Learn more.</0>"
 msgstr ""
 
@@ -22943,7 +23326,7 @@ msgstr "You own this chat"
 msgid "You previously deactivated @{0}."
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:455
+#: src/screens/Settings/Settings.tsx:473
 msgid "You probably want to restart the app now."
 msgstr ""
 
@@ -22984,7 +23367,7 @@ msgstr "You requested to join"
 msgid "You will be eligible to appear in this Starter Pack again."
 msgstr "You will be eligible to appear in this Starter Pack again."
 
-#: src/screens/Settings/Settings.tsx:347
+#: src/screens/Settings/Settings.tsx:365
 #: src/view/shell/desktop/LeftNav.tsx:278
 msgid "You will be signed out of all your accounts."
 msgstr ""
@@ -23341,7 +23724,7 @@ msgid "Your content was restored"
 msgstr "Your content was restored"
 
 #. placeholder {0}: sanitizeHandle(currentAccount?.handle || '', '@')
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:648
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:649
 msgid "Your current handle <0>{0}</0> will automatically remain reserved for you. You can switch back to it at any time from this account."
 msgstr ""
 
@@ -23402,7 +23785,7 @@ msgid "Your following feed is empty! Follow more users to see what's happening."
 msgstr ""
 
 #. placeholder {0}: createFullHandle(subdomain, host)
-#: src/screens/Settings/components/ChangeHandleDialog.tsx:353
+#: src/screens/Settings/components/ChangeHandleDialog.tsx:352
 msgid "Your full handle will be <0>@{0}</0>"
 msgstr ""
 
@@ -23420,7 +23803,7 @@ msgstr "Your hosting provider is detected automatically from the username you en
 
 #: src/features/newsFeed/components/interests/NewsInterestsSetup.tsx:141
 #: src/features/newsFeed/components/NewsFeedRightRail.tsx:106
-#: src/Navigation.tsx:769
+#: src/Navigation.tsx:778
 #: src/screens/Search/modules/ExploreInterestsCard.tsx:62
 #: src/screens/Settings/ContentAndMediaSettings.tsx:123
 #: src/screens/Settings/ContentAndMediaSettings.tsx:126
@@ -23445,7 +23828,7 @@ msgstr "Your last renewal payment didn’t go through."
 msgid "Your links changed in another app. Please try again."
 msgstr "Your links changed in another app. Please try again."
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:331
+#: src/screens/Profile/Header/EditProfileDialog.tsx:328
 msgid "Your links changed in another app. Reload your links to continue."
 msgstr "Your links changed in another app. Reload your links to continue."
 
@@ -23465,6 +23848,10 @@ msgstr "Your minis could not be loaded."
 #: src/components/dialogs/MutedWords.tsx:380
 msgid "Your muted words"
 msgstr ""
+
+#: src/components/verification/VerificationsDialog.tsx:99
+msgid "Your name or handle has changed since you were verified, so your check mark is paused. {brandName}'s verifiers can see this and confirm your account again."
+msgstr "Your name or handle has changed since you were verified, so your check mark is paused. {brandName}'s verifiers can see this and confirm your account again."
 
 #: src/screens/Messages/components/InviteLinkDialog.tsx:209
 msgid "Your name, avatar, the name of the group chat, and the number of members will be visible to everyone."
@@ -23489,7 +23876,7 @@ msgstr "Your note:"
 msgid "Your other feeds will stay as they are. This change syncs with your account, and you can unpin or reorder the feed anytime."
 msgstr "Your other feeds will stay as they are. This change syncs with your account, and you can unpin or reorder the feed anytime."
 
-#: src/screens/Profile/Header/EditProfileDialog.tsx:597
+#: src/screens/Profile/Header/EditProfileDialog.tsx:594
 msgid "Your other profile changes will be kept."
 msgstr "Your other profile changes will be kept."
 
@@ -23579,7 +23966,7 @@ msgstr "Your renewal payment is being processed."
 msgid "Your reply was sent"
 msgstr ""
 
-#: src/Navigation.tsx:378
+#: src/Navigation.tsx:379
 #: src/screens/ModerationInbox/Report.tsx:113
 msgid "Your report"
 msgstr "Your report"
@@ -23636,7 +24023,7 @@ msgstr "Your subscription will not renew"
 
 #: src/features/frontpages/editorial/index.tsx:667
 #: src/features/supplements/SupplementsScreen.tsx:45
-#: src/Navigation.tsx:320
+#: src/Navigation.tsx:321
 msgid "Your supplements"
 msgstr "Your supplements"
 
@@ -23648,6 +24035,6 @@ msgstr "Your thread has empty posts that will be skipped. The remaining posts wi
 msgid "Your username and password will be shared with <0>{host}</0>. If you don’t recognize this provider, double-check your username."
 msgstr "Your username and password will be shared with <0>{host}</0>. If you don’t recognize this provider, double-check your username."
 
-#: src/components/verification/VerificationsDialog.tsx:68
+#: src/components/verification/VerificationsDialog.tsx:67
 msgid "Your verifications"
 msgstr ""

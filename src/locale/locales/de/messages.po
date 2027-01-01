@@ -18793,3 +18793,15 @@ msgstr "Gerade nicht prüfbar"
 
 msgid "Checking…"
 msgstr "Wird geprüft …"
+
+msgid "Your settings are missing"
+msgstr "Deine Einstellungen fehlen"
+
+msgid "Your provider doesn’t share them with this kind of sign-in. Your muted words, filters and saved feeds don’t apply until you sign in with your password."
+msgstr "Dein Anbieter gibt sie bei dieser Art der Anmeldung nicht heraus. Deine stummgeschalteten Wörter, Filter und gespeicherten Feeds gelten erst, wenn du dich mit deinem Passwort anmeldest."
+
+msgid "Your provider doesn’t share your settings with this kind of sign-in. Muted words, filters and saved feeds don’t apply, and changes can’t be saved."
+msgstr "Dein Anbieter gibt deine Einstellungen bei dieser Art der Anmeldung nicht heraus. Stummgeschaltete Wörter, Filter und gespeicherte Feeds gelten nicht, und Änderungen lassen sich nicht speichern."
+
+msgid "Sign in with password"
+msgstr "Mit Passwort anmelden"

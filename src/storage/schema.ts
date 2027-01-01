@@ -198,6 +198,12 @@ export type Account = {
   lastSelectedHomeFeed?: string
 
   /**
+   * The host keeps the preferences from OAuth sessions, and the person was told
+   * so - see `#/features/refusedPreferences`.
+   */
+  preferencesRefused?: boolean
+
+  /**
    * Recently selected GIFs in the GIF picker. Most recent first, capped at 20.
    */
   recentGifs?: Gif[]

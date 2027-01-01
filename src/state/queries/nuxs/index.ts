@@ -23,7 +23,9 @@ export function useNuxs():
       status: 'loading' | 'error'
     } {
   const {data, isSuccess, isError} = usePreferencesQuery()
-  const status = isSuccess ? 'ready' : isError ? 'error' : 'loading'
+  /* Without the real preferences, nobody knows what was seen already */
+  const status =
+    isError || data?.isRefused ? 'error' : isSuccess ? 'ready' : 'loading'
 
   if (status === 'ready') {
     const nuxs = data?.bskyAppState?.nuxs

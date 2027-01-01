@@ -12,6 +12,11 @@ export type UsePreferencesQueryResponse = Omit<
    */
   threadViewPrefs: ThreadViewPreferences
   userAge: number | undefined
+  /**
+   * The host refused the real preferences, and these are older ones or
+   * defaults - see `#/features/refusedPreferences`.
+   */
+  isRefused?: boolean
 }
 
 export type ThreadViewPreferences = {

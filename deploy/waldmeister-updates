@@ -1,0 +1,94 @@
+#!/usr/bin/env bash
+# Puts a version of the app on updates.waldmeister.eu, sent by GitHub Actions.
+#
+# This is the only command its SSH key may run (see setup-updates.sh):
+#   publish <platform>/<arch>/<channel>     .tar with info.json and the app on stdin
+#   promote <platform>/<arch> <from> <to>   the version of one channel in another
+#
+# Each channel is a directory with info.json and the files it names. Nothing in
+# info.json depends on the channel, so promoting a version is copying it.
+set -euo pipefail
+
+ROOT=${UPDATES_ROOT:-/var/www/updates.waldmeister.eu}
+# Downloads of the version before may still be running
+KEEP=2
+MAX_BYTES=$((500 * 1000 * 1000))
+
+fail() {
+  echo "error: $*" >&2
+  exit 1
+}
+
+valid_base() { [[ "$1" =~ ^[a-z0-9]+/[a-z0-9_]+$ ]] || fail "invalid platform: $1"; }
+valid_channel() { [[ "$1" =~ ^(latest|beta|alpha)$ ]] || fail "invalid channel: $1"; }
+
+number() { sed -nE 's/^ *"versionCode": *([0-9]+),?$/\1/p' "$1"; }
+file_of() { sed -nE 's/^ *"file": *"([A-Za-z0-9._-]+)",?$/\1/p' "$1"; }
+
+# Moves what is in $1 into channel $2. info.json goes last, so that it never
+# names a file that is not there yet.
+install_version() {
+  local from=$1 channel=$2 file code current
+  file=$(file_of "$from/info.json")
+  code=$(number "$from/info.json")
+  [[ "$file" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*\.(apk|ipa)$ && "$code" =~ ^[0-9]+$ ]] ||
+    fail "info.json names no file or version"
+  [[ -f "$from/$file" && ! -L "$from/$file" ]] || fail "no such file: $file"
+  if [[ -f "$channel/info.json" ]]; then
+    current=$(number "$channel/info.json")
+    if ((code == current)); then
+      # So that a failed workflow can run again
+      echo "already there: $code"
+      return
+    fi
+    ((code > current)) || fail "the channel already has $current, which is newer than $code"
+  fi
+  chmod 644 "$from/$file" "$from/info.json"
+  # Older ones go first below, and the archive has times of its own
+  touch "$from/$file"
+  mkdir -p "$channel"
+  mv -f "$from/$file" "$channel/$file"
+  mv -f "$from/info.json" "$channel/info.json"
+  # An address that stays, for the first installation by hand
+  ln -s "$file" "$from/link"
+  mv -fT "$from/link" "$channel/waldmeister.${file##*.}"
+  find "$channel" -maxdepth 1 -type f ! -name info.json -printf '%T@ %f\n' |
+    sort -rn | tail -n "+$((KEEP + 1))" | cut -d' ' -f2- |
+    while read -r old; do
+      [[ "$old" == "$file" ]] || rm -f -- "$channel/$old"
+    done
+  echo "published: $code ($file)"
+}
+
+read -r action first second third rest <<<"${SSH_ORIGINAL_COMMAND:-$*}" || true
+[[ -z "${rest:-}" ]] || fail "too many arguments"
+
+umask 022
+exec 9>"$ROOT/.lock"
+flock -w 60 9 || fail "another upload is running"
+# On the same disk, so that moving a file into place is atomic
+incoming=$(mktemp -d "$ROOT/.incoming.XXXXXX")
+trap 'rm -rf "$incoming"' EXIT
+
+case "${action:-}" in
+  publish)
+    [[ -z "${second:-}" && "${first:-}" == */*/* ]] || fail "usage: publish <platform>/<arch>/<channel>"
+    valid_base "${first%/*}"
+    valid_channel "${first##*/}"
+    head -c "$MAX_BYTES" | tar -xf - --no-same-owner -C "$incoming"
+    [[ -f "$incoming/info.json" && ! -L "$incoming/info.json" ]] || fail "no info.json"
+    install_version "$incoming" "$ROOT/$first"
+    ;;
+  promote)
+    valid_base "${first:-}"
+    valid_channel "${second:-}"
+    valid_channel "${third:-}"
+    source="$ROOT/$first/$second"
+    [[ -f "$source/info.json" ]] || fail "$second has no version yet"
+    cp -- "$source/info.json" "$source/$(file_of "$source/info.json")" "$incoming/"
+    install_version "$incoming" "$ROOT/$first/$third"
+    ;;
+  *)
+    fail "usage: publish <platform>/<arch>/<channel> | promote <platform>/<arch> <from> <to>"
+    ;;
+esac

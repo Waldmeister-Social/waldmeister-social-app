@@ -1,5 +1,7 @@
 # Deploying waldmeister.eu
 
+The server for updates of the app has a section [of its own](#updateswaldmeistereu).
+
 Every push to `eurosky/fork` runs `.github/workflows/deploy-server.yml`:
 
 1. GitHub builds the web app and `bskyweb` (which embeds it) and smoke-tests the
@@ -63,3 +65,58 @@ sudo -u waldmeister-deploy waldmeister-deploy rollback      # previous release
   then `sudo systemctl restart waldmeister`
 - After changing `waldmeister-deploy`, `waldmeister.service` or
   `setup-server.sh`, run the setup script again. Deploys do not update them.
+
+## updates.waldmeister.eu
+
+Serves the versions of the Android app, one directory per channel:
+
+```
+/android/arm64/latest/info.json        newest stable version
+/android/arm64/latest/waldmeister.apk  the same as a file, for the first installation
+/android/arm64/beta/...
+/android/arm64/alpha/...               name and password needed
+```
+
+These are static files. "Android release" and "Android promote" (see
+[docs/android.md](../docs/android.md)) put them there over SSH, with a user and key of their
+own that can run `waldmeister-updates` and nothing else.
+
+### Setup
+
+1. Point `updates.waldmeister.eu` at the server in the DNS.
+2. On the server, in an up-to-date checkout:
+
+   ```bash
+   ssh-keygen -t ed25519 -N '' -C github-updates -f ~/github-updates
+   sudo ./deploy/setup-updates.sh "$(cat ~/github-updates.pub)"
+
+   sudo cp deploy/updates.nginx.conf /etc/nginx/sites-available/updates.waldmeister.eu
+   sudo ln -s ../sites-available/updates.waldmeister.eu /etc/nginx/sites-enabled/
+   sudo nginx -t && sudo systemctl reload nginx
+   sudo certbot --nginx --redirect -d updates.waldmeister.eu
+   ```
+
+   Create alpha users only after the certificate, so that no password travels unencrypted.
+   If sshd has an `AllowUsers` list, add `waldmeister-updates` to it.
+3. On GitHub, add to the environment `android-release`:
+
+   | Kind     | Name                  | Value                                                    |
+   | -------- | --------------------- | -------------------------------------------------------- |
+   | Secret   | `UPDATES_SSH_KEY`     | content of `~/github-updates` (then delete the file)     |
+   | Variable | `UPDATES_HOST`        | as `DEPLOY_HOST`                                         |
+   | Variable | `UPDATES_KNOWN_HOSTS` | as `DEPLOY_KNOWN_HOSTS`                                  |
+   | Variable | `UPDATES_PORT`        | as `DEPLOY_PORT`, only if the SSH port is not 22         |
+
+### Who gets alpha versions
+
+```bash
+sudo waldmeister-alpha-user add elias      # asks for a password, also to change it
+sudo waldmeister-alpha-user remove elias
+sudo waldmeister-alpha-user list
+```
+
+Changes apply at once. Everyone gets a name of their own, so one can be removed without a new
+password for the others.
+
+After changing `waldmeister-updates`, `waldmeister-alpha-user` or `setup-updates.sh`, run the
+setup script again.

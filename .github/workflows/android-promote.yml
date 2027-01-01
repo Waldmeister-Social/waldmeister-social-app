@@ -1,0 +1,53 @@
+---
+name: Android promote
+
+# Gives the version of one update channel to another, as the very same file. See
+# docs/android.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      from:
+        description: Channel that has the version
+        type: choice
+        options: [beta, alpha]
+        default: beta
+      to:
+        description: Channel that gets it (latest is stable)
+        type: choice
+        options: [latest, beta]
+        default: latest
+
+concurrency:
+  group: android-release
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  promote:
+    name: Promote
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: android-release
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+
+      - name: Promote
+        env:
+          SSH_KEY: ${{ secrets.UPDATES_SSH_KEY }}
+          KNOWN_HOSTS: ${{ vars.UPDATES_KNOWN_HOSTS }}
+          HOST: ${{ vars.UPDATES_HOST }}
+          PORT: ${{ vars.UPDATES_PORT || '22' }}
+          FROM: ${{ inputs.from }}
+          TO: ${{ inputs.to }}
+        run: |
+          set -euo pipefail
+          scripts/updates-server.sh promote android/arm64 "$FROM" "$TO" \
+            < /dev/null | tee -a "$GITHUB_STEP_SUMMARY"

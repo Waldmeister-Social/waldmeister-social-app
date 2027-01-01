@@ -5,7 +5,7 @@
 | Application ID | `eu.waldmeister.app` | `eu.waldmeister.app.pr` |
 | Icon | white mark on green | white mark on red, with the number |
 | Built by | `android-release.yml`, by hand | `android-pr.yml`, for every pull request |
-| Distributed as | prerelease on GitHub | QR code in a comment |
+| Distributed as | update in the app | QR code in a comment |
 
 Both workflows build on GitHub's own runners with
 `.github/actions/build-android-apk`, for arm64 only. No Expo account is involved.
@@ -27,9 +27,38 @@ of the Expo template.
 
 ## Releasing
 
-Actions > "Android release" > "Run workflow", on the default branch. The APK appears under
-"Releases". Its version code is the number of the run, so later ones always update earlier
-ones.
+Actions > "Android release" > "Run workflow", on the default branch, with a channel and what
+is new. The version code is the number of the run, so later ones always update earlier ones.
+
+| Channel in the app | On the server | How a version gets there |
+| --- | --- | --- |
+| Stable | `latest` | "Android promote", from beta |
+| Beta | `beta` | "Android release", also a prerelease on GitHub |
+| Alpha | `alpha` | "Android release", needs a name and password |
+
+"Android promote" does not build again: people get the very file that was tried out in beta.
+
+Alpha keeps the finished app to invited people. It is no secret otherwise: the source is
+public, and so are the unsigned build and the log of the workflow.
+
+## Updates in the app
+
+`src/features/appUpdate` reads `https://updates.waldmeister.eu/android/arm64/<channel>/info.json`
+once a day, and when asked to under Settings > About. Setup of the server:
+[deploy/README.md](../deploy/README.md#updateswaldmeistereu).
+
+- Beta also gets stable versions, and alpha gets all, whichever is newest.
+- The app downloads the APK and hands it to Android, which asks for confirmation. Android
+  only accepts a higher version code and the same key, so the server alone cannot bring in
+  another app.
+- After a change to a more stable channel, nothing comes until that one is ahead of the
+  installed version. Android does not go back.
+- "Not now" puts a version off until the next one, unless it was released as urgent.
+- The alpha password is stored on the phone and sent to the alpha directory only.
+- Builds of pull requests have no updates.
+
+Nobody gets the first version with this by itself. It has to be installed by hand once:
+`https://updates.waldmeister.eu/android/arm64/latest/waldmeister.apk`.
 
 ## Pull request builds
 

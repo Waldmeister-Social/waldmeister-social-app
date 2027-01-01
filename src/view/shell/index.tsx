@@ -48,6 +48,7 @@ import {NoAccessScreen} from '#/ageAssurance/components/NoAccessScreen'
 import {RedirectOverlay} from '#/ageAssurance/components/RedirectOverlay'
 import {PassiveAnalytics} from '#/analytics/PassiveAnalytics'
 import {IS_ANDROID, IS_IOS, IS_LIQUID_GLASS} from '#/env'
+import {AppUpdateNotice} from '#/features/appUpdate'
 import {AppViewFailoverPrompt} from '#/features/appView/FailoverPrompt'
 import {PetCompanion} from '#/features/petCompanion'
 import {RoutesContainer, TabsNavigator} from '#/Navigation'
@@ -123,6 +124,7 @@ function ShellInner() {
       <NuxDialogs />
       <GlobalReportDialog />
       <AppViewFailoverPrompt />
+      <AppUpdateNotice />
       <GlobalAtmosphereFirstActionWelcomeDialog />
 
       {/* Until policy update has been completed by the user, don't render anything that is portaled */}

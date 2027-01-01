@@ -1,11 +1,24 @@
 ---
 name: Android release
 
-# Builds the app and publishes the APK as a prerelease on GitHub. See
-# docs/android.md.
+# Builds the app and puts it in an update channel. Beta versions also become a
+# prerelease on GitHub. See docs/android.md.
 
 on:
   workflow_dispatch:
+    inputs:
+      channel:
+        description: Who gets it. "Android promote" makes a beta version stable
+        type: choice
+        options: [beta, alpha]
+        default: beta
+      notes:
+        description: What is new, shown in the app
+        type: string
+      urgent:
+        description: Ask again every day until it is installed
+        type: boolean
+        default: false
 
 concurrency:
   group: android-release
@@ -50,6 +63,11 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: unsigned-apk
@@ -73,14 +91,36 @@ jobs:
           "$apksigner" verify --print-certs app-release.apk
           mv app-release.apk "waldmeister-$VERSION-$GITHUB_RUN_NUMBER.apk"
 
-      - name: Publish
+      - name: Publish in the channel
+        env:
+          SSH_KEY: ${{ secrets.UPDATES_SSH_KEY }}
+          KNOWN_HOSTS: ${{ vars.UPDATES_KNOWN_HOSTS }}
+          HOST: ${{ vars.UPDATES_HOST }}
+          PORT: ${{ vars.UPDATES_PORT || '22' }}
+          VERSION: ${{ needs.build.outputs.version }}
+          CHANNEL: ${{ inputs.channel }}
+          NOTES: ${{ inputs.notes }}
+          URGENT: ${{ inputs.urgent }}
+        run: |
+          set -euo pipefail
+          apk="waldmeister-$VERSION-$GITHUB_RUN_NUMBER.apk"
+          scripts/android-update-info.sh "$apk" "$VERSION" "$GITHUB_RUN_NUMBER" | tee info.json
+          tar -cf update.tar info.json "$apk"
+          scripts/updates-server.sh publish "android/arm64/$CHANNEL" < update.tar
+
+      - name: Publish on GitHub
+        # The repo is public, and alpha is not
+        if: inputs.channel == 'beta'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           VERSION: ${{ needs.build.outputs.version }}
+          NOTES: ${{ inputs.notes }}
         run: |
           gh release create "android-$VERSION-$GITHUB_RUN_NUMBER" \
             "waldmeister-$VERSION-$GITHUB_RUN_NUMBER.apk" \
             --target "$GITHUB_SHA" --prerelease \
             --title "Waldmeister für Android $VERSION ($GITHUB_RUN_NUMBER)" \
-            --notes "Testversion. APK auf dem Handy herunterladen und öffnen. Eine ältere Version wird dabei aktualisiert, die Anmeldung bleibt erhalten."
+            --notes "$NOTES
+
+          Testversion. Die App aktualisiert sich selbst, wenn unter Einstellungen > Über der Kanal Beta gewählt ist. Sonst die APK auf dem Handy herunterladen und öffnen. Die Anmeldung bleibt erhalten."

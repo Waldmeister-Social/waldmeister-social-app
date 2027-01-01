@@ -31,8 +31,9 @@ export async function getDefaultPreferences(): Promise<BskyPreferences> {
     ...preferences,
     /* Fixed IDs, or the home tabs would be new ones after every fetch */
     savedFeeds: [
-      {...TIMELINE_SAVED_FEED, id: 'default-following'},
+      /* First, as such a host may refuse the timeline as well */
       {...FU_SAVED_FEED, id: 'default-for-you'},
+      {...TIMELINE_SAVED_FEED, id: 'default-following'},
     ],
   }
 }

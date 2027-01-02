@@ -389,6 +389,13 @@ msgstr ""
 msgid "{0} (default)"
 msgstr "{0} (default)"
 
+#. placeholder {0}: BRAND.name
+#. placeholder {1}: update.version
+#. placeholder {2}: update.versionCode
+#: src/features/appUpdate/AppUpdatePrompt.tsx:89
+msgid "{0} {1} ({2}) is ready. The download is {size}."
+msgstr "{0} {1} ({2}) is ready. The download is {size}."
+
 #. placeholder {0}: home.name
 #. placeholder {1}: home.score ?? 0
 #. placeholder {2}: away.name
@@ -666,7 +673,7 @@ msgstr "{0}/{imageCount}"
 #. placeholder {0}: UNREAD_REQUEST_CAP - 1
 #. placeholder {0}: i18n.number(UNREAD_NOTIFICATION_CAP - 1)
 #: src/screens/Messages/components/InboxRequests.tsx:55
-#: src/screens/Settings/components/SettingsList.tsx:328
+#: src/screens/Settings/components/SettingsList.tsx:329
 #: src/view/shell/desktop/LeftNav.tsx:742
 #: src/view/shell/Drawer.tsx:813
 msgid "{0}+"
@@ -1565,7 +1572,7 @@ msgstr "{unnamed, plural, one {{first} and # more covered this} other {{first} a
 msgid "{unnamed, plural, one {{first}, {second} and # more covered this} other {{first}, {second} and # more covered this}}"
 msgstr "{unnamed, plural, one {{first}, {second} and # more covered this} other {{first}, {second} and # more covered this}}"
 
-#: src/screens/Settings/Settings.tsx:211
+#: src/screens/Settings/Settings.tsx:213
 #: src/view/shell/Drawer.tsx:828
 msgid "{unreadCount, plural, one {# unread update} other {# unread updates}}"
 msgstr "{unreadCount, plural, one {# unread update} other {# unread updates}}"
@@ -2021,9 +2028,9 @@ msgid "A verifier wanted to check these accounts again by now. They keep their c
 msgstr "A verifier wanted to check these accounts again by now. They keep their check mark in the meantime."
 
 #: src/Navigation.tsx:786
-#: src/screens/Settings/AboutSettings.tsx:87
-#: src/screens/Settings/Settings.tsx:323
-#: src/screens/Settings/Settings.tsx:326
+#: src/screens/Settings/AboutSettings.tsx:88
+#: src/screens/Settings/Settings.tsx:325
+#: src/screens/Settings/Settings.tsx:328
 msgid "About"
 msgstr ""
 
@@ -2085,8 +2092,8 @@ msgid "Access requested! The group owner will review your request."
 msgstr "Access requested! The group owner will review your request."
 
 #: src/screens/Settings/AccessibilitySettings.tsx:46
-#: src/screens/Settings/Settings.tsx:301
-#: src/screens/Settings/Settings.tsx:304
+#: src/screens/Settings/Settings.tsx:303
+#: src/screens/Settings/Settings.tsx:306
 msgid "Accessibility"
 msgstr ""
 
@@ -2100,8 +2107,8 @@ msgstr ""
 #: src/screens/ModerationInbox/components/hooks/useSubjectPreviewProfile.ts:23
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/AccountSubjectPreview.tsx:74
 #: src/screens/Settings/AccountSettings.tsx:71
-#: src/screens/Settings/Settings.tsx:192
-#: src/screens/Settings/Settings.tsx:195
+#: src/screens/Settings/Settings.tsx:194
+#: src/screens/Settings/Settings.tsx:197
 msgid "Account"
 msgstr ""
 
@@ -2134,8 +2141,8 @@ msgctxt "toast"
 msgid "Account followed"
 msgstr ""
 
-#: src/screens/Login/OAuthSignin.tsx:99
-#: src/screens/Login/OAuthSignin.tsx:105
+#: src/screens/Login/OAuthSignin.tsx:107
+#: src/screens/Login/OAuthSignin.tsx:113
 msgid "Account handle"
 msgstr "Account handle"
 
@@ -2167,11 +2174,11 @@ msgstr ""
 msgid "Account Muted by List"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:698
+#: src/screens/Settings/Settings.tsx:700
 msgid "Account options"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:733
+#: src/screens/Settings/Settings.tsx:735
 msgid "Account removed from quick access"
 msgstr ""
 
@@ -2242,6 +2249,10 @@ msgstr "Action reversed"
 #: src/screens/ModerationInbox/components/util/reportActionLabel.ts:51
 msgid "Action taken"
 msgstr "Action taken"
+
+#: src/features/appUpdate/AppUpdateSettings.tsx:117
+msgid "Active"
+msgstr "Active"
 
 #. placeholder {0}: nav.index
 #. placeholder {1}: nav.previous
@@ -2404,8 +2415,8 @@ msgstr "Add an interest"
 msgid "Add an interest for each slice of the news you follow, like tech from anywhere, or everything from Belgian outlets."
 msgstr "Add an interest for each slice of the news you follow, like tech from anywhere, or everything from Belgian outlets."
 
-#: src/screens/Settings/Settings.tsx:636
-#: src/screens/Settings/Settings.tsx:639
+#: src/screens/Settings/Settings.tsx:638
+#: src/screens/Settings/Settings.tsx:641
 #: src/view/shell/desktop/LeftNav.tsx:402
 #: src/view/shell/desktop/LeftNav.tsx:405
 msgid "Add another account"
@@ -2722,6 +2733,10 @@ msgstr ""
 msgid "AET"
 msgstr "AET"
 
+#: src/features/appUpdate/ChannelPrompt.tsx:93
+msgid "After a change to a more stable channel, the next update comes once that channel is newer than your version."
+msgstr "After a change to a more stable channel, the next update comes once that channel is newer than your version."
+
 #: src/components/ageAssurance/AgeAssuranceBadge.tsx:42
 msgid "Age Assurance"
 msgstr ""
@@ -2909,6 +2924,19 @@ msgstr ""
 #: src/screens/Settings/AppPasswords.tsx:202
 msgid "Allows access to direct messages"
 msgstr ""
+
+#. Name of an app update channel
+#: src/features/appUpdate/ChannelPrompt.tsx:20
+msgid "Alpha"
+msgstr "Alpha"
+
+#: src/features/appUpdate/AppUpdateSettings.tsx:131
+msgid "Alpha access"
+msgstr "Alpha access"
+
+#: src/features/appUpdate/AppUpdateSettings.tsx:128
+msgid "Alpha access: {text}"
+msgstr "Alpha access: {text}"
 
 #: src/screens/Login/ForgotPasswordForm.tsx:178
 #: src/screens/Settings/components/ChangePasswordDialog.tsx:231
@@ -3321,8 +3349,8 @@ msgstr "Appeal under review"
 
 #: src/Navigation.tsx:648
 #: src/screens/Settings/AppearanceSettings.tsx:77
-#: src/screens/Settings/Settings.tsx:274
-#: src/screens/Settings/Settings.tsx:277
+#: src/screens/Settings/Settings.tsx:276
+#: src/screens/Settings/Settings.tsx:279
 msgid "Appearance"
 msgstr ""
 
@@ -3347,8 +3375,8 @@ msgstr "Apply"
 msgid "Apply default recommended feeds"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:567
 #: src/screens/Settings/Settings.tsx:569
+#: src/screens/Settings/Settings.tsx:571
 msgid "Apply Pull Request"
 msgstr ""
 
@@ -3613,8 +3641,8 @@ msgstr "B"
 #: src/screens/Login/ForgotPasswordForm.tsx:128
 #: src/screens/Login/LoginForm.tsx:488
 #: src/screens/Login/LoginForm.tsx:493
-#: src/screens/Login/OAuthSignin.tsx:177
-#: src/screens/Login/OAuthSignin.tsx:184
+#: src/screens/Login/OAuthSignin.tsx:185
+#: src/screens/Login/OAuthSignin.tsx:192
 #: src/screens/Login/PasswordSignin.tsx:312
 #: src/screens/Login/PasswordSignin.tsx:317
 #: src/screens/Login/SetNewPasswordForm.tsx:136
@@ -3756,6 +3784,11 @@ msgstr ""
 #: src/components/ageAssurance/AgeAssuranceInitDialog.tsx:53
 msgid "Begin the age assurance process by completing the fields below."
 msgstr ""
+
+#. Name of an app update channel
+#: src/features/appUpdate/ChannelPrompt.tsx:19
+msgid "Beta"
+msgstr "Beta"
 
 #: src/components/dialogs/nuxs/LiveNowBetaDialog.tsx:99
 msgid "Beta Feature"
@@ -4238,6 +4271,10 @@ msgstr ""
 msgid "Camera access needed"
 msgstr "Camera access needed"
 
+#: src/features/appUpdate/AppUpdateSettings.tsx:119
+msgid "Can’t be checked right now"
+msgstr "Can’t be checked right now"
+
 #: src/components/activity-notifications/SubscribeProfileDialog.tsx:210
 #: src/components/ageAssurance/AgeAssuranceAppealDialog.tsx:134
 #: src/components/ageAssurance/AgeAssuranceAppealDialog.tsx:140
@@ -4262,6 +4299,8 @@ msgstr "Camera access needed"
 #: src/components/Prompt.tsx:154
 #: src/components/SendErrorReportDialog.tsx:98
 #: src/components/SendErrorReportDialog.tsx:102
+#: src/features/appUpdate/AppUpdatePrompt.tsx:137
+#: src/features/appUpdate/AppUpdatePrompt.tsx:145
 #: src/features/editPost/EditPostComposer.tsx:287
 #: src/features/editPost/EditPostComposer.tsx:298
 #: src/features/frontpages/editorial/Editor.tsx:129
@@ -4295,7 +4334,7 @@ msgstr "Camera access needed"
 #: src/screens/Settings/components/ChangePasswordDialog.tsx:242
 #: src/screens/Settings/components/ChangePasswordDialog.tsx:248
 #: src/screens/Settings/NetworkServicesSettings/AppViewTransfer/index.tsx:498
-#: src/screens/Settings/Settings.tsx:368
+#: src/screens/Settings/Settings.tsx:370
 #: src/screens/Takendown.tsx:109
 #: src/screens/Takendown.tsx:112
 #: src/view/com/composer/Composer.tsx:2093
@@ -4693,6 +4732,8 @@ msgid "Check for OTA updates"
 msgstr "Check for OTA updates"
 
 #: src/components/OTAChannelNotice.tsx:127
+#: src/features/appUpdate/AppUpdateSettings.tsx:71
+#: src/features/appUpdate/AppUpdateSettings.tsx:75
 msgid "Check for updates"
 msgstr "Check for updates"
 
@@ -4702,8 +4743,8 @@ msgid "Check my status"
 msgstr ""
 
 #: src/Navigation.tsx:698
-#: src/screens/Settings/Settings.tsx:226
-#: src/screens/Settings/Settings.tsx:229
+#: src/screens/Settings/Settings.tsx:228
+#: src/screens/Settings/Settings.tsx:231
 #: src/screens/VerificationQueue/index.tsx:61
 msgid "Check verifications"
 msgstr "Check verifications"
@@ -4716,6 +4757,7 @@ msgstr "Check your email for a sign in code and enter it here."
 msgid "Check your verification status"
 msgstr "Check your verification status"
 
+#: src/features/appUpdate/AppUpdateSettings.tsx:123
 #: src/screens/Settings/NetworkServicesSettings/AppViewTransfer/index.tsx:427
 #: src/screens/Settings/NetworkServicesSettings/AppViewTransfer/index.tsx:644
 #: src/screens/Settings/NetworkServicesSettings/ContentServiceSettings.tsx:280
@@ -4927,11 +4969,11 @@ msgstr "Clear all recent searches"
 msgid "Clear all recent searches?"
 msgstr "Clear all recent searches?"
 
-#: src/screens/Settings/Settings.tsx:559
+#: src/screens/Settings/Settings.tsx:561
 msgid "Clear all storage data"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:561
+#: src/screens/Settings/Settings.tsx:563
 msgid "Clear all storage data (restart after this)"
 msgstr ""
 
@@ -4948,8 +4990,8 @@ msgstr "Clear drawing"
 msgid "Clear GIF search"
 msgstr "Clear GIF search"
 
-#: src/screens/Settings/AboutSettings.tsx:136
-#: src/screens/Settings/AboutSettings.tsx:140
+#: src/screens/Settings/AboutSettings.tsx:137
+#: src/screens/Settings/AboutSettings.tsx:141
 msgid "Clear image cache"
 msgstr ""
 
@@ -5105,7 +5147,7 @@ msgstr "Close banner"
 msgid "Close dialog"
 msgstr ""
 
-#: src/view/shell/index.web.tsx:137
+#: src/view/shell/index.web.tsx:139
 msgid "Close drawer menu"
 msgstr ""
 
@@ -5249,8 +5291,8 @@ msgstr ""
 #: src/Navigation.tsx:690
 #: src/screens/Settings/PetCompanionSettings.tsx:94
 #: src/screens/Settings/PetCompanionSettings.tsx:104
-#: src/screens/Settings/Settings.tsx:282
-#: src/screens/Settings/Settings.tsx:285
+#: src/screens/Settings/Settings.tsx:284
+#: src/screens/Settings/Settings.tsx:287
 msgid "Companion"
 msgstr "Companion"
 
@@ -5410,8 +5452,8 @@ msgstr "Content"
 
 #: src/screens/PostThread/components/PostViewCount.tsx:118
 #: src/screens/Settings/ContentAndMediaSettings.tsx:82
-#: src/screens/Settings/Settings.tsx:246
-#: src/screens/Settings/Settings.tsx:249
+#: src/screens/Settings/Settings.tsx:248
+#: src/screens/Settings/Settings.tsx:251
 msgid "Content and media"
 msgstr ""
 
@@ -5576,7 +5618,7 @@ msgstr "Conversation not found."
 msgid "Conversation with {authorName}"
 msgstr "Conversation with {authorName}"
 
-#: src/screens/Settings/AboutSettings.tsx:171
+#: src/screens/Settings/AboutSettings.tsx:173
 msgid "Copied build version to clipboard"
 msgstr ""
 
@@ -5604,7 +5646,7 @@ msgstr ""
 msgid "Copied!"
 msgstr ""
 
-#: src/screens/Settings/AboutSettings.tsx:147
+#: src/screens/Settings/AboutSettings.tsx:149
 msgid "Copies build version to clipboard"
 msgstr ""
 
@@ -5921,6 +5963,10 @@ msgstr ""
 msgid "Couldn’t change your handle. Your session may need an extra permission from your server to do this."
 msgstr "Couldn’t change your handle. Your session may need an extra permission from your server to do this."
 
+#: src/features/appUpdate/AppUpdateSettings.tsx:60
+msgid "Couldn’t check for updates"
+msgstr "Couldn’t check for updates"
+
 #: src/ageAssurance/components/NoAccessScreen.tsx:319
 msgid "Couldn't check your status. Please try again."
 msgstr "Couldn't check your status. Please try again."
@@ -6123,12 +6169,12 @@ msgid "Create a list from this Starter Pack"
 msgstr "Create a list from this Starter Pack"
 
 #. placeholder {0}: BRAND.name
-#: src/screens/Login/OAuthSignin.tsx:150
+#: src/screens/Login/OAuthSignin.tsx:158
 msgid "Create a new {0} account"
 msgstr "Create a new {0} account"
 
-#: src/screens/Login/OAuthSignin.tsx:149
 #: src/screens/Login/OAuthSignin.tsx:157
+#: src/screens/Login/OAuthSignin.tsx:165
 msgid "Create a new account"
 msgstr "Create a new account"
 
@@ -6420,7 +6466,7 @@ msgstr "Deactivate on {0}"
 msgid "Deactivate your account"
 msgstr "Deactivate your account"
 
-#: src/screens/Settings/Settings.tsx:524
+#: src/screens/Settings/Settings.tsx:526
 msgid "Debug Moderation"
 msgstr ""
 
@@ -6489,8 +6535,8 @@ msgstr ""
 msgid "Delete chat"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:529
 #: src/screens/Settings/Settings.tsx:531
+#: src/screens/Settings/Settings.tsx:533
 msgid "Delete chat declaration record"
 msgstr ""
 
@@ -6642,18 +6688,18 @@ msgstr ""
 msgid "Dev"
 msgstr "Dev"
 
-#: src/screens/Settings/AboutSettings.tsx:160
+#: src/screens/Settings/AboutSettings.tsx:162
 msgctxt "toast"
 msgid "Developer mode disabled"
 msgstr ""
 
-#: src/screens/Settings/AboutSettings.tsx:154
+#: src/screens/Settings/AboutSettings.tsx:156
 msgctxt "toast"
 msgid "Developer mode enabled"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:350
-#: src/screens/Settings/Settings.tsx:353
+#: src/screens/Settings/Settings.tsx:352
+#: src/screens/Settings/Settings.tsx:355
 msgid "Developer options"
 msgstr ""
 
@@ -7008,6 +7054,14 @@ msgstr "Download profile data"
 msgctxt "button"
 msgid "Download profile data"
 msgstr "Download profile data"
+
+#: src/features/appUpdate/AppUpdatePrompt.tsx:103
+msgid "Downloading the update"
+msgstr "Downloading the update"
+
+#: src/features/appUpdate/AppUpdatePrompt.tsx:128
+msgid "Downloading… {percent}"
+msgstr "Downloading… {percent}"
 
 #: src/components/moderation/ReportDialog/utils/useReportOptions.ts:113
 msgid "Doxxing"
@@ -7622,7 +7676,7 @@ msgstr ""
 msgid "Enter the email you used to create your account. We'll send you a \"reset code\" so you can set a new password."
 msgstr ""
 
-#: src/screens/Login/OAuthSignin.tsx:118
+#: src/screens/Login/OAuthSignin.tsx:126
 msgid "Enter the handle of the account you want to sign in with"
 msgstr "Enter the handle of the account you want to sign in with"
 
@@ -8565,8 +8619,8 @@ msgstr ""
 
 #: src/features/inviteFriends/components/FollowersPromoBanner.tsx:52
 #: src/screens/Settings/FindContactsSettings.tsx:87
-#: src/screens/Settings/Settings.tsx:265
-#: src/screens/Settings/Settings.tsx:268
+#: src/screens/Settings/Settings.tsx:267
+#: src/screens/Settings/Settings.tsx:270
 msgid "Find and invite friends"
 msgstr "Find and invite friends"
 
@@ -9573,8 +9627,8 @@ msgstr "Headline"
 msgid "Held by Bluesky for 7 days to prevent abuse, then deleted"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:315
-#: src/screens/Settings/Settings.tsx:319
+#: src/screens/Settings/Settings.tsx:317
+#: src/screens/Settings/Settings.tsx:321
 msgid "Help"
 msgstr ""
 
@@ -9992,13 +10046,13 @@ msgstr "Image {0}"
 msgid "Image {0} of {1}"
 msgstr ""
 
-#: src/screens/Settings/AboutSettings.tsx:76
+#: src/screens/Settings/AboutSettings.tsx:77
 msgid "Image cache cleared"
 msgstr ""
 
 #. Android-only toast message which includes amount of space freed using localized number formatting
 #. placeholder {0}: i18n.number( Math.abs(sizeDiffBytes / 1024 / 1024), { notation: 'compact', style: 'unit', unit: 'megabyte', }, )
-#: src/screens/Settings/AboutSettings.tsx:62
+#: src/screens/Settings/AboutSettings.tsx:63
 msgid "Image cache cleared, freed {0}"
 msgstr ""
 
@@ -10246,6 +10300,10 @@ msgstr "Instagram isn’t installed"
 msgid "Instagram Story"
 msgstr "Instagram Story"
 
+#: src/features/appUpdate/AppUpdatePrompt.tsx:157
+msgid "Install"
+msgstr "Install"
+
 #: src/features/tiles/components/TileActions.tsx:82
 #: src/features/tiles/components/TileCatalogue.tsx:159
 msgctxt "action: keep a mini at hand"
@@ -10256,6 +10314,10 @@ msgstr "Install"
 #: src/features/tiles/components/TileCatalogue.tsx:152
 msgid "Install {name}"
 msgstr "Install {name}"
+
+#: src/features/appUpdate/AppUpdatePrompt.tsx:152
+msgid "Install the update"
+msgstr "Install the update"
 
 #: src/features/tiles/components/TileInstallButton.tsx:59
 msgid "Install this mini"
@@ -10674,8 +10736,8 @@ msgstr ""
 #: src/features/newsFeed/components/SetupTopics.tsx:139
 #: src/features/newsFeed/components/SetupTopics.tsx:143
 #: src/screens/Settings/LanguageSettings.tsx:125
-#: src/screens/Settings/Settings.tsx:307
-#: src/screens/Settings/Settings.tsx:310
+#: src/screens/Settings/Settings.tsx:309
+#: src/screens/Settings/Settings.tsx:312
 msgid "Languages"
 msgstr ""
 
@@ -11873,8 +11935,8 @@ msgid "Moderation states"
 msgstr ""
 
 #: src/screens/Moderation/index.tsx:315
-#: src/screens/Settings/Settings.tsx:208
-#: src/screens/Settings/Settings.tsx:219
+#: src/screens/Settings/Settings.tsx:210
+#: src/screens/Settings/Settings.tsx:221
 msgid "Moderation tools"
 msgstr ""
 
@@ -12226,6 +12288,15 @@ msgstr ""
 msgid "Name changed"
 msgstr "Name changed"
 
+#: src/features/appUpdate/ChannelPrompt.tsx:128
+#: src/features/appUpdate/ChannelPrompt.tsx:132
+msgid "Name for alpha versions"
+msgstr "Name for alpha versions"
+
+#: src/features/appUpdate/AppUpdateSettings.tsx:118
+msgid "Name or password wrong"
+msgstr "Name or password wrong"
+
 #. Under the composer's empty topic field while it is focused: what choosing a topic does
 #: src/features/topics/components/ComposerTopic.tsx:246
 msgid "Name what your post is about, like “Photography” or “Formula 1”. People find it on that topic's page."
@@ -12267,8 +12338,8 @@ msgstr ""
 
 #: src/Navigation.tsx:656
 #: src/screens/Settings/NetworkServicesSettings/index.tsx:26
-#: src/screens/Settings/Settings.tsx:254
-#: src/screens/Settings/Settings.tsx:257
+#: src/screens/Settings/Settings.tsx:256
+#: src/screens/Settings/Settings.tsx:259
 msgid "Network services"
 msgstr "Network services"
 
@@ -12468,6 +12539,10 @@ msgstr "New to Bluesky? <0>Sign up</0>"
 #: src/components/dialogs/NewskieDialog/index.tsx:100
 msgid "New user info dialog"
 msgstr ""
+
+#: src/features/appUpdate/ChannelPrompt.tsx:70
+msgid "New versions first, sometimes with mistakes"
+msgstr "New versions first, sometimes with mistakes"
 
 #: src/features/mediaTime/components/MomentRoom.tsx:456
 #: src/features/mediaTime/components/MomentRoom.tsx:457
@@ -13057,7 +13132,10 @@ msgstr "Not followed by anyone you’re following"
 msgid "Not Found"
 msgstr ""
 
+#: src/features/appUpdate/AppUpdatePrompt.tsx:161
+#: src/features/appUpdate/AppUpdatePrompt.tsx:168
 #: src/features/appView/FailoverPrompt.tsx:75
+#: src/features/refusedPreferences/index.tsx:60
 msgid "Not now"
 msgstr "Not now"
 
@@ -13142,8 +13220,8 @@ msgstr ""
 #: src/screens/Notifications/ActivityList.tsx:29
 #: src/screens/Notifications/index.tsx:668
 #: src/screens/Settings/NotificationSettings/ActivityNotificationSettings.tsx:93
-#: src/screens/Settings/Settings.tsx:238
-#: src/screens/Settings/Settings.tsx:241
+#: src/screens/Settings/Settings.tsx:240
+#: src/screens/Settings/Settings.tsx:243
 #: src/view/shell/bottom-bar/BottomBar.tsx:282
 #: src/view/shell/desktop/LeftNav.tsx:824
 #: src/view/shell/Drawer.tsx:647
@@ -13260,7 +13338,7 @@ msgstr "On Bluesky, this means your posts will only appear in the Discover feed 
 msgid "on<0><1><2/></1></0>"
 msgstr "on<0><1><2/></1></0>"
 
-#: src/screens/Settings/Settings.tsx:457
+#: src/screens/Settings/Settings.tsx:459
 msgid "Onboarding reset"
 msgstr ""
 
@@ -13672,7 +13750,7 @@ msgstr "Open livestream: {title}, live on Streamplace"
 msgid "Open message options"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:522
+#: src/screens/Settings/Settings.tsx:524
 msgid "Open moderation debug page"
 msgstr ""
 
@@ -13757,11 +13835,11 @@ msgstr "Open starter pack"
 msgid "Open Starter Pack menu"
 msgstr "Open Starter Pack menu"
 
-#: src/screens/Settings/Settings.tsx:515
+#: src/screens/Settings/Settings.tsx:517
 msgid "Open storybook page"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:508
+#: src/screens/Settings/Settings.tsx:510
 msgid "Open system log"
 msgstr ""
 
@@ -13917,7 +13995,7 @@ msgstr ""
 msgid "Opens full image"
 msgstr "Opens full image"
 
-#: src/screens/Settings/Settings.tsx:316
+#: src/screens/Settings/Settings.tsx:318
 msgid "Opens helpdesk in browser"
 msgstr ""
 
@@ -14195,6 +14273,11 @@ msgstr "Party GIFs"
 #: src/screens/Signup/StepInfo/index.tsx:272
 msgid "Password"
 msgstr ""
+
+#: src/features/appUpdate/ChannelPrompt.tsx:143
+#: src/features/appUpdate/ChannelPrompt.tsx:146
+msgid "Password for alpha versions"
+msgstr "Password for alpha versions"
 
 #: src/screens/Settings/components/ChangePasswordDialog.tsx:121
 msgid "Password must be at least 8 characters long."
@@ -14678,7 +14761,7 @@ msgstr ""
 msgid "Please enter your handle"
 msgstr "Please enter your handle"
 
-#: src/screens/Login/OAuthSignin.tsx:68
+#: src/screens/Login/OAuthSignin.tsx:76
 msgid "Please enter your handle to sign in."
 msgstr "Please enter your handle to sign in."
 
@@ -14738,6 +14821,10 @@ msgstr ""
 #: src/lib/hooks/useAccountSwitcher.ts:57
 msgid "Please sign in as @{0}"
 msgstr ""
+
+#: src/features/refusedPreferences/index.tsx:57
+msgid "Please sign in with your password"
+msgstr "Please sign in with your password"
 
 #: src/components/moderation/ReportDialog/index.tsx:984
 msgctxt "english-only-resource"
@@ -15140,8 +15227,8 @@ msgstr ""
 msgid "Privacy"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:200
-#: src/screens/Settings/Settings.tsx:203
+#: src/screens/Settings/Settings.tsx:202
+#: src/screens/Settings/Settings.tsx:205
 msgid "Privacy and security"
 msgstr ""
 
@@ -15160,8 +15247,8 @@ msgstr ""
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:37
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:104
 #: src/Navigation.tsx:588
-#: src/screens/Settings/AboutSettings.tsx:104
-#: src/screens/Settings/AboutSettings.tsx:107
+#: src/screens/Settings/AboutSettings.tsx:105
+#: src/screens/Settings/AboutSettings.tsx:108
 #: src/view/com/auth/SplashScreen.web.tsx:161
 #: src/view/com/auth/SplashScreen.web.tsx:162
 #: src/view/screens/PrivacyPolicy.tsx:26
@@ -15722,7 +15809,7 @@ msgstr "Remind verifiers to check again"
 #: src/screens/Messages/ConversationSettings/Member.tsx:162
 #: src/screens/Messages/ConversationSettings/prompts.tsx:170
 #: src/screens/Moderation/index.tsx:535
-#: src/screens/Settings/Settings.tsx:735
+#: src/screens/Settings/Settings.tsx:737
 #: src/view/com/posts/PostFeedErrorMessage.tsx:219
 msgid "Remove"
 msgstr ""
@@ -15767,8 +15854,8 @@ msgstr "Remove {name} from your minis"
 msgid "Remove {q}"
 msgstr "Remove {q}"
 
-#: src/screens/Settings/Settings.tsx:716
-#: src/screens/Settings/Settings.tsx:719
+#: src/screens/Settings/Settings.tsx:718
+#: src/screens/Settings/Settings.tsx:721
 msgid "Remove account"
 msgstr ""
 
@@ -15842,7 +15929,7 @@ msgstr "Remove from chat"
 msgid "Remove from my feeds"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:729
+#: src/screens/Settings/Settings.tsx:731
 msgid "Remove from quick access?"
 msgstr ""
 
@@ -16541,8 +16628,8 @@ msgstr ""
 msgid "Reset"
 msgstr "Reset"
 
-#: src/screens/Settings/Settings.tsx:551
 #: src/screens/Settings/Settings.tsx:553
+#: src/screens/Settings/Settings.tsx:555
 msgid "Reset activity subscription nudge"
 msgstr ""
 
@@ -16550,8 +16637,8 @@ msgstr ""
 msgid "Reset code"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:536
 #: src/screens/Settings/Settings.tsx:538
+#: src/screens/Settings/Settings.tsx:540
 msgid "Reset onboarding state"
 msgstr ""
 
@@ -16774,6 +16861,8 @@ msgstr "Saturation and brightness"
 #: src/components/dialogs/PostInteractionSettingsDialog.tsx:686
 #: src/components/PostControls/ShareMenu/ShareSheetItems.tsx:145
 #: src/components/StarterPack/QrCodeDialog.tsx:202
+#: src/features/appUpdate/ChannelPrompt.tsx:158
+#: src/features/appUpdate/ChannelPrompt.tsx:164
 #: src/features/liveNow/components/EditLiveDialog.tsx:199
 #: src/features/liveNow/components/EditLiveDialog.tsx:206
 #: src/screens/Messages/ConversationSettings/prompts.tsx:74
@@ -17513,8 +17602,8 @@ msgstr ""
 
 #: src/components/SendErrorReportDialog.tsx:60
 #: src/components/SendErrorReportDialog.tsx:64
-#: src/screens/Settings/AboutSettings.tsx:127
-#: src/screens/Settings/AboutSettings.tsx:130
+#: src/screens/Settings/AboutSettings.tsx:128
+#: src/screens/Settings/AboutSettings.tsx:131
 msgid "Send error report"
 msgstr "Send error report"
 
@@ -17624,7 +17713,7 @@ msgstr "Sets the app accent color"
 
 #: src/features/keyboardShortcuts/KeyboardShortcutsDialog.tsx:78
 #: src/Navigation.tsx:424
-#: src/screens/Settings/Settings.tsx:117
+#: src/screens/Settings/Settings.tsx:118
 #: src/view/shell/desktop/LeftNav.tsx:891
 #: src/view/shell/Drawer.tsx:824
 msgid "Settings"
@@ -18214,7 +18303,7 @@ msgstr "Shows its posts to pick from"
 msgid "Shows only this interest’s posts in the feed"
 msgstr "Shows only this interest’s posts in the feed"
 
-#: src/screens/Settings/Settings.tsx:142
+#: src/screens/Settings/Settings.tsx:144
 msgid "Shows other accounts you can switch to"
 msgstr ""
 
@@ -18242,9 +18331,9 @@ msgstr "Shows the service address"
 #: src/screens/Login/LoginForm.tsx:271
 #: src/screens/Login/LoginForm.tsx:531
 #: src/screens/Login/LoginForm.tsx:537
-#: src/screens/Login/OAuthSignin.tsx:96
-#: src/screens/Login/OAuthSignin.tsx:135
+#: src/screens/Login/OAuthSignin.tsx:104
 #: src/screens/Login/OAuthSignin.tsx:143
+#: src/screens/Login/OAuthSignin.tsx:151
 #: src/screens/Login/PasswordSignin.tsx:183
 #: src/screens/Login/PasswordSignin.tsx:323
 #: src/screens/Login/PasswordSignin.tsx:329
@@ -18303,16 +18392,19 @@ msgstr "Sign in to request access to this group chat."
 msgid "Sign in to view post"
 msgstr ""
 
-#: src/screens/Login/OAuthSignin.tsx:164
+#: src/screens/Login/OAuthSignin.tsx:172
 msgid "Sign in with a username and password instead"
 msgstr "Sign in with a username and password instead"
 
-#: src/screens/Login/OAuthSignin.tsx:162
-#: src/screens/Login/OAuthSignin.tsx:172
+#: src/features/refusedPreferences/index.tsx:59
+#: src/features/refusedPreferences/index.tsx:92
+#: src/features/refusedPreferences/index.tsx:95
+#: src/screens/Login/OAuthSignin.tsx:170
+#: src/screens/Login/OAuthSignin.tsx:180
 msgid "Sign in with password"
 msgstr "Sign in with password"
 
-#: src/screens/Login/OAuthSignin.tsx:136
+#: src/screens/Login/OAuthSignin.tsx:144
 msgid "Sign in with your handle via OAuth"
 msgstr "Sign in with your handle via OAuth"
 
@@ -18325,9 +18417,9 @@ msgid "Sign in with your password to manage email 2FA"
 msgstr "Sign in with your password to manage email 2FA"
 
 #: src/ageAssurance/components/DataUnavailableScreen.tsx:22
-#: src/screens/Settings/Settings.tsx:333
 #: src/screens/Settings/Settings.tsx:335
-#: src/screens/Settings/Settings.tsx:367
+#: src/screens/Settings/Settings.tsx:337
+#: src/screens/Settings/Settings.tsx:369
 #: src/screens/SignupQueued.tsx:99
 #: src/screens/SignupQueued.tsx:102
 #: src/screens/Takendown.tsx:95
@@ -18341,7 +18433,7 @@ msgstr ""
 msgid "Sign Out"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:364
+#: src/screens/Settings/Settings.tsx:366
 #: src/view/shell/desktop/LeftNav.tsx:277
 msgid "Sign out?"
 msgstr ""
@@ -18676,6 +18768,11 @@ msgstr "Spots: {label}. Fixed, or infinite for the last section"
 msgid "Square frame"
 msgstr "Square frame"
 
+#. Name of an app update channel
+#: src/features/appUpdate/ChannelPrompt.tsx:18
+msgid "Stable"
+msgstr "Stable"
+
 #: src/components/ShareDialog/RecentChats.tsx:333
 msgid "Start a conversation, and it will appear here."
 msgstr ""
@@ -18828,8 +18925,8 @@ msgstr ""
 msgid "Status by {name}"
 msgstr "Status by {name}"
 
-#: src/screens/Settings/AboutSettings.tsx:112
-#: src/screens/Settings/AboutSettings.tsx:115
+#: src/screens/Settings/AboutSettings.tsx:113
+#: src/screens/Settings/AboutSettings.tsx:116
 msgid "Status Page"
 msgstr ""
 
@@ -18850,7 +18947,7 @@ msgstr ""
 msgid "Stop {name}"
 msgstr "Stop {name}"
 
-#: src/screens/Settings/Settings.tsx:462
+#: src/screens/Settings/Settings.tsx:464
 msgid "Storage cleared, you need to restart the app now."
 msgstr ""
 
@@ -18880,7 +18977,7 @@ msgid "Story"
 msgstr "Story"
 
 #: src/Navigation.tsx:558
-#: src/screens/Settings/Settings.tsx:517
+#: src/screens/Settings/Settings.tsx:519
 msgid "Storybook"
 msgstr ""
 
@@ -19059,8 +19156,8 @@ msgstr ""
 
 #. placeholder {0}: BRAND.name
 #: src/Navigation.tsx:708
-#: src/screens/Settings/Settings.tsx:292
-#: src/screens/Settings/Settings.tsx:295
+#: src/screens/Settings/Settings.tsx:294
+#: src/screens/Settings/Settings.tsx:297
 msgid "Support {0}"
 msgstr "Support {0}"
 
@@ -19109,9 +19206,9 @@ msgstr "Switch"
 
 #: src/components/dialogs/SwitchAccount.tsx:47
 #: src/components/dialogs/SwitchAccount.tsx:50
-#: src/screens/Settings/Settings.tsx:141
-#: src/screens/Settings/Settings.tsx:153
-#: src/screens/Settings/Settings.tsx:676
+#: src/screens/Settings/Settings.tsx:143
+#: src/screens/Settings/Settings.tsx:155
+#: src/screens/Settings/Settings.tsx:678
 #: src/view/shell/desktop/LeftNav.tsx:365
 msgid "Switch account"
 msgstr ""
@@ -19154,9 +19251,9 @@ msgid "System"
 msgstr ""
 
 #: src/screens/Log.tsx:49
-#: src/screens/Settings/AboutSettings.tsx:119
-#: src/screens/Settings/AboutSettings.tsx:122
-#: src/screens/Settings/Settings.tsx:510
+#: src/screens/Settings/AboutSettings.tsx:120
+#: src/screens/Settings/AboutSettings.tsx:123
+#: src/screens/Settings/Settings.tsx:512
 msgid "System log"
 msgstr ""
 
@@ -19346,8 +19443,8 @@ msgstr ""
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:32
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:99
 #: src/Navigation.tsx:593
-#: src/screens/Settings/AboutSettings.tsx:96
-#: src/screens/Settings/AboutSettings.tsx:99
+#: src/screens/Settings/AboutSettings.tsx:97
+#: src/screens/Settings/AboutSettings.tsx:100
 #: src/view/com/auth/SplashScreen.web.tsx:158
 #: src/view/com/auth/SplashScreen.web.tsx:159
 #: src/view/screens/TermsOfService.tsx:26
@@ -19592,6 +19689,10 @@ msgstr "The minis you install are public: like your follows, they are part of yo
 msgid "The moderation service is temporarily unavailable. Please try again later."
 msgstr "The moderation service is temporarily unavailable. Please try again later."
 
+#: src/features/appUpdate/AppUpdateSettings.tsx:56
+msgid "The name or password for alpha versions is wrong"
+msgstr "The name or password for alpha versions is wrong"
+
 #: src/features/newsFeed/components/interests/NewsInterestsSetup.tsx:152
 msgid "The News tab opens on your default interest. Star another to make it the default."
 msgstr "The News tab opens on your default interest. Star another to make it the default."
@@ -19711,6 +19812,10 @@ msgstr "The trending minis could not be loaded."
 #: src/components/Gallery/Storybook.tsx:818
 msgid "The two lines above should touch."
 msgstr "The two lines above should touch."
+
+#: src/features/appUpdate/AppUpdatePrompt.tsx:67
+msgid "The update didn’t work. Check your connection and free storage, then try again."
+msgstr "The update didn’t work. Check your connection and free storage, then try again."
 
 #: src/screens/Settings/NetworkServicesSettings/ContentServiceSettings.tsx:264
 msgid "The URL must identify a compatible content service."
@@ -20476,7 +20581,7 @@ msgid "This will irreversibly delete your Bluesky account <0>{currentHandle}</0>
 msgstr ""
 
 #. placeholder {0}: account.handle
-#: src/screens/Settings/Settings.tsx:730
+#: src/screens/Settings/Settings.tsx:732
 msgid "This will remove @{0} from the quick access list."
 msgstr ""
 
@@ -20939,11 +21044,11 @@ msgstr "Unable to load your account"
 msgid "Unable to resolve handle"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:576
+#: src/screens/Settings/Settings.tsx:578
 msgid "Unapply Pull Request"
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:578
+#: src/screens/Settings/Settings.tsx:580
 msgid "Unapply Pull Request {currentChannel}"
 msgstr ""
 
@@ -21058,6 +21163,10 @@ msgstr ""
 #: src/components/PostControls/RepostButton.tsx:71
 msgid "Undo repost ({0, plural, one {# repost} other {# reposts}})"
 msgstr ""
+
+#: src/features/appUpdate/ChannelPrompt.tsx:71
+msgid "Unfinished versions, for invited people only"
+msgstr "Unfinished versions, for invited people only"
 
 #. placeholder {0}: profile.handle
 #: src/screens/Profile/Header/ProfileHeaderStandard.tsx:442
@@ -21241,8 +21350,8 @@ msgctxt "moderation-report-filter"
 msgid "Unread"
 msgstr "Unread"
 
-#: src/screens/Settings/Settings.tsx:543
 #: src/screens/Settings/Settings.tsx:545
+#: src/screens/Settings/Settings.tsx:547
 msgid "Unsnooze email reminder"
 msgstr ""
 
@@ -21318,6 +21427,21 @@ msgstr ""
 #: src/components/dialogs/lists/UserAddRemoveListsDialog.tsx:138
 msgid "Update {0} in Lists"
 msgstr "Update {0} in Lists"
+
+#: src/features/appUpdate/AppUpdatePrompt.tsx:86
+msgid "Update available"
+msgstr "Update available"
+
+#: src/features/appUpdate/AppUpdateSettings.tsx:88
+#: src/features/appUpdate/ChannelPrompt.tsx:90
+#: src/features/appUpdate/ChannelPrompt.tsx:100
+msgid "Update channel"
+msgstr "Update channel"
+
+#. placeholder {0}: names[channel]
+#: src/features/appUpdate/AppUpdateSettings.tsx:80
+msgid "Update channel: {0}"
+msgstr "Update channel: {0}"
 
 #: src/components/dialogs/EmailDialog/screens/Update.tsx:293
 #: src/components/dialogs/EmailDialog/screens/Update.tsx:304
@@ -21741,10 +21865,14 @@ msgid "Verifying…"
 msgstr "Verifying…"
 
 #. placeholder {0}: env.APP_VERSION
-#: src/screens/Settings/AboutSettings.tsx:146
-#: src/screens/Settings/AboutSettings.tsx:175
+#: src/screens/Settings/AboutSettings.tsx:148
+#: src/screens/Settings/AboutSettings.tsx:177
 msgid "Version {0}"
 msgstr ""
+
+#: src/features/appUpdate/ChannelPrompt.tsx:69
+msgid "Versions that have been tried out"
+msgstr "Versions that have been tried out"
 
 #. When someone followed you through a starter pack, e.g. “via starter pack [icon] Science Pack”
 #: src/screens/Notifications/components/NotificationItem/Item/profile.tsx:392
@@ -23206,6 +23334,10 @@ msgstr ""
 msgid "You have temporarily reached the limit for video uploads. Please try again later."
 msgstr ""
 
+#: src/features/appUpdate/AppUpdateSettings.tsx:62
+msgid "You have the newest version"
+msgstr "You have the newest version"
+
 #: src/view/com/composer/Composer.tsx:1720
 msgid "You have unsaved changes to this draft, would you like to save them?"
 msgstr ""
@@ -23326,7 +23458,7 @@ msgstr "You own this chat"
 msgid "You previously deactivated @{0}."
 msgstr ""
 
-#: src/screens/Settings/Settings.tsx:473
+#: src/screens/Settings/Settings.tsx:475
 msgid "You probably want to restart the app now."
 msgstr ""
 
@@ -23367,7 +23499,7 @@ msgstr "You requested to join"
 msgid "You will be eligible to appear in this Starter Pack again."
 msgstr "You will be eligible to appear in this Starter Pack again."
 
-#: src/screens/Settings/Settings.tsx:365
+#: src/screens/Settings/Settings.tsx:367
 #: src/view/shell/desktop/LeftNav.tsx:278
 msgid "You will be signed out of all your accounts."
 msgstr ""
@@ -23403,7 +23535,7 @@ msgstr "You won’t be able to rejoin unless you’re invited."
 msgid "You: {message}"
 msgstr "You: {message}"
 
-#: src/screens/Login/OAuthSignin.tsx:125
+#: src/screens/Login/OAuthSignin.tsx:133
 msgid "You'll be sent to your account's hosting provider to sign in securely."
 msgstr "You'll be sent to your account's hosting provider to sign in securely."
 
@@ -23948,6 +24080,14 @@ msgstr "Your profile, posts, and everything else in your Atmosphere account will
 #: src/screens/Profile/Header/PronounsDialog.tsx:129
 msgid "Your pronouns show next to your handle on your profile."
 msgstr "Your pronouns show next to your handle on your profile."
+
+#: src/features/refusedPreferences/index.tsx:58
+msgid "Your provider doesn’t fully support the way you signed in. Your Following feed may not load, and your muted words, filters and saved feeds don’t apply. With your password, everything works as usual."
+msgstr "Your provider doesn’t fully support the way you signed in. Your Following feed may not load, and your muted words, filters and saved feeds don’t apply. With your password, everything works as usual."
+
+#: src/features/refusedPreferences/index.tsx:84
+msgid "Your provider doesn’t fully support the way you signed in. Your Following feed may not load, muted words, filters and saved feeds don’t apply, and changes to your settings can’t be saved."
+msgstr "Your provider doesn’t fully support the way you signed in. Your Following feed may not load, muted words, filters and saved feeds don’t apply, and changes to your settings can’t be saved."
 
 #: src/components/atmosphere/Dialogs/AtmosphereFirstActionWelcomeDialog.tsx:124
 msgid "Your recommendation is saved to your account, not to Bluesky. Other apps can see it too, and use it to power neat user experiences for everyone."
